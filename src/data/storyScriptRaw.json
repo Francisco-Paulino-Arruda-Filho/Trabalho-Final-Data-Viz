@@ -1,0 +1,938 @@
+{
+ "agentes": [
+  "Claude Code",
+  "Codex",
+  "Copilot",
+  "Cursor",
+  "Jules",
+  "Devin"
+ ],
+ "cores": {
+  "Claude Code": "#D97757",
+  "Codex": "#FFFFFF",
+  "Copilot": "#964BF0",
+  "Cursor": "#C14895",
+  "Jules": "#509AF5",
+  "Devin": "#31AF94"
+ },
+ "recortes": {
+  "universo": "recorte: universo · 7,69 mi PRs",
+  "curado": "recorte: curado ≥100★ · 361 mil PRs",
+  "auditoria": "recorte: auditoria histórica mar–set/2025 · busca no GitHub",
+  "humanos": "recorte: universo · só contas humanas · 399 mil devs"
+ },
+ "cenas": [
+  {
+   "id": "explosao",
+   "ato": "Ato 2 · Adoção",
+   "estacao": "Explosão",
+   "titulo": "A explosão",
+   "grafico": "colunas",
+   "pergunta": "Quantos PRs os agentes de IA abrem por mês?",
+   "tituloGrafico": "PRs abertos por mês, por agente · cada coluna é uma pilha de caixas sobre o pallet do mês",
+   "insights": [
+    {
+     "big": "1,64 mi",
+     "msg": "PRs de agentes em mar/2026, ou 53 mil por dia. Em dez/2024* a coleta cobre só 8 dias: 539 PRs, 67 por dia.",
+     "filtros": {
+      "agentes": [],
+      "periodo": null,
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2024-12",
+      "2026-03"
+     ],
+     "pleg": "a esteira acelera com o volume do mês"
+    },
+    {
+     "big": "80%",
+     "msg": "dos PRs de abr/2025 eram do Devin (5 mil de 6,3 mil): no começo ele estava praticamente sozinho.",
+     "filtros": {
+      "agentes": [
+       "Devin"
+      ],
+      "periodo": [
+       "2024-12",
+       "2025-04"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2025-04"
+     ],
+     "fatia": true,
+     "pleg": "operários + Devin: a fábrica ainda é artesanal"
+    },
+    {
+     "big": "90%",
+     "msg": "dos 458 mil PRs de jun/2025 vieram do Codex (414 mil), que estreou em maio.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "periodo": [
+       "2025-04",
+       "2025-07"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2025-06"
+     ],
+     "fatia": true,
+     "pleg": "Codex chega: 9 de cada 10 caixas de jun/25"
+    },
+    {
+     "big": "−37%",
+     "msg": "é a queda do Codex de out para nov/2025 (463 → 293 mil), enquanto o Copilot sobe 43% (132 → 189 mil).",
+     "filtros": {
+      "agentes": [
+       "Codex",
+       "Copilot"
+      ],
+      "periodo": [
+       "2025-10",
+       "2025-11"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2025-10",
+      "2025-11"
+     ],
+     "dur": 6,
+     "pleg": "Codex 463 → 293 mil · Copilot 132 → 189 mil"
+    },
+    {
+     "big": "−94%",
+     "msg": "Jules: 115 mil PRs em jan/2026, 6,4 mil em fevereiro. Mudança no produto ou na detecção? A investigar.",
+     "filtros": {
+      "agentes": [
+       "Jules"
+      ],
+      "periodo": [
+       "2025-11",
+       "2026-02"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2026-01",
+      "2026-02"
+     ],
+     "dur": 3,
+     "extra": true,
+     "pleg": "Jules: 115 mil → 6,4 mil caixas por mês"
+    },
+    {
+     "big": "674 mil",
+     "msg": "PRs do Claude Code em mar/2026, contra 557 mil do Codex: o Claude Code vira o 1º.",
+     "filtros": {
+      "agentes": [
+       "Claude Code",
+       "Codex"
+      ],
+      "periodo": [
+       "2026-01",
+       "2026-03"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2026-03"
+     ],
+     "pleg": "mar/26: Claude Code 674 mil × Codex 557 mil"
+    },
+    {
+     "big": "41%",
+     "msg": "dos PRs de mar/2026 foram do Claude Code, contra 34% do Codex. Em jun/2025, o Codex tinha 90% do mês.",
+     "filtros": {
+      "agentes": [],
+      "periodo": null,
+      "recorte": "universo"
+     },
+     "destaque": [
+      "2025-06",
+      "2026-03"
+     ],
+     "pct": true,
+     "pleg": "participação: Claude Code = 41% das caixas de mar/26"
+    }
+   ]
+  },
+  {
+   "id": "pista",
+   "ato": "Ato 1 · Metodologia",
+   "estacao": "Pista externa",
+   "titulo": "A pista externa",
+   "grafico": "gap",
+   "pergunta": "Uma busca fora do AIDev acha mais Claude Code?",
+   "tituloGrafico": "PRs por mês: AIDev original (cheio) × busca no GitHub (hachurado) · número = busca ÷ AIDev",
+   "insights": [
+    {
+     "big": "10,9×",
+     "msg": "mais PRs do Claude Code achados pela busca “Generated with [Claude Code]” em mar–set/2025: 128 mil, contra 11,8 mil no AIDev original.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "serie": "Q2",
+      "recorte": "auditoria"
+     },
+     "destaque": [],
+     "pleg": "lupa externa: a busca acha 10,9× mais caixas"
+    },
+    {
+     "big": "0,83×",
+     "msg": "é a razão busca ÷ AIDev no Codex, o controle: a busca não infla. Em ago e set ela fica em 0,79 e 0,78, logo abaixo da faixa 0,8–1,2.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "serie": "C1",
+      "recorte": "auditoria"
+     },
+     "destaque": [
+      "2025-08",
+      "2025-09"
+     ],
+     "pleg": "controle Codex: busca ≈ AIDev (0,83×)"
+    },
+    {
+     "big": "0,86×",
+     "msg": "no Devin, o outro controle (0,78 em ago). Os controles ficam perto de 1; só o Claude Code salta com a busca.",
+     "filtros": {
+      "agentes": [
+       "Devin"
+      ],
+      "serie": "C2",
+      "recorte": "auditoria"
+     },
+     "destaque": [
+      "2025-08"
+     ],
+     "dur": 4,
+     "extra": true,
+     "pleg": "controle Devin: busca ≈ AIDev (0,86×)"
+    },
+    {
+     "big": "0,90×",
+     "msg": "na réplica da consulta original (Co-Authored-By): a busca reproduz o AIDev. A diferença vem do sinal que faltava.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "serie": "Q1",
+      "recorte": "auditoria"
+     },
+     "destaque": [],
+     "dur": 4,
+     "extra": true,
+     "pleg": "réplica do filtro antigo: busca ≈ AIDev (0,90×)"
+    }
+   ]
+  },
+  {
+   "id": "detector",
+   "ato": "Ato 1 · Metodologia",
+   "estacao": "Detector",
+   "titulo": "Quem a gente consegue ver?",
+   "grafico": "sinais",
+   "pergunta": "O método antigo enxergava o Claude Code?",
+   "tituloGrafico": "PRs do Claude Code por mês, pelo sinal que os identifica · fev/2025–mar/2026",
+   "insights": [
+    {
+     "big": "1,57 mi",
+     "msg": "PRs do Claude Code no universo, separados pelo sinal deixado no PR.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "sinais": [
+       "so",
+       "ambos",
+       "ganho",
+       "outros"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [],
+     "pleg": "1,57 mi caixas do Claude Code na esteira"
+    },
+    {
+     "big": "4,06%",
+     "msg": "era o que o filtro antigo (“Co-Authored-By: Claude”) via: 63.690 de 1,57 mi PRs.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "sinais": [
+       "so",
+       "ambos"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "so",
+      "ambos"
+     ],
+     "quadro": "antigo",
+     "pleg": "detector antigo: vê só 4 de cada 100 caixas"
+    },
+    {
+     "big": "24,5×",
+     "msg": "mais PRs ao somar “Generated with Claude Code”: +1,49 mi que o filtro antigo não via.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "sinais": [
+       "so",
+       "ambos",
+       "ganho"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "ganho"
+     ],
+     "pleg": "detector novo: +1,49 mi caixas reveladas"
+    },
+    {
+     "big": "20,39%",
+     "msg": "é a fatia real do Claude Code no universo. Pelo filtro antigo, pareceria ter só 1,03%.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "sinais": [
+       "so",
+       "ambos",
+       "ganho",
+       "outros"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [],
+     "quadro": "fatia",
+     "dur": 5,
+     "pleg": "fatia do Claude Code: 1% pelo filtro antigo, 20% agora"
+    },
+    {
+     "big": "3,6×",
+     "msg": "mais tempo até o merge no que o sinal antigo via (3,37 h, contra 0,93 h sem ele): o filtro também distorcia.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "sinais": [
+       "so",
+       "ambos"
+      ],
+      "recorte": "universo",
+      "quadro": "curado · outra medida: tempo até o merge"
+     },
+     "destaque": [
+      "so",
+      "ambos"
+     ],
+     "quadro": "vies",
+     "fundo": 0.25,
+     "pleg": "até o merge: 3,37 h no sinal antigo × 0,93 h sem ele"
+    }
+   ]
+  },
+  {
+   "id": "migracao",
+   "ato": "Ato 6 · Quem usa",
+   "estacao": "Migração",
+   "titulo": "Para onde os devs foram?",
+   "grafico": "migra",
+   "pergunta": "Quem trocou de agente de 2025 para 2026?",
+   "tituloGrafico": "Devs humanos por agente usado em 2025 (linhas) e em 2026 (colunas) · % de cada linha",
+   "insights": [
+    {
+     "big": "5,2%",
+     "msg": "dos 399 mil devs humanos usaram 2 ou mais agentes. A matriz mostra, para quem aparece nos dois anos, de onde veio e para onde foi.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "humanos"
+     },
+     "destaque": {},
+     "pleg": "operários trocando de robô: 5,2% usaram 2+ agentes"
+    },
+    {
+     "big": "91,3%",
+     "msg": "dos devs do Claude Code em 2025 continuaram nele em 2026 (10,4 mil): a maior retenção entre os quatro agentes.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "humanos"
+     },
+     "destaque": {
+      "lin": "Claude Code",
+      "col": "Claude Code"
+     },
+     "pleg": "Claude Code retém 91,3% dos seus devs"
+    },
+    {
+     "big": "17%",
+     "msg": "dos devs do Codex em 2025 usaram o Claude Code em 2026 (3,3 mil), e 26% dos do Cursor (1,0 mil): a coluna do Claude Code recebe de todos.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "humanos"
+     },
+     "destaque": {
+      "col": "Claude Code"
+     },
+     "pleg": "devs migram de Codex e Cursor para o Claude Code"
+    },
+    {
+     "big": "1,3%",
+     "msg": "dos PRs do Copilot vêm de contas humanas; Devin (0%) e Jules (0,01%) só usam contas bot e ficam fora. Esta cena não fala deles.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "humanos"
+     },
+     "destaque": {
+      "bot": true
+     },
+     "quadro": "bot",
+     "dur": 6,
+     "pleg": "Devin e Jules: só contas bot, fora desta cena"
+    }
+   ]
+  },
+  {
+   "id": "ritmo",
+   "ato": "Ato 2 · Ritmo",
+   "estacao": "Ritmo",
+   "titulo": "O ritmo da fábrica",
+   "grafico": "calendario",
+   "pergunta": "Em que dias a fábrica trabalhou mais?",
+   "tituloGrafico": "PRs por dia · 24/12/2024–31/03/2026 (463 dias) · cada lâmpada = 1 dia, colunas = semanas",
+   "insights": [
+    {
+     "big": "3.888",
+     "msg": "PRs em 18/03/2026, o dia mais cheio do curado (repos com ≥100★, 4,7% dos PRs), o recorte das próximas cenas, salvo aviso.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": {
+      "dia": "2026-03-18"
+     },
+     "anots": [
+      {
+       "dia": "2026-03-18",
+       "t": "18/03/2026 · 3.888 PRs"
+      }
+     ],
+     "pleg": "pico do curado: 3.888 PRs em 18/03/2026"
+    },
+    {
+     "big": "~10 mil",
+     "msg": "PRs/mês do Codex em jun–jul/2025 e 1,2 mil em dez/2025. No curado ele tem só 17% dos PRs (50% no universo).",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": {
+      "meses": [
+       "2025-06",
+       "2025-07"
+      ],
+      "meses2": [
+       "2025-12"
+      ]
+     },
+     "anots": [
+      {
+       "meses": [
+        "2025-06",
+        "2025-07"
+       ],
+       "t": "jun–jul/25: ~10 mil/mês"
+      },
+      {
+       "meses": [
+        "2025-12"
+       ],
+       "t": "dez/25: 1,2 mil"
+      }
+     ],
+     "pleg": "Codex: ~10 mil/mês em jun–jul/25, 1,2 mil em dez/25"
+    },
+    {
+     "big": "16,8 mil",
+     "msg": "PRs do Copilot em mar/2026. Eram 1,0 mil em mai/2025, e o volume subiu em todos os meses.",
+     "filtros": {
+      "agentes": [
+       "Copilot"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": {
+      "meses": [
+       "2026-03"
+      ]
+     },
+     "anots": [
+      {
+       "meses": [
+        "2025-05"
+       ],
+       "t": "mai/25: 1,0 mil"
+      },
+      {
+       "meses": [
+        "2026-03"
+       ],
+       "t": "mar/26: 16,8 mil"
+      }
+     ],
+     "pleg": "Copilot: sobe todo mês, até 16,8 mil em mar/26"
+    },
+    {
+     "big": "66%",
+     "msg": "dos PRs do curado em mar/2026 foram do Claude Code (65,4 mil): as lâmpadas laranja tomam 2026.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": {
+      "meses": [
+       "2026-01",
+       "2026-02",
+       "2026-03"
+      ]
+     },
+     "anots": [
+      {
+       "meses": [
+        "2026-01",
+        "2026-03"
+       ],
+       "t": "do curado: jan 55% · fev 60% · mar 66%"
+      }
+     ],
+     "pleg": "Claude Code: 66% das caixas de mar/26"
+    },
+    {
+     "big": "14%",
+     "msg": "dos PRs do Devin caem no fim de semana (uniforme seria 28,6%; Codex: 27%): pequeno, constante e de dia útil.",
+     "filtros": {
+      "agentes": [
+       "Devin"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": {
+      "fds": true
+     },
+     "dur": 3,
+     "extra": true,
+     "pleg": "Devin: só 14% das caixas no fim de semana"
+    }
+   ]
+  },
+  {
+   "id": "repos",
+   "ato": "Ato 5 · Ecossistema",
+   "estacao": "Repositórios",
+   "titulo": "Onde está o código?",
+   "grafico": "repos",
+   "pergunta": "Os PRs estão concentrados em poucos repos?",
+   "tituloGrafico": "Repositórios com mais PRs de agentes · cor = agente dominante; contorno = demais agentes no repositório",
+   "insights": [
+    {
+     "big": "12%",
+     "msg": "dos PRs do curado estão em só 10 dos 25.402 repositórios (0,04% deles).",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": [],
+     "quadro": "top10",
+     "pleg": "as 10 maiores pilhas = 12% das caixas do curado"
+    },
+    {
+     "big": "13.461",
+     "msg": "PRs em mochilang/mochi (325★), 100% do Codex: um repositório pequeno lidera o curado.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "mochilang/mochi"
+     ],
+     "dur": 5,
+     "pleg": "mochi: a pilha mais alta, 100% Codex"
+    },
+    {
+     "big": "60%",
+     "msg": "dos 5.248 PRs de openclaw/openclaw, o maior em estrelas (354 mil★), são do Claude Code.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "openclaw/openclaw"
+     ],
+     "dur": 3,
+     "extra": true,
+     "pleg": "openclaw: 60% Claude Code, 354 mil★"
+    },
+    {
+     "big": "−13.461",
+     "msg": "PRs: sem o mochi, lidera github/gh-aw (97% Copilot). O mochi volta nas taxas do Codex.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado",
+      "excluir": [
+       "mochilang/mochi"
+      ]
+     },
+     "destaque": [
+      "github/gh-aw"
+     ],
+     "dur": 5,
+     "pleg": "guindaste tira o mochi; gh-aw (Copilot) lidera"
+    },
+    {
+     "big": "35,9%",
+     "msg": "dos PRs do universo estão em 1% dos repositórios; 20% deles têm 83%, perto do 80/20.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado",
+      "quadro": "universo"
+     },
+     "destaque": [],
+     "quadro": "pareto",
+     "dur": 5,
+     "pleg": "universo: 1% dos repos = 35,9% das caixas"
+    }
+   ]
+  },
+  {
+   "id": "desfecho",
+   "ato": "Ato 3 · Desfecho",
+   "estacao": "Desfecho",
+   "titulo": "Aceito ou fechado?",
+   "grafico": "desfecho",
+   "pergunta": "Quantos PRs de cada agente viram merge?",
+   "tituloGrafico": "Desfecho dos PRs por agente (% dos PRs de cada agente) · cada esteira termina em aceito, descartado ou na fila",
+   "insights": [
+    {
+     "big": "58–75%",
+     "msg": "dos PRs viram merge, conforme o agente. O resto é fechado sem merge ou segue aberto.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": []
+    },
+    {
+     "big": "75,2%",
+     "msg": "de merge no Codex, a maior taxa; tirando só o mochi, cai a 71,6% e a liderança some.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "merged"
+     ],
+     "nota2": "sem o mochi: 71,6%"
+    },
+    {
+     "big": "31,6%",
+     "msg": "dos PRs do Copilot são fechados sem merge; seu merge, 60,6%, é o menor entre os três maiores.",
+     "filtros": {
+      "agentes": [
+       "Copilot"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "closed"
+     ],
+     "dur": 5
+    },
+    {
+     "big": "71,7%",
+     "msg": "de merge no Claude Code, o maior volume do curado (172,6 mil PRs).",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "merged"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tempo",
+   "ato": "Ato 3 · Velocidade",
+   "estacao": "Tempo",
+   "titulo": "Em quanto tempo?",
+   "grafico": "tempo",
+   "pergunta": "Quanto tempo um PR aceito leva até o merge?",
+   "tituloGrafico": "Tempo da abertura ao merge, só PRs com merge · caixa = 25% a 75% · linha fina = até 90% · relógio = mediana",
+   "insights": [
+    {
+     "big": "~35×",
+     "msg": "separa a mediana mais rápida (Codex, 4 min) da mais lenta (Copilot, 2,4 h). Todas ficam em até 2,4 h.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": []
+    },
+    {
+     "big": "4 min",
+     "msg": "é a mediana do Codex no curado (~40 s no universo); 25% dos seus merges vêm só do mochi.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "curado",
+      "extra": "universo"
+     },
+     "destaque": [
+      "Codex"
+     ]
+    },
+    {
+     "big": "5–11×",
+     "msg": "é quanto as medianas do curado superam as do universo (losangos): Claude Code 8 min no universo e 59 min no curado; Copilot 27 min e 2,4 h.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado",
+      "extra": "universo"
+     },
+     "destaque": [],
+     "uniAll": true,
+     "pleg": "universo × curado: no universo tudo entra 5 a 11× mais rápido"
+    },
+    {
+     "big": "2,4 h",
+     "msg": "é a mediana do Copilot, o mais lento: 1 em cada 4 PRs aceitos leva mais de 23 h.",
+     "filtros": {
+      "agentes": [
+       "Copilot"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "Copilot"
+     ],
+     "q3": true
+    },
+    {
+     "big": "59 min",
+     "msg": "é a mediana do Claude Code: 15× a do Codex, 2,4× mais rápida que a do Copilot.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "Claude Code"
+     ],
+     "dur": 5
+    }
+   ]
+  },
+  {
+   "id": "muro",
+   "ato": "Ato 5 · Ecossistema",
+   "estacao": "Muro",
+   "titulo": "O muro das estrelas",
+   "grafico": "muro",
+   "pergunta": "Onde o merge é instantâneo?",
+   "tituloGrafico": "Taxa de merge por faixa de estrelas do repositório, por agente · universo (inclui repos com 0★)",
+   "insights": [
+    {
+     "big": "6 de 6",
+     "msg": "agentes têm a menor taxa de merge nos repos com mais de 10 mil estrelas. Quanto mais gente olhando, menos PRs entram.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "universo"
+     },
+     "destaque": [
+      ">10k★"
+     ],
+     "pleg": "o muro: quanto mais estrelas, menos caixas passam"
+    },
+    {
+     "big": "90%",
+     "msg": "dos PRs do Claude Code em repos sem estrelas viram merge, com mediana de 5 min. São 749 mil PRs, quase metade dos dele.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "0★"
+     ],
+     "pleg": "Claude Code em repos 0★: 90% passam em 5 min"
+    },
+    {
+     "big": "52%",
+     "msg": "é o merge do Claude Code nos repos com mais de 10 mil estrelas, e a mediana sobe para 3,5 h: 45× mais lenta.",
+     "filtros": {
+      "agentes": [
+       "Claude Code"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      ">10k★"
+     ],
+     "pleg": "Claude Code em repos >10k★: 52% em 3,5 h"
+    },
+    {
+     "big": "40%",
+     "msg": "é o merge do Codex acima de 10 mil estrelas (87% sem estrelas, com mediana de 32 s). Merge rápido mora onde ninguém revisa.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "universo"
+     },
+     "destaque": [
+      "0★",
+      ">10k★"
+     ],
+     "dur": 6,
+     "pleg": "Codex: 87% em 32 s (0★) → 40% em 3,7 h (>10k★)"
+    }
+   ]
+  },
+  {
+   "id": "revisao",
+   "ato": "Ato 4 · Revisão",
+   "estacao": "Revisão",
+   "titulo": "Quem revisa?",
+   "grafico": "revisao",
+   "pergunta": "Alguém revisa esses PRs antes do merge?",
+   "tituloGrafico": "Revisão recebida por PR, por agente (% dos PRs de cada agente) · do mais rápido ao mais lento até o merge",
+   "insights": [
+    {
+     "big": "58–89%",
+     "msg": "dos PRs não têm revisão humana, conforme o agente. Os mais rápidos até o merge são os menos revisados (6 agentes; associação).",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": [],
+     "medRot": true
+    },
+    {
+     "big": "89%",
+     "msg": "dos PRs do Codex passam sem revisão humana (86% sem o mochi), e mesmo assim 75% deles viram merge.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "none",
+      "bot"
+     ],
+     "merge": true
+    },
+    {
+     "big": "43→84%",
+     "msg": "é o merge do Copilot sem → com revisão humana; no Devin, 38→88%. Associação, não causa.",
+     "filtros": {
+      "agentes": [
+       "Copilot",
+       "Devin"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "human",
+      "changes"
+     ],
+     "quadro": "rev"
+    },
+    {
+     "big": "96%",
+     "msg": "das revisões feitas por bots só comentam (251 mil revisões); humanos aprovam em 36% e pedem mudanças em 6%. Bot revisando não é gate.",
+     "filtros": {
+      "agentes": [],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "bot"
+     ],
+     "quadro": "estados",
+     "pleg": "bots só comentam: 96% das revisões de bot"
+    },
+    {
+     "big": "11%",
+     "msg": "dos PRs do Codex têm revisão humana (14% sem o mochi): merge rápido não é revisão.",
+     "filtros": {
+      "agentes": [
+       "Codex"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": [
+      "human",
+      "changes"
+     ],
+     "selo": true
+    }
+   ]
+  },
+  {
+   "id": "livre",
+   "ato": "Ato 6 · Exploração livre",
+   "estacao": "Sua vez",
+   "titulo": "Sua vez",
+   "grafico": "livre",
+   "pergunta": "Seu agente é rápido ou revisado?",
+   "tituloGrafico": "Painel coordenado: as 13 visualizações do BI + rapidez × revisão",
+   "insights": [
+    {
+     "big": "Rápido ≠ revisado",
+     "bfs": "60px",
+     "col": true,
+     "msg": "",
+     "rc": "De 67 a 53 mil PRs/dia · Codex liderou 2025 (universo) · Claude Code lidera mar/26",
+     "filtros": {
+      "agentes": [
+       "Claude Code",
+       "Codex",
+       "Copilot",
+       "Cursor",
+       "Jules",
+       "Devin"
+      ],
+      "recorte": "curado"
+     },
+     "destaque": []
+    }
+   ]
+  }
+ ]
+}

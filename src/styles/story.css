@@ -1,0 +1,383 @@
+/* Global storytelling layout and motion tokens */
+
+.story-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-cream-bg);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-min-size);
+  outline: none;
+  scroll-behavior: smooth;
+  text-align: left;
+}
+
+.story-root:focus-visible {
+  outline: 4px solid var(--color-highlight);
+  outline-offset: -4px;
+}
+
+.story-root button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.story-root button:focus-visible,
+.story-root [role="button"]:focus-visible,
+.story-block:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+.story-root svg text {
+  font-family: var(--font-sans);
+}
+
+/* Fixed top chrome (166px) */
+.story-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--top-chrome-height);
+  box-sizing: border-box;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 8px 32px;
+  background: var(--color-cream-bg);
+  box-shadow:
+    0 1px 0 var(--color-cream-border),
+    0 8px 16px rgba(251, 247, 238, 0.9);
+}
+
+.story-header-controls {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-status-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 24px;
+  white-space: nowrap;
+}
+
+.story-brand {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-secondary);
+}
+
+.story-status-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--color-ink-muted);
+}
+
+.story-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e3e7ec;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--color-navy-bg);
+}
+
+.story-stations {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.story-station-btn,
+.story-nav-btn,
+.story-chip-btn,
+.story-scale-btn {
+  min-height: var(--touch-target-min);
+  font-size: var(--text-min-size);
+}
+
+/* Cover section */
+.story-cover {
+  min-height: max(640px, calc(100vh - var(--top-chrome-height)));
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 24px 6% 56px;
+}
+
+/* Sticky scrollytelling grid */
+.story-scene {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  padding: 0 32px;
+  border-top: 1px solid var(--color-cream-border);
+}
+
+.story-narrative-col {
+  padding-top: 12vh;
+}
+
+.story-block {
+  padding: 20px 24px;
+  border-radius: var(--block-radius);
+  cursor: pointer;
+  transition:
+    opacity 0.5s ease,
+    box-shadow 0.5s ease,
+    background-color 0.5s ease;
+}
+
+.story-sticky-col {
+  position: sticky;
+  top: var(--top-chrome-height);
+  align-self: start;
+  height: calc(100vh - var(--top-chrome-height));
+  min-height: 600px;
+  box-sizing: border-box;
+  padding: 12px 0 16px;
+}
+
+.story-chart-card {
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--color-navy-bg);
+  border-radius: var(--card-radius);
+  padding: 14px 22px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-ink-on-navy-soft);
+}
+
+.story-plot-area {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tooltip */
+.story-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  max-width: 480px;
+  width: max-content;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-navy-tooltip);
+  box-shadow:
+    0 0 0 2px var(--color-highlight),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  color: var(--color-ink-on-navy);
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+/* Interactive hover highlights */
+.story-interactive {
+  cursor: pointer;
+}
+
+.story-interactive:hover,
+.story-interactive:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 1px;
+}
+
+.story-interactive-svg:hover {
+  stroke: var(--color-highlight);
+  stroke-width: 3px;
+}
+
+/* Transitions */
+.story-transition {
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s var(--ease-standard);
+}
+
+.story-bar-transition {
+  transition:
+    width 0.9s var(--ease-standard),
+    height 0.9s var(--ease-standard),
+    left 0.9s var(--ease-standard),
+    bottom 0.9s var(--ease-standard),
+    opacity 0.6s ease,
+    background-color 0.6s ease,
+    box-shadow 0.5s ease,
+    transform 0.9s var(--ease-standard);
+}
+
+.story-clock-hand {
+  transition: transform 1.6s var(--ease-standard);
+}
+
+.story-lamp {
+  transition:
+    opacity 0.7s ease,
+    background-color 0.7s ease;
+}
+
+.story-highlight {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.story-svg-mark {
+  transition:
+    opacity 0.5s ease,
+    stroke-width 0.4s ease,
+    r 0.4s ease;
+}
+
+/* Keyframes for FactoryPanel and entrance */
+.story-enter {
+  animation: story-enter 0.6s var(--ease-enter) both;
+}
+
+@keyframes story-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.factory-conveyor {
+  animation: factory-conveyor linear infinite;
+}
+
+@keyframes factory-conveyor {
+  to {
+    transform: translateX(24px);
+  }
+}
+
+.factory-crate-ride {
+  animation: factory-crate-ride linear infinite;
+}
+
+@keyframes factory-crate-ride {
+  from {
+    transform: translateX(-70px);
+  }
+  to {
+    transform: translateX(840px);
+  }
+}
+
+.factory-bob {
+  animation: factory-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes factory-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.factory-stamp {
+  animation: factory-stamp ease-in-out infinite;
+}
+
+@keyframes factory-stamp {
+  0%,
+  60% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(30px);
+  }
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.factory-scan {
+  animation: factory-scan 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes factory-scan {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+.factory-paused {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1080px) {
+  .story-scene {
+    grid-template-columns: 1fr;
+  }
+
+  .story-sticky-col {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 540px;
+  }
+
+  .story-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-root {
+    scroll-behavior: auto;
+  }
+
+  .story-transition,
+  .story-bar-transition,
+  .story-lamp,
+  .story-highlight,
+  .story-clock-hand,
+  .story-block,
+  .story-svg-mark {
+    transition: none;
+  }
+
+  .story-enter,
+  .factory-conveyor,
+  .factory-crate-ride,
+  .factory-bob,
+  .factory-stamp,
+  .factory-scan {
+    animation: none;
+  }
+}

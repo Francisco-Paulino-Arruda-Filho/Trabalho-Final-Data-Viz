@@ -1,0 +1,54 @@
+:root {
+  /* Surfaces */
+  --color-cream-bg: #fbf7ee;
+  --color-cream-muted: #f6f1e4;
+  --color-cream-border: #e0d9c8;
+  --color-navy-bg: #232c45;
+  --color-navy-deep: #1a2238;
+  --color-navy-tooltip: #0f1526;
+  --color-navy-panel: #2b3654;
+  --color-navy-surface: #36425f;
+  --color-navy-border: #4a5677;
+  --color-navy-subtle: #58678a;
+
+  /* Ink */
+  --color-ink-primary: #232c45;
+  --color-ink-strong: #1b2340;
+  --color-ink-body: #2a3558;
+  --color-ink-secondary: #36425f;
+  --color-ink-muted: #4a5677;
+  --color-ink-on-navy: #ffffff;
+  --color-ink-on-navy-soft: #e8ecf4;
+  --color-ink-on-navy-muted: #c9d1e2;
+  --color-ink-on-navy-subtle: #aeb8ce;
+
+  /* Highlight and warnings */
+  --color-highlight: #f2c14e;
+  --color-warn-bg: #fbe3dc;
+  --color-warn-ink: #7a2a14;
+  --color-grid-navy: rgba(255, 255, 255, 0.14);
+
+  /* Brand agent colors */
+  --color-agent-claude: #d97757;
+  --color-agent-codex: #ffffff;
+  --color-agent-copilot: #964bf0;
+  --color-agent-cursor: #c14895;
+  --color-agent-jules: #509af5;
+  --color-agent-devin: #31af94;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout metrics */
+  --top-chrome-height: 166px;
+  --touch-target-min: 44px;
+  --text-min-size: 16px;
+  --card-radius: 24px;
+  --block-radius: 16px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-enter: cubic-bezier(0.3, 1.3, 0.6, 1);
+}

@@ -5,20 +5,38 @@ import type { Repo } from "@/lib/types"
 import { setHoveredAgent } from "@/context/hoverStore"
 
 // ======================================================
-// 1. CONFIGURAÇÕES
+// 1. CONFIGURATION
 // ======================================================
 
 /**
- * Repositórios com mais PRs que esse valor
- * são considerados dominantes.
- *
- * Exemplos: mochi, AGI-Alpha-Agent e gh-aw.
+ * Repositories with at least this many PRs are classified as dominant
+ * (e.g. mochi, AGI-Alpha-Agent, gh-aw).
  */
 export const DOMINANT_MIN_PRS = 1000
 
+/**
+ * Discrete star ranges for curated repositories (>=100 stars).
+ */
+export const STAR_BUCKET_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [100, 199],
+  [200, 499],
+  [500, 999],
+  [1000, 4999],
+  [5000, 19999],
+  [20000, Number.POSITIVE_INFINITY],
+] as const
+
+export function starBucketToRange(bucket: number | null): [number, number] | null {
+  if (bucket === null || bucket < 0 || bucket >= STAR_BUCKET_RANGES.length) return null
+  const [min, max] = STAR_BUCKET_RANGES[bucket]
+  return [min, max]
+}
+
 // ======================================================
-// 2. FILTROS GLOBAIS
+// 2. GLOBAL FILTERS & BI DISPLAY MODES
 // ======================================================
+
+export type MonthlyYMode = "volume" | "log" | "share"
 
 export interface Filters {
   agents: string[]
@@ -39,38 +57,28 @@ export const EMPTY_FILTERS: Filters = {
 }
 
 // ======================================================
-// 3. COMPARAÇÃO ENTRE AGENTES
+// 3. AGENT COMPARISON
 // ======================================================
-//
-// O hover global NÃO fica aqui. Veja hoverStore.ts.
 
 export type CompareAgents = [string | null, string | null]
 
 // ======================================================
-// 4. INTERFACE DO CONTEXTO
+// 4. CONTEXT INTERFACE
 // ======================================================
 
 interface FilterApi {
-  // Filtros globais
+  // Global filters
   filters: Filters
   resetToken: number
   isFiltered: boolean
 
-  /**
-   * Agentes que realmente guiam o destaque e a filtragem:
-   * os agentes da comparação, quando há comparação;
-   * senão, os agentes do filtro convencional.
-   */
+  /** Agents currently guiding highlight and filtering (comparison takes precedence). */
   focusAgents: string[]
 
-  /**
-   * Cópia de `filters` em que `agents` é `focusAgents`.
-   * Use esta versão nos gráficos e em matchRepo para que
-   * todas as visões respondam à comparação.
-   */
+  /** Copy of `filters` with `agents` set to `focusAgents`. */
   focusFilters: Filters
 
-  // Ações dos filtros
+  // Filter actions
   toggleAgent: (agent: string) => void
   clearAgents: () => void
   setRange: (range: [string, string] | null) => void
@@ -81,65 +89,45 @@ interface FilterApi {
   setHideDominant: (value: boolean) => void
   reset: () => void
 
-  // Comparação entre agentes
+  // Agent comparison
   compareAgents: CompareAgents
   setCompareAgents: (agents: CompareAgents) => void
   clearComparison: () => void
-
-  /** Verdadeiro se pelo menos um agente foi escolhido na comparação. */
   hasComparison: boolean
+
+  // Scene 11 BI extensions
+  yMode: MonthlyYMode
+  setYMode: (mode: MonthlyYMode) => void
+  drawerTab: string | null
+  setDrawerTab: (tab: string | null) => void
+  starBucket: number | null
+  setStarBucket: (bucket: number | null) => void
 }
 
 // ======================================================
-// 5. CRIAÇÃO DO CONTEXTO
+// 5. CONTEXT CREATION & HELPERS
 // ======================================================
 
 const Ctx = createContext<FilterApi | null>(null)
 
-// ======================================================
-// 6. FUNÇÕES AUXILIARES
-// ======================================================
-
-/**
- * Verifica se duas tuplas possuem os mesmos valores.
- */
 function sameTuple<T>(a: [T, T] | null, b: [T, T] | null): boolean {
   return a === b || (!!a && !!b && a[0] === b[0] && a[1] === b[1])
 }
 
 // ======================================================
-// 7. PROVIDER
+// 6. PROVIDER
 // ======================================================
 
 export function FilterProvider({ children }: { children: ReactNode }) {
-  // ====================================================
-  // 7.1. ESTADOS DOS FILTROS
-  // ====================================================
-
-  const [filters, setFilters] = useState<Filters>({
-    ...EMPTY_FILTERS,
-  })
-
-  /**
-   * Muda quando os filtros são zerados.
-   * Utilizado para remontar gráficos com brushes internos.
-   */
+  const [filters, setFilters] = useState<Filters>({ ...EMPTY_FILTERS })
   const [resetToken, setResetToken] = useState(0)
-
-  // ====================================================
-  // 7.2. ESTADO DE COMPARAÇÃO
-  // ====================================================
-
   const [compareAgents, setCompareAgentsState] = useState<CompareAgents>([null, null])
+  const [yMode, setYMode] = useState<MonthlyYMode>("volume")
+  const [drawerTab, setDrawerTab] = useState<string | null>("P1")
+  const [starBucket, setStarBucketState] = useState<number | null>(null)
 
-  /**
-   * Atualiza os dois agentes da comparação.
-   *
-   * Impede comparar o mesmo agente consigo próprio.
-   */
   const setCompareAgents = useCallback((agents: CompareAgents) => {
     const [first, second] = agents
-
     setCompareAgentsState([first ?? null, second && second !== first ? second : null])
   }, [])
 
@@ -147,23 +135,13 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     setCompareAgentsState([null, null])
   }, [])
 
-  /** Agentes realmente escolhidos na comparação (0, 1 ou 2). */
   const compared = useMemo(
     () => compareAgents.filter((agent): agent is string => Boolean(agent)),
     [compareAgents],
   )
 
-  /**
-   * Existe comparação assim que um agente é escolhido.
-   * Com um só agente, a visão destaca apenas ele.
-   */
   const hasComparison = compared.length > 0
 
-  /**
-   * A comparação tem prioridade sobre o filtro de agentes.
-   * Todas as visões usam esta única fonte para decidir
-   * quais agentes estão em foco.
-   */
   const focusAgents = useMemo(
     () => (hasComparison ? compared : filters.agents),
     [hasComparison, compared, filters.agents],
@@ -174,10 +152,6 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     [filters, focusAgents],
   )
 
-  // ====================================================
-  // 8. FILTRO DE AGENTES
-  // ====================================================
-
   const toggleAgent = useCallback((agent: string) => {
     setFilters((f) => ({
       ...f,
@@ -186,30 +160,12 @@ export function FilterProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const clearAgents = useCallback(() => {
-    setFilters((f) => ({
-      ...f,
-      agents: [],
-    }))
+    setFilters((f) => ({ ...f, agents: [] }))
   }, [])
-
-  // ====================================================
-  // 9. FILTRO DE PERÍODO
-  // ====================================================
 
   const setRange = useCallback((range: [string, string] | null) => {
-    setFilters((f) =>
-      sameTuple(f.range, range)
-        ? f
-        : {
-            ...f,
-            range,
-          },
-    )
+    setFilters((f) => (sameTuple(f.range, range) ? f : { ...f, range }))
   }, [])
-
-  // ====================================================
-  // 10. FILTRO DE LINGUAGEM
-  // ====================================================
 
   const toggleLanguage = useCallback((language: string) => {
     setFilters((f) => ({
@@ -218,10 +174,6 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  // ====================================================
-  // 11. FILTRO DE REPOSITÓRIO
-  // ====================================================
-
   const toggleRepo = useCallback((repo: string) => {
     setFilters((f) => ({
       ...f,
@@ -229,45 +181,25 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  // ====================================================
-  // 12. FILTRO DE ESTRELAS
-  // ====================================================
-
   const setStarsRange = useCallback((range: [number, number] | null) => {
-    setFilters((f) =>
-      sameTuple(f.starsRange, range)
-        ? f
-        : {
-            ...f,
-            starsRange: range,
-          },
-    )
+    setFilters((f) => (sameTuple(f.starsRange, range) ? f : { ...f, starsRange: range }))
+  }, [])
+
+  const setStarBucket = useCallback((bucket: number | null) => {
+    setStarBucketState(bucket)
+    const range = starBucketToRange(bucket)
+    setFilters((f) => (sameTuple(f.starsRange, range) ? f : { ...f, starsRange: range }))
   }, [])
 
   const clearStarsRange = useCallback(() => {
-    setFilters((f) => ({
-      ...f,
-      starsRange: null,
-    }))
-
-    // Reinicia brushes internos.
+    setStarBucketState(null)
+    setFilters((f) => ({ ...f, starsRange: null }))
     setResetToken((t) => t + 1)
   }, [])
 
-  // ====================================================
-  // 13. OCULTAR REPOSITÓRIOS DOMINANTES
-  // ====================================================
-
   const setHideDominant = useCallback((value: boolean) => {
-    setFilters((f) => ({
-      ...f,
-      hideDominant: value,
-    }))
+    setFilters((f) => ({ ...f, hideDominant: value }))
   }, [])
-
-  // ====================================================
-  // 14. VERIFICAÇÃO DE FILTROS ATIVOS
-  // ====================================================
 
   const isFiltered =
     filters.agents.length > 0 ||
@@ -276,43 +208,24 @@ export function FilterProvider({ children }: { children: ReactNode }) {
     filters.repo !== null ||
     filters.starsRange !== null ||
     filters.hideDominant ||
+    starBucket !== null ||
     hasComparison
 
-  // ====================================================
-  // 15. LIMPAR TUDO
-  // ====================================================
-
   const reset = useCallback(() => {
-    // Limpa os filtros globais.
-    setFilters({
-      ...EMPTY_FILTERS,
-      agents: [],
-    })
-
-    // Remove o destaque temporário.
+    setFilters({ ...EMPTY_FILTERS, agents: [] })
+    setStarBucketState(null)
     setHoveredAgent(null)
-
-    // Remove os agentes da comparação.
     setCompareAgentsState([null, null])
-
-    // Reinicia os brushes internos.
     setResetToken((t) => t + 1)
   }, [])
 
-  // ====================================================
-  // 16. DISPONIBILIZAÇÃO DA API
-  // ====================================================
-
   const api = useMemo<FilterApi>(
     () => ({
-      // Filtros
       filters,
       resetToken,
       isFiltered,
       focusAgents,
       focusFilters,
-
-      // Ações dos filtros
       toggleAgent,
       clearAgents,
       setRange,
@@ -322,12 +235,16 @@ export function FilterProvider({ children }: { children: ReactNode }) {
       clearStarsRange,
       setHideDominant,
       reset,
-
-      // Comparação
       compareAgents,
       setCompareAgents,
       clearComparison,
       hasComparison,
+      yMode,
+      setYMode,
+      drawerTab,
+      setDrawerTab,
+      starBucket,
+      setStarBucket,
     }),
     [
       filters,
@@ -335,7 +252,6 @@ export function FilterProvider({ children }: { children: ReactNode }) {
       isFiltered,
       focusAgents,
       focusFilters,
-
       toggleAgent,
       clearAgents,
       setRange,
@@ -345,11 +261,14 @@ export function FilterProvider({ children }: { children: ReactNode }) {
       clearStarsRange,
       setHideDominant,
       reset,
-
       compareAgents,
       setCompareAgents,
       clearComparison,
       hasComparison,
+      yMode,
+      drawerTab,
+      starBucket,
+      setStarBucket,
     ],
   )
 
@@ -357,35 +276,19 @@ export function FilterProvider({ children }: { children: ReactNode }) {
 }
 
 // ======================================================
-// 17. HOOK DE ACESSO AO CONTEXTO
+// 7. HOOK & REPOSITORY MATCHER
 // ======================================================
 
 export function useFilters(): FilterApi {
   const value = useContext(Ctx)
 
   if (!value) {
-    throw new Error("useFilters deve ser usado dentro de FilterProvider")
+    throw new Error("useFilters must be used inside FilterProvider")
   }
 
   return value
 }
 
-// ======================================================
-// 18. FILTRO DE REPOSITÓRIOS
-// ======================================================
-
-/**
- * Verifica se um repositório passa pelos filtros globais.
- *
- * Passe `focusFilters` (e não `filters`) para que a comparação
- * entre agentes também filtre os repositórios.
- *
- * Utilizado por:
- * - RepositoriesChart
- * - ScatterChart
- * - ParetoChart
- * - NetworkChart
- */
 export function matchRepo(
   r: Repo,
   f: Filters,
@@ -394,22 +297,18 @@ export function matchRepo(
     ignoreAgents?: boolean
   } = {},
 ): boolean {
-  // Filtro por agente principal.
   if (!opts.ignoreAgents && f.agents.length > 0 && !f.agents.includes(r.main_agent)) {
     return false
   }
 
-  // Filtro por linguagem.
   if (f.language && r.language !== f.language) {
     return false
   }
 
-  // Filtro de repositórios dominantes.
   if (f.hideDominant && r.n_pr >= DOMINANT_MIN_PRS) {
     return false
   }
 
-  // Filtro por faixa de estrelas.
   if (
     !opts.ignoreStars &&
     f.starsRange &&

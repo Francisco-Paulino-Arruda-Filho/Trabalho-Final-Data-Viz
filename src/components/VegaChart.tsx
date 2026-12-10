@@ -9,74 +9,117 @@ import type { View } from "vega"
 import { getHoveredAgent, subscribeHoveredAgent } from "@/context/hoverStore"
 
 // ======================================================
-// 1. PROPRIEDADES
+// 1. TYPES
 // ======================================================
+
+export type VegaChartTheme = "navy" | "light"
 
 interface Props {
   spec: any
 
   renderer?: "svg" | "canvas"
 
-  // Clique em elementos do gráfico
+  /** Visual theme applied to Vega-Lite axes, grids, titles, and legends. Defaults to "navy". */
+  theme?: VegaChartTheme
+
+  // Click on chart elements
   onClick?: (datum: any | null, item: any | null) => void
 
-  // Hover em elementos do gráfico
+  // Hover on chart elements
   onHover?: (datum: any | null, item: any | null) => void
 
-  // Sinais do Vega que o gráfico emite (ex.: brush)
+  // Outgoing Vega signals (e.g. brush)
   signals?: Record<string, (value: any) => void>
 
   /**
-   * Valores empurrados PARA dentro do Vega (ex.: focusAgents).
-   * Aplicados com view.signal(...), sem recriar o gráfico.
-   * O spec precisa declarar um param com o mesmo nome.
+   * Incoming signal values pushed into Vega (e.g. focusAgents)
+   * via view.signal(...) without recreating the view.
    */
   signalValues?: Record<string, unknown>
 
   /**
-   * Nome do param do spec que recebe o agente sob o mouse
-   * (store global de hover). Ex.: "hoverAgent".
+   * Name of the Vega param that receives the globally hovered agent.
    */
   hoverSignal?: string
 }
 
 // ======================================================
-// 2. CONFIGURAÇÃO VISUAL PADRÃO
+// 2. THEME CONFIGURATIONS
 // ======================================================
 
-const BASE_CONFIG = {
+export const NAVY_VEGA_CONFIG = {
   font: "Inter, system-ui, -apple-system, sans-serif",
-
-  background: null,
-
+  background: "transparent",
   view: {
     stroke: null,
   },
-
+  title: {
+    font: "Space Grotesk, Inter, system-ui, sans-serif",
+    color: "#FFFFFF",
+    subtitleColor: "#C9D1E2",
+    fontSize: 16,
+    fontWeight: 700,
+  },
   axis: {
-    labelFontSize: 11,
+    labelColor: "#C9D1E2",
+    labelFontSize: 13,
+    titleColor: "#FFFFFF",
+    titleFont: "Space Grotesk, Inter, system-ui, sans-serif",
+    titleFontSize: 13,
+    titleFontWeight: 600,
+    gridColor: "rgba(255, 255, 255, 0.14)",
+    domainColor: "#58678A",
+    tickColor: "#58678A",
+  },
+  legend: {
+    labelColor: "#E8ECF4",
+    labelFontSize: 13,
+    titleColor: "#FFFFFF",
+    titleFont: "Space Grotesk, Inter, system-ui, sans-serif",
+    titleFontSize: 13,
+    symbolType: "circle",
+  },
+  header: {
+    labelColor: "#E8ECF4",
+    labelFontSize: 13,
+    titleColor: "#FFFFFF",
+    titleFontSize: 13,
+  },
+}
+
+export const LIGHT_VEGA_CONFIG = {
+  font: "Inter, system-ui, -apple-system, sans-serif",
+  background: null,
+  view: {
+    stroke: null,
+  },
+  axis: {
+    labelColor: "#334155",
+    labelFontSize: 12,
+    titleColor: "#1B2340",
     titleFontSize: 12,
     titleFontWeight: 500,
     gridColor: "#e6eaee",
     domainColor: "#9aa5b1",
     tickColor: "#9aa5b1",
   },
-
   legend: {
-    labelFontSize: 11,
+    labelColor: "#334155",
+    labelFontSize: 12,
+    titleColor: "#1B2340",
     titleFontSize: 12,
     symbolType: "circle",
   },
 }
 
+export function getVegaThemeConfig(theme: VegaChartTheme = "navy") {
+  return theme === "light" ? LIGHT_VEGA_CONFIG : NAVY_VEGA_CONFIG
+}
+
 // ======================================================
-// 3. APLICAÇÃO DE SINAIS
+// 3. SIGNAL APPLICATION
 // ======================================================
 
-/**
- * Atualiza sinais de uma view já criada.
- * Ignora (com aviso) sinais que o spec não declara.
- */
 function applySignals(view: View, values: Record<string, unknown>) {
   let changed = false
 
@@ -85,7 +128,7 @@ function applySignals(view: View, values: Record<string, unknown>) {
       view.signal(name, value)
       changed = true
     } catch {
-      console.warn(`O spec não declara o sinal: ${name}`)
+      console.warn(`Spec does not declare signal: ${name}`)
     }
   })
 
@@ -94,40 +137,32 @@ function applySignals(view: View, values: Record<string, unknown>) {
   try {
     view.run()
   } catch {
-    // A view pode ter sido finalizada durante a troca de spec.
+    // View may have been finalized while swapping specs.
   }
 }
 
 // ======================================================
-// 4. COMPONENTE
+// 4. COMPONENT
 // ======================================================
 
 export default function VegaChart({
   spec,
   renderer = "svg",
+  theme = "navy",
   onClick,
   onHover,
   signals,
   signalValues,
   hoverSignal,
 }: Props) {
-  // ====================================================
-  // 4.1. REFERÊNCIAS
-  // ====================================================
-
   const clickRef = useRef(onClick)
   const hoverRef = useRef(onHover)
   const signalsRef = useRef(signals)
   const signalValuesRef = useRef(signalValues)
   const hoverSignalRef = useRef(hoverSignal)
 
-  // View atual do Vega (null enquanto não foi criada).
   const viewRef = useRef<View | null>(null)
-
   const [embedError, setEmbedError] = useState<string | null>(null)
-
-  // Mantém os callbacks atualizados
-  // sem precisar recriar os listeners.
 
   clickRef.current = onClick
   hoverRef.current = onHover
@@ -135,32 +170,30 @@ export default function VegaChart({
   signalValuesRef.current = signalValues
   hoverSignalRef.current = hoverSignal
 
-  // ====================================================
-  // 4.2. ESPECIFICAÇÃO VEGA-LITE
-  // ====================================================
-
-  const fullSpec = useMemo(
-    () => ({
+  const fullSpec = useMemo(() => {
+    const baseConfig = getVegaThemeConfig(theme)
+    const specConfig = spec.config ?? {}
+    return {
       $schema: "https://vega.github.io/schema/vega-lite/v6.json",
-
       autosize: {
         type: "fit",
         contains: "padding",
       },
-
       ...spec,
-
       config: {
-        ...BASE_CONFIG,
-        ...(spec.config ?? {}),
+        ...baseConfig,
+        ...specConfig,
+        axis: {
+          ...baseConfig.axis,
+          ...(specConfig.axis ?? {}),
+        },
+        legend: {
+          ...baseConfig.legend,
+          ...(specConfig.legend ?? {}),
+        },
       },
-    }),
-    [spec],
-  )
-
-  // ====================================================
-  // 4.3. OPÇÕES DE INCORPORAÇÃO
-  // ====================================================
+    }
+  }, [spec, theme])
 
   const options = useMemo(
     () => ({
@@ -171,11 +204,6 @@ export default function VegaChart({
     [renderer],
   )
 
-  // ====================================================
-  // 4.4. SINAIS DE ENTRADA (React -> Vega)
-  // ====================================================
-
-  /** Valores de entrada atuais, incluindo o hover global. */
   const currentInputs = useCallback(() => {
     const inputs: Record<string, unknown> = {
       ...(signalValuesRef.current ?? {}),
@@ -188,7 +216,6 @@ export default function VegaChart({
     return inputs
   }, [])
 
-  // Mudou foco/comparação: atualiza a view existente.
   const signalValuesKey = JSON.stringify(signalValues ?? {})
 
   useEffect(() => {
@@ -198,7 +225,6 @@ export default function VegaChart({
     applySignals(view, currentInputs())
   }, [signalValuesKey, currentInputs])
 
-  // Mudou o agente sob o mouse (em qualquer gráfico).
   useEffect(() => {
     if (!hoverSignal) return
 
@@ -210,7 +236,6 @@ export default function VegaChart({
     })
   }, [hoverSignal])
 
-  // Libera a referência ao desmontar.
   useEffect(
     () => () => {
       viewRef.current = null
@@ -218,48 +243,27 @@ export default function VegaChart({
     [],
   )
 
-  // ====================================================
-  // 4.5. REGISTRO DOS EVENTOS
-  // ====================================================
-
   const handleNewView = useCallback(
     (result: any) => {
       const view = result?.view as View | undefined
 
       if (!view) {
         viewRef.current = null
-
         setEmbedError("O Vega não retornou uma visualização válida.")
         return
       }
 
       viewRef.current = view
-
       setEmbedError(null)
-
-      // Uma view nova nasce com os valores do spec.
-      // Reaplica o estado atual (foco, comparação, hover).
       applySignals(view, currentInputs())
-
-      // ----------------------------------------------
-      // CLIQUE
-      // ----------------------------------------------
 
       view.addEventListener("click", (_event: any, item: any) => {
         clickRef.current?.(item?.datum ?? null, item ?? null)
       })
 
-      // ----------------------------------------------
-      // HOVER
-      // ----------------------------------------------
-
       view.addEventListener("mouseover", (_event: any, item: any) => {
         hoverRef.current?.(item?.datum ?? null, item ?? null)
       })
-
-      // ----------------------------------------------
-      // SINAIS DE SAÍDA (Vega -> React)
-      // ----------------------------------------------
 
       Object.keys(signalsRef.current ?? {}).forEach((name) => {
         try {
@@ -267,50 +271,31 @@ export default function VegaChart({
             signalsRef.current?.[name]?.(value)
           })
         } catch {
-          console.warn(`Não foi possível registrar o sinal: ${name}`)
+          console.warn(`Could not register signal listener: ${name}`)
         }
       })
     },
     [currentInputs],
   )
 
-  // ====================================================
-  // 4.6. SAÍDA DO MOUSE DO GRÁFICO
-  // ====================================================
-
   const handleMouseLeave = useCallback(() => {
     hoverRef.current?.(null, null)
   }, [])
 
-  // ====================================================
-  // 4.7. TRATAMENTO DE ERROS
-  // ====================================================
-
   const handleError = useCallback((error: unknown) => {
-    console.error("Erro ao renderizar gráfico Vega-Lite:", error)
-
+    console.error("Failed to render Vega-Lite chart:", error)
     setEmbedError(error instanceof Error ? error.message : String(error))
   }, [])
 
-  // ====================================================
-  // 5. RENDERIZAÇÃO
-  // ====================================================
-
   return (
     <div className="vega-chart-container" onMouseLeave={handleMouseLeave}>
-      {/* Mensagem de erro */}
-
       {embedError && (
         <div className="chart-error">
           <strong>Não foi possível renderizar o gráfico.</strong>
-
           <p>{embedError}</p>
-
           <small>Consulte o console do navegador para mais detalhes.</small>
         </div>
       )}
-
-      {/* Visualização Vega-Lite */}
 
       <VegaEmbed spec={fullSpec} options={options} onEmbed={handleNewView} onError={handleError} />
     </div>
