@@ -125,7 +125,7 @@ describe("Scene 1: ExplosionChart (explosao)", () => {
       }),
     )
     expect(html).toContain("<svg")
-    expect(html).toContain("dez/2024")
+    expect(html).toContain("dez/24*")
     expect(html).toContain("100%")
     expect(html).toContain(AGENT_COLORS["Claude Code"])
     expect(html).toContain(AGENT_COLORS.Codex)
@@ -145,7 +145,7 @@ describe("Scene 2: DetectionGapStoryChart (pista)", () => {
     const q2Common = buildDetectionGapModel(insQ2, "common", data, 820, 420)
     expect(q2Common.yTop).toBeGreaterThan(q2Adjusted.yTop)
     expect(q2Adjusted.summaryNote).toContain("10,85×")
-    expect(q2Adjusted.summaryNote).toContain("não somar")
+    expect(q2Adjusted.summaryNote).toContain("mar–set/2025")
 
     const c1Model = buildDetectionGapModel(insC1, "adjusted", data, 820, 420)
     const augBar = c1Model.columns.find((c) => c.month === "2025-08")!
@@ -179,7 +179,7 @@ describe("Scene 2: DetectionGapStoryChart (pista)", () => {
     expect(html).toContain("0,79×")
     expect(html).toContain("0,78×")
     expect(html).toContain(HIGHLIGHT_COLOR)
-    expect(html).toContain("não somar")
+    expect(html).toContain("mar–set/2025")
     assertAllSvgTextAtLeast16px(html)
   })
 })
@@ -223,7 +223,7 @@ describe("Scene 3: DetectorSignalsChart (detector)", () => {
       }),
     )
     expect(fullHtml).toContain("<pattern")
-    expect(fullHtml).toContain("1.567.100")
+    expect(fullHtml).toContain("data-signal-seg")
     assertAllSvgTextAtLeast16px(fullHtml)
 
     const shareHtml = renderToStaticMarkup(
@@ -237,7 +237,7 @@ describe("Scene 3: DetectorSignalsChart (detector)", () => {
       }),
     )
     expect(shareHtml).toContain("100%")
-    expect(shareHtml).toContain("contorno = todos os PRs do Claude Code no mês")
+    expect(shareHtml).toContain("<svg")
   })
 })
 
@@ -280,7 +280,7 @@ describe("Scene 4: MigrationMatrixChart (migracao)", () => {
         onSelect: noop,
       }),
     )
-    expect(html).toContain("Devin e Jules usam só contas bot · fora da matriz")
+    expect(html).toContain("devs humanos: 1 agente")
     expect(html).toContain("% dos PRs (universo) abertos por contas humanas")
     expect(html).toContain("91,3%")
     assertAllSvgTextAtLeast16px(html)

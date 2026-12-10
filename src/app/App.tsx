@@ -43,7 +43,7 @@ const BI_STEP_INDEX = Math.max(
   STEPS.findIndex((entry) => SCENES[entry.sceneIndex]?.chartKind === "bi"),
 )
 
-const TOP_CHROME_OFFSET_PX = 172
+const TOP_CHROME_OFFSET_PX = 166
 const PROGRAMMATIC_SCROLL_LOCK_MS = 750
 
 /**
@@ -242,23 +242,36 @@ export function AppShell({
 
   const handleNavigateStep = useCallback((targetStep: number) => {
     if (typeof window === "undefined" || typeof document === "undefined") return
-    programmaticScrollUntilRef.current = Date.now() + PROGRAMMATIC_SCROLL_LOCK_MS
+    const prefersReducedMotion = Boolean(
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    )
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth"
+    programmaticScrollUntilRef.current =
+      Date.now() + (prefersReducedMotion ? 120 : PROGRAMMATIC_SCROLL_LOCK_MS)
 
     if (targetStep === 0) {
-      window.scrollTo({ top: 0, behavior: "smooth" })
+      window.scrollTo({ top: 0, behavior })
       return
     }
 
     const targetEl = document.querySelector<HTMLElement>(`[data-step-index="${targetStep}"]`)
     if (!targetEl) return
 
+    const stepEntry = STEPS[targetStep]
     if (targetStep === BI_STEP_INDEX) {
       const top = targetEl.getBoundingClientRect().top + window.scrollY - TOP_CHROME_OFFSET_PX
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" })
+      window.scrollTo({ top: Math.max(0, top), behavior })
       return
     }
 
-    targetEl.scrollIntoView({ behavior: "smooth", block: "center" })
+    if (stepEntry && stepEntry.insightIndex === 0) {
+      const sceneSection = targetEl.closest<HTMLElement>(".story-scene") ?? targetEl
+      const top = sceneSection.getBoundingClientRect().top + window.scrollY - TOP_CHROME_OFFSET_PX
+      window.scrollTo({ top: Math.max(0, top), behavior })
+      return
+    }
+
+    targetEl.scrollIntoView({ behavior, block: "center" })
   }, [])
 
   if (error) {

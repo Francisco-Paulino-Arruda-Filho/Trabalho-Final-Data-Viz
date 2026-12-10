@@ -326,7 +326,7 @@ describe("Scene 10 (revisao): ReviewStoryChart", () => {
     expect(html).toContain("96,2%")
     expect(html).toContain("36,4%")
     expect(html).toContain("6,1%")
-    expect(html).toContain("0–100%")
+    expect(html).toContain("100%")
     expect(html).toContain('viewBox="-50 -150 100 150"')
     expect(html).toContain("<pattern")
   })

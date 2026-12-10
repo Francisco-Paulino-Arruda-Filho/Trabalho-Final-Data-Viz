@@ -39,13 +39,6 @@ const SIGNAL_LABELS: Record<ClaudeSignalKey, string> = {
   outros: "outros meios",
 }
 
-const SIGNAL_SHORT_LABELS: Record<ClaudeSignalKey, string> = {
-  so: "só Co-Authored-By",
-  ambos: "ambos",
-  ganho: "só “Generated with”",
-  outros: "outros",
-}
-
 const SIGNAL_COLORS: Record<ClaudeSignalKey, string> = {
   so: "#F4B49A",
   ambos: AGENT_COLORS["Claude Code"],
@@ -425,14 +418,6 @@ export function DetectorSignalsChart({
     [onSelect],
   )
 
-  const handleLegendClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
-      const sig = event.currentTarget.dataset.signal
-      if (sig) onSelect("signal", sig)
-    },
-    [onSelect],
-  )
-
   return (
     <div
       ref={containerRef}
@@ -621,72 +606,7 @@ export function DetectorSignalsChart({
             </g>
           )
         })}
-
-        {/* Bottom footnote */}
-        <text
-          x={model.plotLeft}
-          y={model.plotBottom + 56}
-          fontSize={16}
-          fill={NEUTRAL_COLORS.muted}
-        >
-          {model.note}
-        </text>
       </svg>
-
-      {/* Clickable signal legend */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 10,
-          alignItems: "center",
-          paddingTop: 6,
-          paddingLeft: 12,
-          fontSize: 16,
-        }}
-      >
-        {SIGNAL_KEYS.map((key) => {
-          const active = model.activeSignals.includes(key)
-          const swatchBg =
-            key === "ganho"
-              ? `repeating-linear-gradient(135deg, ${AGENT_COLORS["Claude Code"]} 0 6px, #B05A3D 6px 10px)`
-              : SIGNAL_COLORS[key]
-          return (
-            <button
-              key={key}
-              type="button"
-              data-signal={key}
-              aria-pressed={active && model.isPartial}
-              onClick={handleLegendClick}
-              style={{
-                minHeight: 44,
-                padding: "0 10px",
-                border: "1px solid #4A5677",
-                borderRadius: 8,
-                background: active ? "rgba(255,255,255,0.08)" : "transparent",
-                color: active ? "#FFFFFF" : "#AEB8CE",
-                opacity: active ? 1 : 0.45,
-                fontSize: 16,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                cursor: "pointer",
-              }}
-            >
-              <span
-                style={{
-                  width: 18,
-                  height: 12,
-                  borderRadius: 3,
-                  background: swatchBg,
-                  display: "inline-block",
-                }}
-              />
-              {SIGNAL_SHORT_LABELS[key]}
-            </button>
-          )
-        })}
-      </div>
     </div>
   )
 }

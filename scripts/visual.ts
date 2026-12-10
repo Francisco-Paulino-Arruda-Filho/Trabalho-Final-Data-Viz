@@ -206,6 +206,14 @@ async function clickStation(page: Page, stationNumber: number): Promise<void> {
     .locator(`.story-stations button[aria-label^="Cena ${stationNumber}:"]`)
     .first()
   await button.click({ timeout: 10000 })
+  await page.waitForFunction(
+    (num) => {
+      const btn = document.querySelector(`.story-stations button[aria-label^="Cena ${num}:"]`)
+      return btn?.getAttribute("aria-current") === "step"
+    },
+    stationNumber,
+    { timeout: 10000 },
+  )
   await page.waitForTimeout(waitMs)
 }
 
@@ -222,6 +230,7 @@ async function runStorySuite(): Promise<void> {
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor: 1,
     })
+    await page.emulateMedia({ reducedMotion: "reduce" })
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     page.on("response", (response) => {
@@ -231,6 +240,7 @@ async function runStorySuite(): Promise<void> {
     })
 
     await page.goto(url, { waitUntil: "networkidle", timeout: 45000 })
+    await page.addStyleTag({ content: "html, .story-root { scroll-behavior: auto !important; }" })
     await waitForStoryReady(page)
     await page.waitForTimeout(waitMs)
 
@@ -256,12 +266,14 @@ async function runStorySuite(): Promise<void> {
       await clickStation(page, stationNumber)
       await saveShot(page, `visual-results/scene-${sceneSlugs[i]}.png`, false)
 
+      const activeScene = page.locator(".story-scene").nth(i)
+
       // Capture interactive scale-toggle state on Scene 1
       if (stationNumber === 1) {
         const nextBtn = page.getByRole("button", { name: "Próximo insight" })
         await nextBtn.click({ timeout: 10000 })
         await page.waitForTimeout(waitMs)
-        const scaleBtn = page.locator(".story-scale-btn").first()
+        const scaleBtn = activeScene.locator(".story-scale-btn").first()
         if ((await scaleBtn.count()) > 0 && (await scaleBtn.isEnabled())) {
           await scaleBtn.click({ timeout: 10000 })
           await page.waitForTimeout(waitMs)
@@ -274,7 +286,7 @@ async function runStorySuite(): Promise<void> {
         const nextBtn = page.getByRole("button", { name: "Próximo insight" })
         await nextBtn.click({ timeout: 10000 })
         await page.waitForTimeout(waitMs)
-        const chipBtn = page.locator(".story-chip-btn").first()
+        const chipBtn = activeScene.locator(".story-chip-btn").first()
         if ((await chipBtn.count()) > 0 && (await chipBtn.isEnabled())) {
           await chipBtn.click({ timeout: 10000 })
           await page.waitForTimeout(waitMs)

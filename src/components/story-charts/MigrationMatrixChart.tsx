@@ -218,7 +218,7 @@ export function buildMigrationMatrixModel(
   const l2 = loyalty[2] ?? { pct: 0, users: 0 }
   const loyaltyTotal = l0.users + l1.users + l2.users
 
-  const footerNote = `devs humanos: 1 agente ${formatPercent(l0.pct, 1)} · 2 agentes ${formatPercent(l1.pct, 1)} · 3+ ${formatPercent(l2.pct, 1)} (de ${formatInt(loyaltyTotal)}) · Devin e Jules: só contas bot, fora da matriz`
+  const footerNote = `devs humanos: 1 agente ${formatPercent(l0.pct, 1)} · 2 agentes ${formatPercent(l1.pct, 1)} · 3+ ${formatPercent(l2.pct, 1)} (de ${formatInt(loyaltyTotal)})`
 
   return {
     width: safeW,
@@ -373,34 +373,6 @@ export function MigrationMatrixChart({
       }}
       onMouseLeave={handleClearTooltip}
     >
-      {/* Fixed red warning pill */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-        }}
-      >
-        <span
-          role="note"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            minHeight: 34,
-            padding: "4px 12px",
-            borderRadius: 999,
-            background: "#FBE3DC",
-            color: "#7A2A14",
-            fontSize: 16,
-            fontWeight: 600,
-          }}
-        >
-          {model.warningPillText}
-        </span>
-      </div>
-
       <div style={{ position: "relative", flex: "1 1 auto", minHeight: 300 }}>
         <svg
           ref={svgRef}

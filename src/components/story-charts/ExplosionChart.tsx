@@ -198,7 +198,7 @@ export function buildExplosionChartModel(
       axisLabel = prevHl ? shortMonthOnly(m) : `${formatMonthLabel(m)}${isPartial ? "*" : ""}`
     } else if (isPartial && !nextHl) {
       axisLabel = "dez/24*"
-    } else if (k % 2 === 1 && !prevHl && !nextHl) {
+    } else if (k >= 2 && k % 2 === 0 && !prevHl && !nextHl) {
       axisLabel = formatMonthLabel(m)
     }
 
@@ -274,7 +274,11 @@ export function buildExplosionChartModel(
     }
 
     const topValueForCallout = isShare ? 100 : showGhost ? allTotal : filteredTotal
-    const calloutY = Math.max(20, yScale(topValueForCallout) - 8)
+    const minCalloutTop = calloutLines.length > 1 ? 42 : 24
+    const calloutY = Math.min(
+      plotBottom - 18,
+      Math.max(minCalloutTop, yScale(topValueForCallout) - 12),
+    )
 
     const agentParts = AGENTS.filter((a) => (data.monthlyUniverse[a]?.[k] ?? 0) > 0).map((a) => {
       const v = data.monthlyUniverse[a][k]
@@ -669,11 +673,6 @@ export function ExplosionChart({
             </g>
           )
         })}
-
-        {/* Footnote on partial December 2024 */}
-        <text x={model.plotLeft} y={model.height - 8} fontSize={16} fill={NEUTRAL_COLORS.muted}>
-          {model.note}
-        </text>
       </svg>
     </div>
   )

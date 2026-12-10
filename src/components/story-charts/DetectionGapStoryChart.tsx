@@ -201,7 +201,7 @@ export function buildDetectionGapModel(
 
   const totalRatio = totalAidev > 0 ? totalSearch / totalAidev : 0
   const totalRatioText = `${formatDecimal(totalRatio, 2)}×`
-  const summaryNote = `mar–set/2025: busca ${formatInt(totalSearch)} ÷ AIDev ${formatInt(totalAidev)} = ${totalRatioText} · auditoria histórica: janela e fonte diferentes da P18 (não somar)`
+  const summaryNote = `mar–set/2025: busca ${formatInt(totalSearch)} ÷ AIDev ${formatInt(totalAidev)} = ${totalRatioText}`
 
   return {
     width: safeW,
@@ -342,14 +342,6 @@ export function DetectionGapStoryChart({
         const month = event.currentTarget.dataset.month
         if (month) onSelect("month", month)
       }
-    },
-    [onSelect],
-  )
-
-  const handleSeriesClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
-      const seriesKey = event.currentTarget.dataset.series
-      if (seriesKey) onSelect("series", seriesKey)
     },
     [onSelect],
   )
@@ -499,88 +491,11 @@ export function DetectionGapStoryChart({
           )
         })}
 
-        {/* Summary ratio & non-additive warning */}
+        {/* Summary ratio */}
         <text x={model.plotLeft} y={model.plotBottom + 54} fontSize={16} fill={HIGHLIGHT_COLOR}>
           {model.summaryNote}
         </text>
       </svg>
-
-      {/* Series legend / clickable switcher */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 10,
-          alignItems: "center",
-          paddingTop: 6,
-          paddingLeft: 12,
-          fontSize: 16,
-        }}
-      >
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#C9D1E2" }}>
-          <span
-            style={{
-              width: 18,
-              height: 12,
-              borderRadius: 3,
-              background: model.seriesColor,
-              display: "inline-block",
-            }}
-          />
-          AIDev original
-        </span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#C9D1E2" }}>
-          <span
-            style={{
-              width: 18,
-              height: 12,
-              borderRadius: 3,
-              border: `2px solid ${model.seriesColor}`,
-              background: `repeating-linear-gradient(135deg, ${model.seriesColor} 0 4px, rgba(35,44,69,0.9) 4px 7px)`,
-              display: "inline-block",
-            }}
-          />
-          busca no GitHub
-        </span>
-        <span style={{ flex: 1 }} />
-        {ALL_SERIES.map((key) => {
-          const active = model.series === key
-          const color = AGENT_COLORS[SERIES_AGENT[key]]
-          return (
-            <button
-              key={key}
-              type="button"
-              data-series={key}
-              aria-pressed={active}
-              onClick={handleSeriesClick}
-              style={{
-                minHeight: 44,
-                padding: "0 10px",
-                border: active ? `2px solid ${HIGHLIGHT_COLOR}` : "1px solid #4A5677",
-                borderRadius: 8,
-                background: active ? "rgba(255,255,255,0.12)" : "transparent",
-                color: active ? "#FFFFFF" : "#C9D1E2",
-                fontSize: 16,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                cursor: "pointer",
-              }}
-            >
-              <span
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 2,
-                  background: color,
-                  display: "inline-block",
-                }}
-              />
-              {key} · {SERIES_AGENT[key]}
-            </button>
-          )
-        })}
-      </div>
     </div>
   )
 }

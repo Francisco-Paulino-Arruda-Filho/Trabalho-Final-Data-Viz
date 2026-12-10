@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type KeyboardEvent, type MouseEvent } from "react"
 import * as d3 from "d3"
-import { AGENT_COLORS, HIGHLIGHT_COLOR, NAVY_BG } from "@/lib/colors"
+import { AGENT_COLORS, HIGHLIGHT_COLOR } from "@/lib/colors"
 import type { AggregatedData } from "@/data/aggregations"
 import type { InsightDefinition, ScaleMode, StoryChartProps } from "@/data/storyScript"
 import {
@@ -318,32 +318,6 @@ export function TopReposStoryChart({
         gap: "4px",
       }}
     >
-      {model.isAdjustedAfterExclusion && (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            marginBottom: "2px",
-          }}
-        >
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              padding: "2px 10px",
-              borderRadius: "8px",
-              background: HIGHLIGHT_COLOR,
-              color: NAVY_BG,
-              fontFamily: "var(--font-mono)",
-              fontSize: "16px",
-              fontWeight: 600,
-            }}
-          >
-            escala ajustada
-          </span>
-        </div>
-      )}
-
       <div style={{ display: "flex", flexDirection: "column" }}>
         {model.rows.map((row) => (
           <div
@@ -491,29 +465,6 @@ export function TopReposStoryChart({
         </div>
         <span style={{ width: "230px", flex: "none", fontSize: "16px", color: "#AEB8CE" }}>
           PRs no curado
-        </span>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "16px",
-          paddingTop: "4px",
-          fontSize: "16px",
-          color: "#C9D1E2",
-        }}
-      >
-        <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-          <span
-            style={{
-              width: "22px",
-              height: "14px",
-              borderRadius: "4px",
-              boxShadow: "inset 0 0 0 2px #7C87A3",
-            }}
-          />
-          demais agentes no repositório
         </span>
       </div>
 

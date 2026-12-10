@@ -53,12 +53,12 @@ export function buildAgentLegendModel(
     g === "signals" ? ["Claude Code"] : g === "migration" ? MIGRATION_AGENTS : AGENTS
 
   const agentButtons: AgentLegendButton[] =
-    g === "gap"
+    g === "gap" || g === "signals"
       ? []
       : AGENTS.map((agent) => ({
           agent,
           color: AGENT_COLORS[agent],
-          enabled: g !== "signals" && enabledAgents.includes(agent),
+          enabled: enabledAgents.includes(agent),
           isFocused: focused.includes(agent),
         }))
 
