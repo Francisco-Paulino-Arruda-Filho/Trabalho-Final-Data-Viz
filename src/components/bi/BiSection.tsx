@@ -296,7 +296,7 @@ export default function BiSection({
           title="8 · Distribuição do tempo até o merge"
           question="Além da mediana, quão dispersos são os tempos até o merge?"
           slice="curado"
-          base="Base: apenas PRs integrados (quantis agregados: mínimo, Q1, mediana, Q3, máximo)."
+          base="Base: apenas PRs integrados (quantis agregados: Q1, mediana, Q3 e P90; mínimo e máximo no tooltip)."
           reactsTo={["agent"]}
           defines="agente"
         >

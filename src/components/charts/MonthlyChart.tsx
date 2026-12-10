@@ -27,8 +27,9 @@ export const MONTHLY_Y_MODES: { id: MonthlyYMode; label: string }[] = [
 // 2. FORMATAÇÃO DOS MESES
 // ======================================================
 
-const MONTH_EXPR =
-  "['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][utcmonth(datum.value)] + ' ' + utcFormat(datum.value,'%y')"
+// "dez/24" — same month format as the storytelling scenes and the other BI cards
+export const MONTHLY_MONTH_LABEL_EXPR =
+  "['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][utcmonth(datum.value)] + '/' + utcFormat(datum.value,'%y')"
 
 // ======================================================
 // 3. COMPONENTE
@@ -115,7 +116,7 @@ export default function MonthlyChart({
         title: "Mês",
         axis: {
           values: ticks,
-          labelExpr: MONTH_EXPR,
+          labelExpr: MONTHLY_MONTH_LABEL_EXPR,
           labelAngle: 0,
         },
       },

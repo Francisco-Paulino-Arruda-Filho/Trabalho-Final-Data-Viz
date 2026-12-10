@@ -106,6 +106,112 @@ export function prepareLanguageCells(
   }
 }
 
+/** Pure Vega-Lite spec for the language × agent heatmap (testable without React). */
+export function buildLanguagesSpec(rows: LanguageCell[], langOrder: string[]) {
+  return {
+    width: "container",
+    height: { step: 28 },
+    data: { values: rows },
+    encoding: {
+      x: {
+        field: "agent",
+        type: "nominal",
+        sort: [...AGENTS],
+        title: null,
+        axis: {
+          orient: "top",
+          labelAngle: 0,
+          labelFontSize: 12,
+          // "Claude Code" em duas linhas: colunas estreitas sem sobreposição (V-01).
+          labelExpr: "split(datum.label, ' ')",
+          labelLineHeight: 13,
+          // Vega desenha a 2ª linha abaixo da base: folga para não tocar as células.
+          labelPadding: 19,
+        },
+      },
+      y: {
+        field: "language",
+        type: "nominal",
+        sort: langOrder,
+        title: null,
+        axis: { labelFontSize: 12 },
+      },
+    },
+    layer: [
+      {
+        mark: {
+          type: "rect",
+          cursor: "pointer",
+          stroke: NAVY_BG,
+        },
+        encoding: {
+          color: {
+            field: "rate",
+            type: "quantitative",
+            title: "Taxa de merge (resolvidos)",
+            scale: {
+              domain: [0, 1],
+              range: [...NAVY_SEQUENTIAL_SCALE],
+            },
+            // Legenda abaixo da grade libera a largura do cartão para as colunas (V-01).
+            legend: {
+              format: "%",
+              orient: "bottom",
+              direction: "horizontal",
+              gradientLength: 180,
+              titleLimit: 260,
+            },
+          },
+          opacity: {
+            field: "op",
+            type: "quantitative",
+            scale: { domain: [0, 1], range: [0, 1] },
+            legend: null,
+          },
+          stroke: {
+            condition: { test: "datum.selw > 0", value: HIGHLIGHT_COLOR },
+            value: NAVY_BG,
+          },
+          strokeWidth: {
+            condition: { test: "datum.selw > 0", value: 2.5 },
+            value: 1,
+          },
+          tooltip: [
+            { field: "language", title: "Linguagem" },
+            { field: "agent", title: "Agente" },
+            { field: "rate", title: "Taxa de merge (entre resolvidos)", format: ".1%" },
+            { field: "resolved", title: "PRs resolvidos", format: "," },
+            { field: "merged", title: "Integrados", format: "," },
+            { field: "closed", title: "Fechados sem merge", format: "," },
+            { field: "open", title: "Abertos (fora da taxa)", format: "," },
+          ],
+        },
+      },
+      {
+        mark: {
+          type: "text",
+          fontSize: 11,
+          fontWeight: 600,
+          baseline: "middle",
+        },
+        encoding: {
+          text: { field: "label", type: "nominal" },
+          color: {
+            condition: { test: "datum.rate > 0.55", value: "#0F1526" },
+            value: "#FFFFFF",
+          },
+          opacity: {
+            field: "op",
+            type: "quantitative",
+            scale: { domain: [0, 1], range: [0, 1] },
+            legend: null,
+          },
+        },
+      },
+    ],
+  }
+}
+
 export default function LanguagesChart({ data }: { data: LanguageRow[] }) {
   const { focusFilters, toggleLanguage } = useFilters()
 
@@ -114,102 +220,7 @@ export default function LanguagesChart({ data }: { data: LanguageRow[] }) {
     [data, focusFilters],
   )
 
-  const spec = useMemo(
-    () => ({
-      width: "container",
-      height: { step: 28 },
-      data: { values: rows },
-      encoding: {
-        x: {
-          field: "agent",
-          type: "nominal",
-          sort: [...AGENTS],
-          title: null,
-          axis: {
-            orient: "top",
-            labelAngle: 0,
-            labelFontSize: 12,
-          },
-        },
-        y: {
-          field: "language",
-          type: "nominal",
-          sort: langOrder,
-          title: null,
-          axis: { labelFontSize: 12 },
-        },
-      },
-      layer: [
-        {
-          mark: {
-            type: "rect",
-            cursor: "pointer",
-            stroke: NAVY_BG,
-          },
-          encoding: {
-            color: {
-              field: "rate",
-              type: "quantitative",
-              title: "Taxa de merge (resolvidos)",
-              scale: {
-                domain: [0, 1],
-                range: [...NAVY_SEQUENTIAL_SCALE],
-              },
-              legend: {
-                format: "%",
-                gradientLength: 140,
-              },
-            },
-            opacity: {
-              field: "op",
-              type: "quantitative",
-              scale: { domain: [0, 1], range: [0, 1] },
-              legend: null,
-            },
-            stroke: {
-              condition: { test: "datum.selw > 0", value: HIGHLIGHT_COLOR },
-              value: NAVY_BG,
-            },
-            strokeWidth: {
-              condition: { test: "datum.selw > 0", value: 2.5 },
-              value: 1,
-            },
-            tooltip: [
-              { field: "language", title: "Linguagem" },
-              { field: "agent", title: "Agente" },
-              { field: "rate", title: "Taxa de merge (entre resolvidos)", format: ".1%" },
-              { field: "resolved", title: "PRs resolvidos", format: "," },
-              { field: "merged", title: "Integrados", format: "," },
-              { field: "closed", title: "Fechados sem merge", format: "," },
-              { field: "open", title: "Abertos (fora da taxa)", format: "," },
-            ],
-          },
-        },
-        {
-          mark: {
-            type: "text",
-            fontSize: 12,
-            fontWeight: 600,
-            baseline: "middle",
-          },
-          encoding: {
-            text: { field: "label", type: "nominal" },
-            color: {
-              condition: { test: "datum.rate > 0.55", value: "#0F1526" },
-              value: "#FFFFFF",
-            },
-            opacity: {
-              field: "op",
-              type: "quantitative",
-              scale: { domain: [0, 1], range: [0, 1] },
-              legend: null,
-            },
-          },
-        },
-      ],
-    }),
-    [rows, langOrder],
-  )
+  const spec = useMemo(() => buildLanguagesSpec(rows, langOrder), [rows, langOrder])
 
   return (
     <div>
