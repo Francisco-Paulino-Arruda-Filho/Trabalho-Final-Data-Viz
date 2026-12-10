@@ -1,0 +1,754 @@
+{
+  "stars_wall": [
+    {
+      "agent": "Claude Code",
+      "star_bucket": "0★",
+      "prs": 748879,
+      "merge_rate": 90.32,
+      "median_h": 0.078
+    },
+    {
+      "agent": "Claude Code",
+      "star_bucket": "100–999★",
+      "prs": 83398,
+      "merge_rate": 79.77,
+      "median_h": 0.593
+    },
+    {
+      "agent": "Claude Code",
+      "star_bucket": "10–99★",
+      "prs": 166376,
+      "merge_rate": 86.31,
+      "median_h": 0.274
+    },
+    {
+      "agent": "Claude Code",
+      "star_bucket": "1k–10k★",
+      "prs": 51207,
+      "merge_rate": 73.37,
+      "median_h": 1.298
+    },
+    {
+      "agent": "Claude Code",
+      "star_bucket": "1–9★",
+      "prs": 470993,
+      "merge_rate": 90.88,
+      "median_h": 0.153
+    },
+    {
+      "agent": "Claude Code",
+      "star_bucket": ">10k★",
+      "prs": 39805,
+      "merge_rate": 52.27,
+      "median_h": 3.535
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": "0★",
+      "prs": 962004,
+      "merge_rate": 69.18,
+      "median_h": 0.384
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": "100–999★",
+      "prs": 45562,
+      "merge_rate": 62.39,
+      "median_h": 2.083
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": "10–99★",
+      "prs": 85487,
+      "merge_rate": 68.21,
+      "median_h": 0.913
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": "1k–10k★",
+      "prs": 39540,
+      "merge_rate": 61.09,
+      "median_h": 2.125
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": "1–9★",
+      "prs": 421991,
+      "merge_rate": 74.02,
+      "median_h": 0.527
+    },
+    {
+      "agent": "Copilot",
+      "star_bucket": ">10k★",
+      "prs": 15594,
+      "merge_rate": 53.31,
+      "median_h": 5.556
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": "0★",
+      "prs": 243598,
+      "merge_rate": 55.49,
+      "median_h": 0.089
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": "100–999★",
+      "prs": 4762,
+      "merge_rate": 59.55,
+      "median_h": 1.291
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": "10–99★",
+      "prs": 8352,
+      "merge_rate": 54.42,
+      "median_h": 0.604
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": "1k–10k★",
+      "prs": 5123,
+      "merge_rate": 60.78,
+      "median_h": 0.82
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": "1–9★",
+      "prs": 52044,
+      "merge_rate": 66.76,
+      "median_h": 0.172
+    },
+    {
+      "agent": "Cursor",
+      "star_bucket": ">10k★",
+      "prs": 3063,
+      "merge_rate": 50.47,
+      "median_h": 2.968
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": "0★",
+      "prs": 48703,
+      "merge_rate": 55.29,
+      "median_h": 0.167
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": "100–999★",
+      "prs": 2581,
+      "merge_rate": 60.6,
+      "median_h": 1.812
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": "10–99★",
+      "prs": 6255,
+      "merge_rate": 71.14,
+      "median_h": 0.718
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": "1k–10k★",
+      "prs": 4668,
+      "merge_rate": 65.36,
+      "median_h": 1.242
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": "1–9★",
+      "prs": 10889,
+      "merge_rate": 74.67,
+      "median_h": 0.31
+    },
+    {
+      "agent": "Devin",
+      "star_bucket": ">10k★",
+      "prs": 3975,
+      "merge_rate": 49.84,
+      "median_h": 2.023
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": "0★",
+      "prs": 201725,
+      "merge_rate": 62.33,
+      "median_h": 0.113
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": "100–999★",
+      "prs": 2586,
+      "merge_rate": 62.95,
+      "median_h": 0.763
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": "10–99★",
+      "prs": 13659,
+      "merge_rate": 60.7,
+      "median_h": 0.682
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": "1k–10k★",
+      "prs": 793,
+      "merge_rate": 52.96,
+      "median_h": 1.394
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": "1–9★",
+      "prs": 77266,
+      "merge_rate": 66.59,
+      "median_h": 0.286
+    },
+    {
+      "agent": "Jules",
+      "star_bucket": ">10k★",
+      "prs": 82,
+      "merge_rate": 35.37,
+      "median_h": 1.253
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": "0★",
+      "prs": 2937052,
+      "merge_rate": 86.63,
+      "median_h": 0.009
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": "100–999★",
+      "prs": 42249,
+      "merge_rate": 83.25,
+      "median_h": 0.029
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": "10–99★",
+      "prs": 99285,
+      "merge_rate": 80.44,
+      "median_h": 0.055
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": "1k–10k★",
+      "prs": 12565,
+      "merge_rate": 70.65,
+      "median_h": 0.697
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": "1–9★",
+      "prs": 720493,
+      "merge_rate": 86.28,
+      "median_h": 0.014
+    },
+    {
+      "agent": "Codex",
+      "star_bucket": ">10k★",
+      "prs": 8130,
+      "merge_rate": 40.38,
+      "median_h": 3.689
+    }
+  ],
+  "languages_universe": [
+    {
+      "agent": "Claude Code",
+      "language": "TypeScript",
+      "prs": 555272,
+      "share_pct": 36.07,
+      "merge_rate": 89.23
+    },
+    {
+      "agent": "Claude Code",
+      "language": "Python",
+      "prs": 318337,
+      "share_pct": 20.68,
+      "merge_rate": 87.23
+    },
+    {
+      "agent": "Claude Code",
+      "language": "Rust",
+      "prs": 107520,
+      "share_pct": 6.98,
+      "merge_rate": 88.93
+    },
+    {
+      "agent": "Claude Code",
+      "language": "Go",
+      "prs": 99862,
+      "share_pct": 6.49,
+      "merge_rate": 87.27
+    },
+    {
+      "agent": "Claude Code",
+      "language": "JavaScript",
+      "prs": 93152,
+      "share_pct": 6.05,
+      "merge_rate": 87.74
+    },
+    {
+      "agent": "Claude Code",
+      "language": "C#",
+      "prs": 32927,
+      "share_pct": 2.14,
+      "merge_rate": 90.21
+    },
+    {
+      "agent": "Claude Code",
+      "language": "Java",
+      "prs": 22853,
+      "share_pct": 1.48,
+      "merge_rate": 86.45
+    },
+    {
+      "agent": "Claude Code",
+      "language": "C++",
+      "prs": 15087,
+      "share_pct": 0.98,
+      "merge_rate": 81.71
+    },
+    {
+      "agent": "Copilot",
+      "language": "TypeScript",
+      "prs": 350297,
+      "share_pct": 23.65,
+      "merge_rate": 72.89
+    },
+    {
+      "agent": "Copilot",
+      "language": "Python",
+      "prs": 305086,
+      "share_pct": 20.6,
+      "merge_rate": 73.8
+    },
+    {
+      "agent": "Copilot",
+      "language": "JavaScript",
+      "prs": 179567,
+      "share_pct": 12.12,
+      "merge_rate": 73.4
+    },
+    {
+      "agent": "Copilot",
+      "language": "C#",
+      "prs": 88447,
+      "share_pct": 5.97,
+      "merge_rate": 73.88
+    },
+    {
+      "agent": "Copilot",
+      "language": "Go",
+      "prs": 51447,
+      "share_pct": 3.47,
+      "merge_rate": 70.57
+    },
+    {
+      "agent": "Copilot",
+      "language": "Java",
+      "prs": 48206,
+      "share_pct": 3.25,
+      "merge_rate": 63.87
+    },
+    {
+      "agent": "Copilot",
+      "language": "C++",
+      "prs": 46724,
+      "share_pct": 3.15,
+      "merge_rate": 69.58
+    },
+    {
+      "agent": "Copilot",
+      "language": "Rust",
+      "prs": 42101,
+      "share_pct": 2.84,
+      "merge_rate": 73.5
+    },
+    {
+      "agent": "Cursor",
+      "language": "TypeScript",
+      "prs": 114917,
+      "share_pct": 39.91,
+      "merge_rate": 66.39
+    },
+    {
+      "agent": "Cursor",
+      "language": "Python",
+      "prs": 51877,
+      "share_pct": 18.02,
+      "merge_rate": 64.09
+    },
+    {
+      "agent": "Cursor",
+      "language": "JavaScript",
+      "prs": 38826,
+      "share_pct": 13.48,
+      "merge_rate": 63.82
+    },
+    {
+      "agent": "Cursor",
+      "language": "Java",
+      "prs": 5601,
+      "share_pct": 1.95,
+      "merge_rate": 44.1
+    },
+    {
+      "agent": "Cursor",
+      "language": "Go",
+      "prs": 4464,
+      "share_pct": 1.55,
+      "merge_rate": 63.42
+    },
+    {
+      "agent": "Cursor",
+      "language": "C++",
+      "prs": 4069,
+      "share_pct": 1.41,
+      "merge_rate": 50.21
+    },
+    {
+      "agent": "Cursor",
+      "language": "Rust",
+      "prs": 3926,
+      "share_pct": 1.36,
+      "merge_rate": 64.77
+    },
+    {
+      "agent": "Cursor",
+      "language": "C#",
+      "prs": 3655,
+      "share_pct": 1.27,
+      "merge_rate": 53.16
+    },
+    {
+      "agent": "Devin",
+      "language": "TypeScript",
+      "prs": 29028,
+      "share_pct": 41.4,
+      "merge_rate": 70.78
+    },
+    {
+      "agent": "Devin",
+      "language": "Python",
+      "prs": 15269,
+      "share_pct": 21.78,
+      "merge_rate": 63.32
+    },
+    {
+      "agent": "Devin",
+      "language": "JavaScript",
+      "prs": 5372,
+      "share_pct": 7.66,
+      "merge_rate": 59.87
+    },
+    {
+      "agent": "Devin",
+      "language": "Java",
+      "prs": 4085,
+      "share_pct": 5.83,
+      "merge_rate": 24.87
+    },
+    {
+      "agent": "Devin",
+      "language": "Rust",
+      "prs": 2900,
+      "share_pct": 4.14,
+      "merge_rate": 70.9
+    },
+    {
+      "agent": "Devin",
+      "language": "Go",
+      "prs": 1511,
+      "share_pct": 2.16,
+      "merge_rate": 67.77
+    },
+    {
+      "agent": "Devin",
+      "language": "C#",
+      "prs": 926,
+      "share_pct": 1.32,
+      "merge_rate": 56.37
+    },
+    {
+      "agent": "Devin",
+      "language": "C++",
+      "prs": 898,
+      "share_pct": 1.28,
+      "merge_rate": 68.71
+    },
+    {
+      "agent": "Jules",
+      "language": "TypeScript",
+      "prs": 75220,
+      "share_pct": 26.33,
+      "merge_rate": 65.17
+    },
+    {
+      "agent": "Jules",
+      "language": "Python",
+      "prs": 66244,
+      "share_pct": 23.19,
+      "merge_rate": 64.0
+    },
+    {
+      "agent": "Jules",
+      "language": "JavaScript",
+      "prs": 42595,
+      "share_pct": 14.91,
+      "merge_rate": 66.32
+    },
+    {
+      "agent": "Jules",
+      "language": "Go",
+      "prs": 12437,
+      "share_pct": 4.35,
+      "merge_rate": 67.0
+    },
+    {
+      "agent": "Jules",
+      "language": "Rust",
+      "prs": 8846,
+      "share_pct": 3.1,
+      "merge_rate": 62.27
+    },
+    {
+      "agent": "Jules",
+      "language": "C++",
+      "prs": 6708,
+      "share_pct": 2.35,
+      "merge_rate": 72.6
+    },
+    {
+      "agent": "Jules",
+      "language": "Java",
+      "prs": 5414,
+      "share_pct": 1.9,
+      "merge_rate": 65.33
+    },
+    {
+      "agent": "Jules",
+      "language": "C#",
+      "prs": 4355,
+      "share_pct": 1.52,
+      "merge_rate": 71.8
+    },
+    {
+      "agent": "Codex",
+      "language": "Python",
+      "prs": 973947,
+      "share_pct": 26.13,
+      "merge_rate": 89.22
+    },
+    {
+      "agent": "Codex",
+      "language": "TypeScript",
+      "prs": 796776,
+      "share_pct": 21.38,
+      "merge_rate": 84.99
+    },
+    {
+      "agent": "Codex",
+      "language": "JavaScript",
+      "prs": 668990,
+      "share_pct": 17.95,
+      "merge_rate": 88.42
+    },
+    {
+      "agent": "Codex",
+      "language": "C#",
+      "prs": 111685,
+      "share_pct": 3.0,
+      "merge_rate": 90.06
+    },
+    {
+      "agent": "Codex",
+      "language": "Java",
+      "prs": 97308,
+      "share_pct": 2.61,
+      "merge_rate": 87.29
+    },
+    {
+      "agent": "Codex",
+      "language": "C++",
+      "prs": 80731,
+      "share_pct": 2.17,
+      "merge_rate": 84.59
+    },
+    {
+      "agent": "Codex",
+      "language": "Rust",
+      "prs": 78907,
+      "share_pct": 2.12,
+      "merge_rate": 87.28
+    },
+    {
+      "agent": "Codex",
+      "language": "Go",
+      "prs": 55096,
+      "share_pct": 1.48,
+      "merge_rate": 89.17
+    }
+  ],
+  "inline_by_agent": [
+    {
+      "agent": "Codex",
+      "user_type": "User",
+      "inline_comments": 13836,
+      "prs_reviewed": 6900,
+      "comments_per_rev_pr": 2.01,
+      "reply_rate_pct": 57.01
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "User",
+      "inline_comments": 78225,
+      "prs_reviewed": 41772,
+      "comments_per_rev_pr": 1.87,
+      "reply_rate_pct": 23.26
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "User",
+      "inline_comments": 3974,
+      "prs_reviewed": 2539,
+      "comments_per_rev_pr": 1.57,
+      "reply_rate_pct": 35.05
+    },
+    {
+      "agent": "Devin",
+      "user_type": "User",
+      "inline_comments": 6331,
+      "prs_reviewed": 4583,
+      "comments_per_rev_pr": 1.38,
+      "reply_rate_pct": 16.51
+    },
+    {
+      "agent": "Jules",
+      "user_type": "User",
+      "inline_comments": 868,
+      "prs_reviewed": 684,
+      "comments_per_rev_pr": 1.27,
+      "reply_rate_pct": 31.8
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "User",
+      "inline_comments": 8259,
+      "prs_reviewed": 46573,
+      "comments_per_rev_pr": 0.18,
+      "reply_rate_pct": 47.31
+    },
+    {
+      "agent": "Jules",
+      "user_type": "Bot",
+      "inline_comments": 2280,
+      "prs_reviewed": 548,
+      "comments_per_rev_pr": 4.16,
+      "reply_rate_pct": 27.81
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "Bot",
+      "inline_comments": 105723,
+      "prs_reviewed": 31161,
+      "comments_per_rev_pr": 3.39,
+      "reply_rate_pct": 48.42
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "Bot",
+      "inline_comments": 11853,
+      "prs_reviewed": 3776,
+      "comments_per_rev_pr": 3.14,
+      "reply_rate_pct": 8.3
+    },
+    {
+      "agent": "Codex",
+      "user_type": "Bot",
+      "inline_comments": 38402,
+      "prs_reviewed": 12979,
+      "comments_per_rev_pr": 2.96,
+      "reply_rate_pct": 3.5
+    },
+    {
+      "agent": "Devin",
+      "user_type": "Bot",
+      "inline_comments": 7021,
+      "prs_reviewed": 2556,
+      "comments_per_rev_pr": 2.75,
+      "reply_rate_pct": 23.12
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "Bot",
+      "inline_comments": 14465,
+      "prs_reviewed": 49216,
+      "comments_per_rev_pr": 0.29,
+      "reply_rate_pct": 2.88
+    }
+  ],
+  "inline_top_extensions": [
+    {
+      "ext": ".ts",
+      "human_comments": 13172,
+      "bot_comments": 28457,
+      "total_comments": 41629
+    },
+    {
+      "ext": ".cs",
+      "human_comments": 17515,
+      "bot_comments": 20424,
+      "total_comments": 37939
+    },
+    {
+      "ext": ".md",
+      "human_comments": 15771,
+      "bot_comments": 20280,
+      "total_comments": 36051
+    },
+    {
+      "ext": ".py",
+      "human_comments": 10447,
+      "bot_comments": 21613,
+      "total_comments": 32060
+    },
+    {
+      "ext": ".go",
+      "human_comments": 7496,
+      "bot_comments": 14032,
+      "total_comments": 21528
+    },
+    {
+      "ext": ".rs",
+      "human_comments": 5610,
+      "bot_comments": 8505,
+      "total_comments": 14115
+    },
+    {
+      "ext": ".tsx",
+      "human_comments": 3689,
+      "bot_comments": 9378,
+      "total_comments": 13067
+    },
+    {
+      "ext": ".yml",
+      "human_comments": 4322,
+      "bot_comments": 8222,
+      "total_comments": 12544
+    },
+    {
+      "ext": ".java",
+      "human_comments": 2907,
+      "bot_comments": 4083,
+      "total_comments": 6990
+    },
+    {
+      "ext": ".js",
+      "human_comments": 2166,
+      "bot_comments": 4361,
+      "total_comments": 6527
+    }
+  ]
+}

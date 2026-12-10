@@ -1,0 +1,108 @@
+{
+  "by_agent": [
+    {
+      "agent": "Claude Code",
+      "prs": 172597,
+      "prs_com_issue": 43454,
+      "pct_com_issue": 25.18,
+      "merge_com_issue": 69.36,
+      "merge_sem_issue": 72.55,
+      "med_merge_h_com_issue": 1.64,
+      "med_merge_h_sem_issue": 0.84,
+      "i2pr_p25_h": 1.31,
+      "i2pr_med_h": 33.66,
+      "i2pr_p75_h": 933.16,
+      "delta_merge_pp": -3.19
+    },
+    {
+      "agent": "Copilot",
+      "prs": 98384,
+      "prs_com_issue": 18942,
+      "pct_com_issue": 19.25,
+      "merge_com_issue": 62.16,
+      "merge_sem_issue": 60.22,
+      "med_merge_h_com_issue": 7.28,
+      "med_merge_h_sem_issue": 1.89,
+      "i2pr_p25_h": 0.03,
+      "i2pr_med_h": 94.63,
+      "i2pr_p75_h": 4207.79,
+      "delta_merge_pp": 1.94
+    },
+    {
+      "agent": "Devin",
+      "prs": 11219,
+      "prs_com_issue": 1046,
+      "pct_com_issue": 9.32,
+      "merge_com_issue": 45.41,
+      "merge_sem_issue": 60.13,
+      "med_merge_h_com_issue": 3.25,
+      "med_merge_h_sem_issue": 1.53,
+      "i2pr_p25_h": 0.2,
+      "i2pr_med_h": 18.01,
+      "i2pr_p75_h": 1053.37,
+      "delta_merge_pp": -14.72
+    },
+    {
+      "agent": "Codex",
+      "prs": 62731,
+      "prs_com_issue": 5757,
+      "pct_com_issue": 9.18,
+      "merge_com_issue": 54.72,
+      "merge_sem_issue": 77.29,
+      "med_merge_h_com_issue": 2.07,
+      "med_merge_h_sem_issue": 0.05,
+      "i2pr_p25_h": 1.97,
+      "i2pr_med_h": 48.12,
+      "i2pr_p75_h": 1169.59,
+      "delta_merge_pp": -22.57
+    },
+    {
+      "agent": "Jules",
+      "prs": 3457,
+      "prs_com_issue": 277,
+      "pct_com_issue": 8.01,
+      "merge_com_issue": 54.15,
+      "merge_sem_issue": 60.5,
+      "med_merge_h_com_issue": 4.79,
+      "med_merge_h_sem_issue": 0.81,
+      "i2pr_p25_h": 1.83,
+      "i2pr_med_h": 154.21,
+      "i2pr_p75_h": 6188.53,
+      "delta_merge_pp": -6.35
+    },
+    {
+      "agent": "Cursor",
+      "prs": 12908,
+      "prs_com_issue": 859,
+      "pct_com_issue": 6.65,
+      "merge_com_issue": 65.31,
+      "merge_sem_issue": 57.38,
+      "med_merge_h_com_issue": 7.02,
+      "med_merge_h_sem_issue": 1.07,
+      "i2pr_p25_h": 3.14,
+      "i2pr_med_h": 98.27,
+      "i2pr_p75_h": 1726.98,
+      "delta_merge_pp": 7.93
+    }
+  ],
+  "by_source": [
+    {
+      "source_kind": "body",
+      "prs": 42099,
+      "pct": 59.85,
+      "merge_rate": 60.28
+    },
+    {
+      "source_kind": "timeline",
+      "prs": 17851,
+      "pct": 25.38,
+      "merge_rate": 74.79
+    },
+    {
+      "source_kind": "body + timeline",
+      "prs": 10385,
+      "pct": 14.77,
+      "merge_rate": 72.45
+    }
+  ]
+}

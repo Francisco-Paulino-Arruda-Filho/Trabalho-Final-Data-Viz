@@ -31,34 +31,34 @@
       "type": "agent"
     },
     {
+      "id": "repo:1001987029",
+      "label": "soegaard/webracket",
+      "type": "repository",
+      "repo_id": 1001987029
+    },
+    {
+      "id": "repo:1004340390",
+      "label": "dyoshikawa/rulesync",
+      "type": "repository",
+      "repo_id": 1004340390
+    },
+    {
       "id": "repo:1011075840",
       "label": "nagisa77/OpenIsle",
       "type": "repository",
       "repo_id": 1011075840
     },
     {
-      "id": "repo:1020008528",
-      "label": "microsoft/wassette",
+      "id": "repo:1022611643",
+      "label": "adcontextprotocol/adcp",
       "type": "repository",
-      "repo_id": 1020008528
+      "repo_id": 1022611643
     },
     {
       "id": "repo:102537698",
       "label": "epam/ketcher",
       "type": "repository",
       "repo_id": 102537698
-    },
-    {
-      "id": "repo:1026429198",
-      "label": "manaflow-ai/cmux",
-      "type": "repository",
-      "repo_id": 1026429198
-    },
-    {
-      "id": "repo:1028435894",
-      "label": "antiwork/gumboard",
-      "type": "repository",
-      "repo_id": 1028435894
     },
     {
       "id": "repo:1029240529",
@@ -68,57 +68,183 @@
     },
     {
       "id": "repo:1036865607",
-      "label": "githubnext/gh-aw",
+      "label": "github/gh-aw",
       "type": "repository",
       "repo_id": 1036865607
     },
     {
-      "id": "repo:10458362",
-      "label": "rsyslog/rsyslog",
+      "id": "repo:1037061170",
+      "label": "team-mirai/marumie",
       "type": "repository",
-      "repo_id": 10458362
+      "repo_id": 1037061170
     },
     {
-      "id": "repo:1046809510",
-      "label": "vinhnx/vtcode",
+      "id": "repo:1048065319",
+      "label": "thedotmack/claude-mem",
       "type": "repository",
-      "repo_id": 1046809510
+      "repo_id": 1048065319
     },
     {
-      "id": "repo:1055969442",
-      "label": "l5yth/potato-mesh",
+      "id": "repo:1050291034",
+      "label": "team-mirai/mirai-gikai",
       "type": "repository",
-      "repo_id": 1055969442
+      "repo_id": 1050291034
     },
     {
-      "id": "repo:121814210",
-      "label": "primer/react",
+      "id": "repo:1064181786",
+      "label": "Yeraze/meshmonitor",
       "type": "repository",
-      "repo_id": 121814210
+      "repo_id": 1064181786
     },
     {
-      "id": "repo:12594924",
-      "label": "jdereg/json-io",
+      "id": "repo:1069120197",
+      "label": "OliverZhaohaibin/iPhotron-LocalPhotoAlbumManager",
       "type": "repository",
-      "repo_id": 12594924
+      "repo_id": 1069120197
     },
     {
-      "id": "repo:12670630",
-      "label": "jdereg/java-util",
+      "id": "repo:1069864589",
+      "label": "preset-io/agor",
       "type": "repository",
-      "repo_id": 12670630
+      "repo_id": 1069864589
     },
     {
-      "id": "repo:134182879",
-      "label": "wieslawsoltes/Dock",
+      "id": "repo:1071945250",
+      "label": "nexi-lab/nexus",
       "type": "repository",
-      "repo_id": 134182879
+      "repo_id": 1071945250
     },
     {
-      "id": "repo:134777298",
-      "label": "microsoft/vscode-pull-request-github",
+      "id": "repo:1074561042",
+      "label": "gastownhall/beads",
       "type": "repository",
-      "repo_id": 134777298
+      "repo_id": 1074561042
+    },
+    {
+      "id": "repo:1078528927",
+      "label": "max-sixty/worktrunk",
+      "type": "repository",
+      "repo_id": 1078528927
+    },
+    {
+      "id": "repo:1087772670",
+      "label": "breaking-brake/cc-wf-studio",
+      "type": "repository",
+      "repo_id": 1087772670
+    },
+    {
+      "id": "repo:1096175506",
+      "label": "vm0-ai/vm0",
+      "type": "repository",
+      "repo_id": 1096175506
+    },
+    {
+      "id": "repo:1103012935",
+      "label": "openclaw/openclaw",
+      "type": "repository",
+      "repo_id": 1103012935
+    },
+    {
+      "id": "repo:1110222585",
+      "label": "AndyMik90/Aperant",
+      "type": "repository",
+      "repo_id": 1110222585
+    },
+    {
+      "id": "repo:1114078059",
+      "label": "github/gh-aw-mcpg",
+      "type": "repository",
+      "repo_id": 1114078059
+    },
+    {
+      "id": "repo:1117184424",
+      "label": "gastownhall/gastown",
+      "type": "repository",
+      "repo_id": 1117184424
+    },
+    {
+      "id": "repo:1122929651",
+      "label": "RackulaLives/Rackula",
+      "type": "repository",
+      "repo_id": 1122929651
+    },
+    {
+      "id": "repo:1130809465",
+      "label": "Yeachan-Heo/oh-my-claudecode",
+      "type": "repository",
+      "repo_id": 1130809465
+    },
+    {
+      "id": "repo:1138200460",
+      "label": "rudrankriyam/App-Store-Connect-CLI",
+      "type": "repository",
+      "repo_id": 1138200460
+    },
+    {
+      "id": "repo:1144435601",
+      "label": "systeminit/swamp",
+      "type": "repository",
+      "repo_id": 1144435601
+    },
+    {
+      "id": "repo:1146738089",
+      "label": "qwibitai/nanoclaw",
+      "type": "repository",
+      "repo_id": 1146738089
+    },
+    {
+      "id": "repo:1147536369",
+      "label": "shep-ai/shep",
+      "type": "repository",
+      "repo_id": 1147536369
+    },
+    {
+      "id": "repo:1148615527",
+      "label": "nearai/ironclaw",
+      "type": "repository",
+      "repo_id": 1148615527
+    },
+    {
+      "id": "repo:1151870687",
+      "label": "milady-ai/milady",
+      "type": "repository",
+      "repo_id": 1151870687
+    },
+    {
+      "id": "repo:1156956890",
+      "label": "zeroclaw-labs/zeroclaw",
+      "type": "repository",
+      "repo_id": 1156956890
+    },
+    {
+      "id": "repo:1170821064",
+      "label": "paperclipai/paperclip",
+      "type": "repository",
+      "repo_id": 1170821064
+    },
+    {
+      "id": "repo:1178493295",
+      "label": "gsd-build/gsd-2",
+      "type": "repository",
+      "repo_id": 1178493295
+    },
+    {
+      "id": "repo:1179961732",
+      "label": "NikolayS/rpg",
+      "type": "repository",
+      "repo_id": 1179961732
+    },
+    {
+      "id": "repo:12416862",
+      "label": "Provenance-Emu/Provenance",
+      "type": "repository",
+      "repo_id": 12416862
+    },
+    {
+      "id": "repo:129699403",
+      "label": "tuist/tuist",
+      "type": "repository",
+      "repo_id": 129699403
     },
     {
       "id": "repo:136202695",
@@ -127,34 +253,16 @@
       "repo_id": 136202695
     },
     {
-      "id": "repo:137922416",
-      "label": "kuberhealthy/kuberhealthy",
+      "id": "repo:139199684",
+      "label": "PrefectHQ/prefect",
       "type": "repository",
-      "repo_id": 137922416
+      "repo_id": 139199684
     },
     {
-      "id": "repo:14268809",
-      "label": "FastLED/FastLED",
+      "id": "repo:16309",
+      "label": "ledger/ledger",
       "type": "repository",
-      "repo_id": 14268809
-    },
-    {
-      "id": "repo:159556794",
-      "label": "go-vikunja/vikunja",
-      "type": "repository",
-      "repo_id": 159556794
-    },
-    {
-      "id": "repo:167801581",
-      "label": "hjyssg/ShiguReader",
-      "type": "repository",
-      "repo_id": 167801581
-    },
-    {
-      "id": "repo:17620347",
-      "label": "dotnet/aspnetcore",
-      "type": "repository",
-      "repo_id": 17620347
+      "repo_id": 16309
     },
     {
       "id": "repo:210716005",
@@ -169,34 +277,16 @@
       "repo_id": 21764480
     },
     {
-      "id": "repo:225880766",
-      "label": "KomodoPlatform/komodo-wallet",
-      "type": "repository",
-      "repo_id": 225880766
-    },
-    {
-      "id": "repo:227265548",
-      "label": "gluesql/gluesql",
-      "type": "repository",
-      "repo_id": 227265548
-    },
-    {
       "id": "repo:230706417",
       "label": "DaveSkender/Stock.Indicators",
       "type": "repository",
       "repo_id": 230706417
     },
     {
-      "id": "repo:23236083",
-      "label": "CitizensFoundation/your-priorities-app",
+      "id": "repo:235901813",
+      "label": "PostHog/posthog",
       "type": "repository",
-      "repo_id": 23236083
-    },
-    {
-      "id": "repo:233712297",
-      "label": "Sh0ckFR/Universal-Dear-ImGui-Hook",
-      "type": "repository",
-      "repo_id": 233712297
+      "repo_id": 235901813
     },
     {
       "id": "repo:262395224",
@@ -205,28 +295,10 @@
       "repo_id": 262395224
     },
     {
-      "id": "repo:265001214",
-      "label": "tokens-studio/figma-plugin",
-      "type": "repository",
-      "repo_id": 265001214
-    },
-    {
-      "id": "repo:27703983",
-      "label": "StockSharp/StockSharp",
-      "type": "repository",
-      "repo_id": 27703983
-    },
-    {
       "id": "repo:283046497",
       "label": "airbytehq/airbyte",
       "type": "repository",
       "repo_id": 283046497
-    },
-    {
-      "id": "repo:29078997",
-      "label": "dotnet/roslyn",
-      "type": "repository",
-      "repo_id": 29078997
     },
     {
       "id": "repo:2928944",
@@ -235,22 +307,22 @@
       "repo_id": 2928944
     },
     {
-      "id": "repo:29301872",
-      "label": "OpenHFT/Chronicle-Wire",
+      "id": "repo:305438235",
+      "label": "chrxh/alien",
       "type": "repository",
-      "repo_id": 29301872
+      "repo_id": 305438235
     },
     {
-      "id": "repo:31261793",
-      "label": "OpenHFT/Chronicle-Core",
+      "id": "repo:306366900",
+      "label": "casdoor/casdoor",
       "type": "repository",
-      "repo_id": 31261793
+      "repo_id": 306366900
     },
     {
-      "id": "repo:31261879",
-      "label": "OpenHFT/Chronicle-Values",
+      "id": "repo:32944298",
+      "label": "Z3Prover/z3",
       "type": "repository",
-      "repo_id": 31261879
+      "repo_id": 32944298
     },
     {
       "id": "repo:32973467",
@@ -259,22 +331,16 @@
       "repo_id": 32973467
     },
     {
-      "id": "repo:33837371",
-      "label": "getsentry/sentry-docs",
+      "id": "repo:333303663",
+      "label": "bytebase/bytebase",
       "type": "repository",
-      "repo_id": 33837371
+      "repo_id": 333303663
     },
     {
       "id": "repo:350360184",
       "label": "calcom/cal.com",
       "type": "repository",
       "repo_id": 350360184
-    },
-    {
-      "id": "repo:352436122",
-      "label": "neondatabase/website",
-      "type": "repository",
-      "repo_id": 352436122
     },
     {
       "id": "repo:357728969",
@@ -287,6 +353,12 @@
       "label": "dotnet/docs",
       "type": "repository",
       "repo_id": 35890081
+    },
+    {
+      "id": "repo:379667761",
+      "label": "PolicyEngine/policyengine-us",
+      "type": "repository",
+      "repo_id": 379667761
     },
     {
       "id": "repo:381857226",
@@ -307,22 +379,16 @@
       "repo_id": 39093389
     },
     {
-      "id": "repo:39321023",
-      "label": "prebid/Prebid.js",
-      "type": "repository",
-      "repo_id": 39321023
-    },
-    {
       "id": "repo:400215964",
       "label": "novuhq/novu",
       "type": "repository",
       "repo_id": 400215964
     },
     {
-      "id": "repo:4127088",
-      "label": "Azure/azure-sdk-for-python",
+      "id": "repo:41117523",
+      "label": "shakacode/react_on_rails",
       "type": "repository",
-      "repo_id": 4127088
+      "repo_id": 41117523
     },
     {
       "id": "repo:41881900",
@@ -331,28 +397,22 @@
       "repo_id": 41881900
     },
     {
-      "id": "repo:422711680",
-      "label": "jaseci-labs/jaseci",
+      "id": "repo:459365817",
+      "label": "spellshift/realm",
       "type": "repository",
-      "repo_id": 422711680
+      "repo_id": 459365817
     },
     {
-      "id": "repo:425803244",
-      "label": "pyth-network/pyth-crosschain",
+      "id": "repo:476820102",
+      "label": "fern-api/fern",
       "type": "repository",
-      "repo_id": 425803244
+      "repo_id": 476820102
     },
     {
-      "id": "repo:496005961",
-      "label": "marin-community/levanter",
+      "id": "repo:488804911",
+      "label": "windmill-labs/windmill",
       "type": "repository",
-      "repo_id": 496005961
-    },
-    {
-      "id": "repo:496817075",
-      "label": "GlareDB/glaredb",
-      "type": "repository",
-      "repo_id": 496817075
+      "repo_id": 488804911
     },
     {
       "id": "repo:50626524",
@@ -361,10 +421,22 @@
       "repo_id": 50626524
     },
     {
-      "id": "repo:577975610",
-      "label": "reflex-dev/reflex-web",
+      "id": "repo:5429835",
+      "label": "benbalter/benbalter.github.com",
       "type": "repository",
-      "repo_id": 577975610
+      "repo_id": 5429835
+    },
+    {
+      "id": "repo:54298946",
+      "label": "camunda/camunda",
+      "type": "repository",
+      "repo_id": 54298946
+    },
+    {
+      "id": "repo:586920414",
+      "label": "jdx/mise",
+      "type": "repository",
+      "repo_id": 586920414
     },
     {
       "id": "repo:599431918",
@@ -373,22 +445,28 @@
       "repo_id": 599431918
     },
     {
-      "id": "repo:600355571",
-      "label": "MihaiCristianCondrea/Smart-Cleaner-for-Android",
+      "id": "repo:599547518",
+      "label": "vllm-project/vllm",
       "type": "repository",
-      "repo_id": 600355571
+      "repo_id": 599547518
     },
     {
-      "id": "repo:607729034",
-      "label": "operately/operately",
+      "id": "repo:601205363",
+      "label": "tenstorrent/tt-metal",
       "type": "repository",
-      "repo_id": 607729034
+      "repo_id": 601205363
     },
     {
-      "id": "repo:614765452",
-      "label": "Significant-Gravitas/AutoGPT",
+      "id": "repo:60246359",
+      "label": "ClickHouse/ClickHouse",
       "type": "repository",
-      "repo_id": 614765452
+      "repo_id": 60246359
+    },
+    {
+      "id": "repo:62963654",
+      "label": "OWASP-BLT/BLT",
+      "type": "repository",
+      "repo_id": 62963654
     },
     {
       "id": "repo:633927609",
@@ -397,64 +475,40 @@
       "repo_id": 633927609
     },
     {
-      "id": "repo:63984307",
-      "label": "dotnet/sdk",
-      "type": "repository",
-      "repo_id": 63984307
-    },
-    {
       "id": "repo:642497346",
       "label": "langfuse/langfuse",
       "type": "repository",
       "repo_id": 642497346
     },
     {
-      "id": "repo:643978507",
-      "label": "langfuse/langfuse-docs",
+      "id": "repo:643445235",
+      "label": "lobehub/lobehub",
       "type": "repository",
-      "repo_id": 643978507
+      "repo_id": 643445235
     },
     {
-      "id": "repo:65080725",
-      "label": "microsoft/testfx",
+      "id": "repo:671269505",
+      "label": "BerriAI/litellm",
       "type": "repository",
-      "repo_id": 65080725
-    },
-    {
-      "id": "repo:663396489",
-      "label": "bionic-gpt/bionic-gpt",
-      "type": "repository",
-      "repo_id": 663396489
-    },
-    {
-      "id": "repo:669466632",
-      "label": "selfxyz/self",
-      "type": "repository",
-      "repo_id": 669466632
-    },
-    {
-      "id": "repo:679017521",
-      "label": "AgentOps-AI/agentops",
-      "type": "repository",
-      "repo_id": 679017521
-    },
-    {
-      "id": "repo:679784368",
-      "label": "microsoft/genaiscript",
-      "type": "repository",
-      "repo_id": 679784368
-    },
-    {
-      "id": "repo:685141528",
-      "label": "dcSpark/shinkai-local-ai-agents",
-      "type": "repository",
-      "repo_id": 685141528
+      "repo_id": 671269505
     },
     {
       "id": "repo:696529789",
-      "label": "dotnet/aspire",
+      "label": "microsoft/aspire",
       "type": "repository",
       "repo_id": 696529789
+    },
+    {
+      "id": "repo:700691303",
+      "label": "nomadkaraoke/karaoke-gen",
+      "type": "repository",
+      "repo_id": 700691303
+    },
+    {
+      "id": "repo:70124554",
+      "label": "lablup/backend.ai",
+      "type": "repository",
+      "repo_id": 70124554
     },
     {
       "id": "repo:710601088",
@@ -463,10 +517,22 @@
       "repo_id": 710601088
     },
     {
-      "id": "repo:747691207",
-      "label": "thomhurst/TUnit",
+      "id": "repo:737584922",
+      "label": "devantler-tech/ksail",
       "type": "repository",
-      "repo_id": 747691207
+      "repo_id": 737584922
+    },
+    {
+      "id": "repo:775839592",
+      "label": "marin-community/marin",
+      "type": "repository",
+      "repo_id": 775839592
+    },
+    {
+      "id": "repo:776121034",
+      "label": "BasedHardware/omi",
+      "type": "repository",
+      "repo_id": 776121034
     },
     {
       "id": "repo:777230015",
@@ -475,40 +541,16 @@
       "repo_id": 777230015
     },
     {
-      "id": "repo:77786107",
-      "label": "asynkron/protoactor-dotnet",
-      "type": "repository",
-      "repo_id": 77786107
-    },
-    {
-      "id": "repo:787076358",
-      "label": "firecrawl/firecrawl",
-      "type": "repository",
-      "repo_id": 787076358
-    },
-    {
-      "id": "repo:792160692",
-      "label": "wieslawsoltes/Xaml.Behaviors",
-      "type": "repository",
-      "repo_id": 792160692
-    },
-    {
-      "id": "repo:820087727",
-      "label": "onlook-dev/onlook",
-      "type": "repository",
-      "repo_id": 820087727
-    },
-    {
       "id": "repo:839216423",
       "label": "liam-hq/liam",
       "type": "repository",
       "repo_id": 839216423
     },
     {
-      "id": "repo:843988367",
-      "label": "Metta-AI/metta",
+      "id": "repo:842589907",
+      "label": "FinAegis/core-banking-prototype-laravel",
       "type": "repository",
-      "repo_id": 843988367
+      "repo_id": 842589907
     },
     {
       "id": "repo:845317529",
@@ -517,34 +559,10 @@
       "repo_id": 845317529
     },
     {
-      "id": "repo:860100131",
-      "label": "microsoft/typescript-go",
+      "id": "repo:900550981",
+      "label": "fastrepl/char",
       "type": "repository",
-      "repo_id": 860100131
-    },
-    {
-      "id": "repo:873328",
-      "label": "getsentry/sentry",
-      "type": "repository",
-      "repo_id": 873328
-    },
-    {
-      "id": "repo:881458615",
-      "label": "browser-use/browser-use",
-      "type": "repository",
-      "repo_id": 881458615
-    },
-    {
-      "id": "repo:883593929",
-      "label": "selcukorkmaz/fastml",
-      "type": "repository",
-      "repo_id": 883593929
-    },
-    {
-      "id": "repo:916252207",
-      "label": "carverauto/serviceradar",
-      "type": "repository",
-      "repo_id": 916252207
+      "repo_id": 900550981
     },
     {
       "id": "repo:922805069",
@@ -559,12 +577,6 @@
       "repo_id": 922867547
     },
     {
-      "id": "repo:922873328",
-      "label": "willmiao/ComfyUI-Lora-Manager",
-      "type": "repository",
-      "repo_id": 922873328
-    },
-    {
       "id": "repo:923332984",
       "label": "ryokun6/ryos",
       "type": "repository",
@@ -577,34 +589,10 @@
       "repo_id": 93527013
     },
     {
-      "id": "repo:941289933",
-      "label": "antiwork/helper",
+      "id": "repo:947349598",
+      "label": "stacklok/toolhive",
       "type": "repository",
-      "repo_id": 941289933
-    },
-    {
-      "id": "repo:948798043",
-      "label": "DannyMac180/meta-agent",
-      "type": "repository",
-      "repo_id": 948798043
-    },
-    {
-      "id": "repo:955904085",
-      "label": "antiwork/flexile",
-      "type": "repository",
-      "repo_id": 955904085
-    },
-    {
-      "id": "repo:958026130",
-      "label": "featureform/enrichmcp",
-      "type": "repository",
-      "repo_id": 958026130
-    },
-    {
-      "id": "repo:959682770",
-      "label": "antiwork/gumroad",
-      "type": "repository",
-      "repo_id": 959682770
+      "repo_id": 947349598
     },
     {
       "id": "repo:965250949",
@@ -619,6 +607,12 @@
       "repo_id": 965415649
     },
     {
+      "id": "repo:969263461",
+      "label": "ceedaragents/cyrus",
+      "type": "repository",
+      "repo_id": 969263461
+    },
+    {
       "id": "repo:984851797",
       "label": "jrkropp/open-webui-developer-toolkit",
       "type": "repository",
@@ -629,542 +623,523 @@
       "label": "mochilang/mochi",
       "type": "repository",
       "repo_id": 985853139
+    },
+    {
+      "id": "repo:996507585",
+      "label": "rue-language/rue",
+      "type": "repository",
+      "repo_id": 996507585
     }
   ],
   "edges": [
     {
       "source": "agent:Claude Code",
-      "target": "repo:873328",
-      "prs": 1
+      "target": "repo:16309",
+      "prs": 557
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:12416862",
+      "prs": 478
     },
     {
       "source": "agent:Claude Code",
       "target": "repo:21764480",
+      "prs": 200
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:32944298",
+      "prs": 1
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:32973467",
+      "prs": 1
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:41117523",
+      "prs": 455
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:41881900",
       "prs": 10
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:54298946",
+      "prs": 29
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:60246359",
+      "prs": 529
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:70124554",
+      "prs": 544
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:102537698",
+      "prs": 1
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:129699403",
+      "prs": 617
     },
     {
       "source": "agent:Claude Code",
       "target": "repo:136202695",
-      "prs": 10
+      "prs": 377
     },
     {
       "source": "agent:Claude Code",
-      "target": "repo:227265548",
+      "target": "repo:139199684",
+      "prs": 422
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:210716005",
       "prs": 1
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:235901813",
+      "prs": 326
     },
     {
       "source": "agent:Claude Code",
       "target": "repo:283046497",
+      "prs": 49
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:306366900",
       "prs": 1
     },
     {
       "source": "agent:Claude Code",
-      "target": "repo:352436122",
-      "prs": 1
+      "target": "repo:333303663",
+      "prs": 895
     },
     {
       "source": "agent:Claude Code",
-      "target": "repo:357728969",
-      "prs": 53
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:599431918",
-      "prs": 5
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:614765452",
-      "prs": 18
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:633927609",
-      "prs": 7
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:642497346",
-      "prs": 3
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:710601088",
-      "prs": 2
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:787076358",
-      "prs": 2
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:839216423",
-      "prs": 24
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:843988367",
-      "prs": 12
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:845317529",
-      "prs": 4
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:965250949",
-      "prs": 1
-    },
-    {
-      "source": "agent:Claude Code",
-      "target": "repo:1036865607",
-      "prs": 9
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:4127088",
-      "prs": 1
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:10458362",
-      "prs": 158
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:12594924",
-      "prs": 105
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:12670630",
-      "prs": 228
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:21764480",
-      "prs": 512
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:23236083",
-      "prs": 99
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:27703983",
-      "prs": 201
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:29301872",
-      "prs": 165
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:31261793",
-      "prs": 110
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:31261879",
-      "prs": 99
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:32973467",
-      "prs": 102
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:39321023",
-      "prs": 137
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:41881900",
-      "prs": 1
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:50626524",
-      "prs": 126
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:77786107",
-      "prs": 216
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:102537698",
-      "prs": 17
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:134182879",
-      "prs": 312
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:136202695",
-      "prs": 1
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:137922416",
-      "prs": 170
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:159556794",
-      "prs": 84
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:167801581",
+      "target": "repo:350360184",
       "prs": 86
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:225880766",
-      "prs": 156
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:227265548",
-      "prs": 110
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:233712297",
-      "prs": 88
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:265001214",
-      "prs": 2
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:283046497",
-      "prs": 1
-    },
-    {
-      "source": "agent:Codex",
+      "source": "agent:Claude Code",
       "target": "repo:357728969",
-      "prs": 104
+      "prs": 1619
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:389974684",
-      "prs": 100
+      "source": "agent:Claude Code",
+      "target": "repo:379667761",
+      "prs": 389
     },
     {
-      "source": "agent:Codex",
+      "source": "agent:Claude Code",
       "target": "repo:400215964",
       "prs": 1
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:422711680",
-      "prs": 98
+      "source": "agent:Claude Code",
+      "target": "repo:459365817",
+      "prs": 2
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:496005961",
-      "prs": 96
+      "source": "agent:Claude Code",
+      "target": "repo:476820102",
+      "prs": 70
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:600355571",
-      "prs": 490
+      "source": "agent:Claude Code",
+      "target": "repo:488804911",
+      "prs": 585
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:607729034",
-      "prs": 26
+      "source": "agent:Claude Code",
+      "target": "repo:586920414",
+      "prs": 725
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:614765452",
-      "prs": 42
+      "source": "agent:Claude Code",
+      "target": "repo:599431918",
+      "prs": 384
     },
     {
-      "source": "agent:Codex",
+      "source": "agent:Claude Code",
+      "target": "repo:599547518",
+      "prs": 286
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:601205363",
+      "prs": 111
+    },
+    {
+      "source": "agent:Claude Code",
       "target": "repo:633927609",
-      "prs": 92
+      "prs": 556
     },
     {
-      "source": "agent:Codex",
+      "source": "agent:Claude Code",
       "target": "repo:642497346",
-      "prs": 11
+      "prs": 125
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:643978507",
-      "prs": 18
+      "source": "agent:Claude Code",
+      "target": "repo:643445235",
+      "prs": 459
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:663396489",
-      "prs": 149
+      "source": "agent:Claude Code",
+      "target": "repo:671269505",
+      "prs": 362
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:669466632",
-      "prs": 203
+      "source": "agent:Claude Code",
+      "target": "repo:696529789",
+      "prs": 5
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:679017521",
-      "prs": 11
+      "source": "agent:Claude Code",
+      "target": "repo:700691303",
+      "prs": 551
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:685141528",
-      "prs": 83
+      "source": "agent:Claude Code",
+      "target": "repo:710601088",
+      "prs": 65
     },
     {
-      "source": "agent:Codex",
+      "source": "agent:Claude Code",
+      "target": "repo:775839592",
+      "prs": 302
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:776121034",
+      "prs": 539
+    },
+    {
+      "source": "agent:Claude Code",
       "target": "repo:777230015",
-      "prs": 98
+      "prs": 630
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:792160692",
-      "prs": 166
+      "source": "agent:Claude Code",
+      "target": "repo:839216423",
+      "prs": 338
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:820087727",
+      "source": "agent:Claude Code",
+      "target": "repo:842589907",
+      "prs": 755
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:845317529",
+      "prs": 222
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:900550981",
+      "prs": 10
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:947349598",
+      "prs": 362
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:965250949",
+      "prs": 375
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:965415649",
+      "prs": 17
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:969263461",
+      "prs": 687
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:996507585",
+      "prs": 580
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1004340390",
+      "prs": 561
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1022611643",
+      "prs": 1244
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1036865607",
+      "prs": 255
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1037061170",
+      "prs": 334
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1048065319",
+      "prs": 325
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1050291034",
+      "prs": 400
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1064181786",
+      "prs": 1358
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1069864589",
+      "prs": 533
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1071945250",
+      "prs": 1522
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1074561042",
+      "prs": 561
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1078528927",
+      "prs": 833
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1087772670",
+      "prs": 366
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1096175506",
+      "prs": 3861
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1103012935",
+      "prs": 3169
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1110222585",
+      "prs": 394
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1117184424",
+      "prs": 1423
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1122929651",
+      "prs": 383
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1130809465",
+      "prs": 689
+    },
+    {
+      "source": "agent:Claude Code",
+      "target": "repo:1138200460",
       "prs": 27
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:839216423",
-      "prs": 6
+      "source": "agent:Claude Code",
+      "target": "repo:1144435601",
+      "prs": 430
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:843988367",
-      "prs": 66
+      "source": "agent:Claude Code",
+      "target": "repo:1146738089",
+      "prs": 440
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:845317529",
-      "prs": 134
+      "source": "agent:Claude Code",
+      "target": "repo:1147536369",
+      "prs": 407
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:881458615",
-      "prs": 1
+      "source": "agent:Claude Code",
+      "target": "repo:1148615527",
+      "prs": 397
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:883593929",
-      "prs": 113
+      "source": "agent:Claude Code",
+      "target": "repo:1151870687",
+      "prs": 419
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:916252207",
-      "prs": 137
+      "source": "agent:Claude Code",
+      "target": "repo:1156956890",
+      "prs": 507
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:922805069",
-      "prs": 3646
+      "source": "agent:Claude Code",
+      "target": "repo:1170821064",
+      "prs": 506
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:922867547",
-      "prs": 460
+      "source": "agent:Claude Code",
+      "target": "repo:1178493295",
+      "prs": 826
     },
     {
-      "source": "agent:Codex",
-      "target": "repo:922873328",
-      "prs": 96
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:923332984",
-      "prs": 88
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:948798043",
-      "prs": 120
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:955904085",
-      "prs": 1
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:958026130",
-      "prs": 89
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:965250949",
-      "prs": 4
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:965415649",
-      "prs": 124
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:984851797",
-      "prs": 501
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:985853139",
-      "prs": 13461
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:1011075840",
-      "prs": 562
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:1026429198",
-      "prs": 64
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:1029240529",
-      "prs": 526
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:1046809510",
-      "prs": 283
-    },
-    {
-      "source": "agent:Codex",
-      "target": "repo:1055969442",
-      "prs": 149
+      "source": "agent:Claude Code",
+      "target": "repo:1179961732",
+      "prs": 376
     },
     {
       "source": "agent:Copilot",
       "target": "repo:2928944",
-      "prs": 93
+      "prs": 618
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:4127088",
-      "prs": 103
+      "target": "repo:5429835",
+      "prs": 481
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:17620347",
-      "prs": 138
+      "target": "repo:12416862",
+      "prs": 28
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:29078997",
-      "prs": 110
+      "target": "repo:32944298",
+      "prs": 511
     },
     {
       "source": "agent:Copilot",
       "target": "repo:32973467",
-      "prs": 4
+      "prs": 5
     },
     {
       "source": "agent:Copilot",
       "target": "repo:35890081",
-      "prs": 277
+      "prs": 529
     },
     {
       "source": "agent:Copilot",
       "target": "repo:39093389",
-      "prs": 108
+      "prs": 368
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:41881900",
-      "prs": 614
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:63984307",
-      "prs": 93
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:65080725",
-      "prs": 93
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:93527013",
-      "prs": 95
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:102537698",
-      "prs": 138
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:121814210",
-      "prs": 99
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:134182879",
+      "target": "repo:41117523",
       "prs": 1
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:134777298",
-      "prs": 168
+      "target": "repo:41881900",
+      "prs": 1633
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:136202695",
-      "prs": 384
+      "target": "repo:54298946",
+      "prs": 442
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:159556794",
-      "prs": 9
+      "target": "repo:60246359",
+      "prs": 27
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:210716005",
-      "prs": 190
+      "target": "repo:62963654",
+      "prs": 428
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:225880766",
+      "target": "repo:70124554",
       "prs": 2
     },
     {
       "source": "agent:Copilot",
+      "target": "repo:93527013",
+      "prs": 686
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:102537698",
+      "prs": 575
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:136202695",
+      "prs": 1039
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:139199684",
+      "prs": 1
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:210716005",
+      "prs": 945
+    },
+    {
+      "source": "agent:Copilot",
       "target": "repo:230706417",
-      "prs": 170
+      "prs": 382
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:235901813",
+      "prs": 17
     },
     {
       "source": "agent:Copilot",
       "target": "repo:262395224",
-      "prs": 166
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:265001214",
-      "prs": 138
+      "prs": 388
     },
     {
       "source": "agent:Copilot",
       "target": "repo:283046497",
+      "prs": 4
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:305438235",
+      "prs": 421
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:306366900",
+      "prs": 441
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:333303663",
       "prs": 2
     },
     {
@@ -1175,37 +1150,52 @@
     {
       "source": "agent:Copilot",
       "target": "repo:381857226",
-      "prs": 118
+      "prs": 440
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:586920414",
+      "prs": 9
     },
     {
       "source": "agent:Copilot",
       "target": "repo:599431918",
-      "prs": 145
+      "prs": 242
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:607729034",
-      "prs": 103
+      "target": "repo:599547518",
+      "prs": 16
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:614765452",
-      "prs": 14
+      "target": "repo:601205363",
+      "prs": 279
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:633927609",
+      "prs": 11
     },
     {
       "source": "agent:Copilot",
       "target": "repo:642497346",
-      "prs": 1
+      "prs": 12
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:679784368",
-      "prs": 177
+      "target": "repo:643445235",
+      "prs": 4
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:671269505",
+      "prs": 14
     },
     {
       "source": "agent:Copilot",
       "target": "repo:696529789",
-      "prs": 574
+      "prs": 1148
     },
     {
       "source": "agent:Copilot",
@@ -1214,68 +1204,93 @@
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:747691207",
-      "prs": 101
+      "target": "repo:737584922",
+      "prs": 744
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:820087727",
-      "prs": 5
+      "target": "repo:777230015",
+      "prs": 529
     },
     {
       "source": "agent:Copilot",
       "target": "repo:845317529",
+      "prs": 10
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:947349598",
       "prs": 7
     },
     {
       "source": "agent:Copilot",
-      "target": "repo:860100131",
-      "prs": 88
-    },
-    {
-      "source": "agent:Copilot",
-      "target": "repo:1020008528",
-      "prs": 134
+      "target": "repo:965250949",
+      "prs": 3
     },
     {
       "source": "agent:Copilot",
       "target": "repo:1036865607",
-      "prs": 1100
+      "prs": 8502
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:873328",
-      "prs": 123
+      "source": "agent:Copilot",
+      "target": "repo:1048065319",
+      "prs": 60
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:10458362",
-      "prs": 43
+      "source": "agent:Copilot",
+      "target": "repo:1069120197",
+      "prs": 221
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:14268809",
-      "prs": 100
+      "source": "agent:Copilot",
+      "target": "repo:1087772670",
+      "prs": 9
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:33837371",
-      "prs": 103
+      "source": "agent:Copilot",
+      "target": "repo:1114078059",
+      "prs": 474
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:134182879",
+      "source": "agent:Copilot",
+      "target": "repo:1148615527",
+      "prs": 1
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:1151870687",
+      "prs": 11
+    },
+    {
+      "source": "agent:Copilot",
+      "target": "repo:1156956890",
       "prs": 2
     },
     {
-      "source": "agent:Cursor",
-      "target": "repo:225880766",
-      "prs": 25
+      "source": "agent:Copilot",
+      "target": "repo:1178493295",
+      "prs": 38
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:265001214",
+      "target": "repo:12416862",
+      "prs": 14
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:60246359",
       "prs": 4
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:235901813",
+      "prs": 176
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:350360184",
+      "prs": 1
     },
     {
       "source": "agent:Cursor",
@@ -1285,12 +1300,17 @@
     {
       "source": "agent:Cursor",
       "target": "repo:400215964",
-      "prs": 93
+      "prs": 477
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:614765452",
+      "target": "repo:586920414",
       "prs": 17
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:599547518",
+      "prs": 4
     },
     {
       "source": "agent:Cursor",
@@ -1300,22 +1320,27 @@
     {
       "source": "agent:Cursor",
       "target": "repo:642497346",
-      "prs": 91
+      "prs": 151
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:643978507",
-      "prs": 123
+      "target": "repo:643445235",
+      "prs": 1
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:669466632",
-      "prs": 4
+      "target": "repo:671269505",
+      "prs": 166
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:679017521",
-      "prs": 39
+      "target": "repo:710601088",
+      "prs": 2
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:776121034",
+      "prs": 2
     },
     {
       "source": "agent:Cursor",
@@ -1324,43 +1349,18 @@
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:787076358",
-      "prs": 1
-    },
-    {
-      "source": "agent:Cursor",
-      "target": "repo:820087727",
-      "prs": 5
-    },
-    {
-      "source": "agent:Cursor",
-      "target": "repo:843988367",
-      "prs": 26
-    },
-    {
-      "source": "agent:Cursor",
       "target": "repo:845317529",
-      "prs": 3
+      "prs": 48
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:881458615",
-      "prs": 108
+      "target": "repo:900550981",
+      "prs": 1
     },
     {
       "source": "agent:Cursor",
       "target": "repo:923332984",
-      "prs": 184
-    },
-    {
-      "source": "agent:Cursor",
-      "target": "repo:941289933",
-      "prs": 1
-    },
-    {
-      "source": "agent:Cursor",
-      "target": "repo:959682770",
-      "prs": 1
+      "prs": 867
     },
     {
       "source": "agent:Cursor",
@@ -1369,28 +1369,48 @@
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:1026429198",
-      "prs": 26
+      "target": "repo:1029240529",
+      "prs": 29
     },
     {
       "source": "agent:Cursor",
-      "target": "repo:1029240529",
-      "prs": 10
+      "target": "repo:1036865607",
+      "prs": 2
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:1103012935",
+      "prs": 6
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:1138200460",
+      "prs": 360
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:1146738089",
+      "prs": 1
+    },
+    {
+      "source": "agent:Cursor",
+      "target": "repo:1148615527",
+      "prs": 1
+    },
+    {
+      "source": "agent:Devin",
+      "target": "repo:139199684",
+      "prs": 807
     },
     {
       "source": "agent:Devin",
       "target": "repo:283046497",
-      "prs": 291
+      "prs": 1353
     },
     {
       "source": "agent:Devin",
       "target": "repo:350360184",
-      "prs": 244
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:352436122",
-      "prs": 160
+      "prs": 279
     },
     {
       "source": "agent:Devin",
@@ -1404,18 +1424,8 @@
     },
     {
       "source": "agent:Devin",
-      "target": "repo:425803244",
-      "prs": 97
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:496817075",
-      "prs": 97
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:577975610",
-      "prs": 103
+      "target": "repo:476820102",
+      "prs": 722
     },
     {
       "source": "agent:Devin",
@@ -1424,43 +1434,18 @@
     },
     {
       "source": "agent:Devin",
-      "target": "repo:643978507",
-      "prs": 2
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:679017521",
-      "prs": 55
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:685141528",
-      "prs": 86
-    },
-    {
-      "source": "agent:Devin",
       "target": "repo:710601088",
-      "prs": 401
+      "prs": 590
     },
     {
       "source": "agent:Devin",
-      "target": "repo:787076358",
-      "prs": 121
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:820087727",
-      "prs": 169
+      "target": "repo:776121034",
+      "prs": 6
     },
     {
       "source": "agent:Devin",
       "target": "repo:839216423",
-      "prs": 615
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:843988367",
-      "prs": 3
+      "prs": 659
     },
     {
       "source": "agent:Devin",
@@ -1469,28 +1454,13 @@
     },
     {
       "source": "agent:Devin",
+      "target": "repo:900550981",
+      "prs": 1302
+    },
+    {
+      "source": "agent:Devin",
       "target": "repo:923332984",
       "prs": 20
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:941289933",
-      "prs": 200
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:948798043",
-      "prs": 2
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:955904085",
-      "prs": 297
-    },
-    {
-      "source": "agent:Devin",
-      "target": "repo:959682770",
-      "prs": 242
     },
     {
       "source": "agent:Devin",
@@ -1499,28 +1469,363 @@
     },
     {
       "source": "agent:Devin",
-      "target": "repo:1026429198",
+      "target": "repo:1004340390",
       "prs": 1
     },
     {
       "source": "agent:Devin",
-      "target": "repo:1028435894",
-      "prs": 94
+      "target": "repo:1037061170",
+      "prs": 66
+    },
+    {
+      "source": "agent:Devin",
+      "target": "repo:1050291034",
+      "prs": 7
     },
     {
       "source": "agent:Jules",
-      "target": "repo:167801581",
+      "target": "repo:32973467",
+      "prs": 133
+    },
+    {
+      "source": "agent:Jules",
+      "target": "repo:333303663",
+      "prs": 1
+    },
+    {
+      "source": "agent:Jules",
+      "target": "repo:459365817",
+      "prs": 444
+    },
+    {
+      "source": "agent:Jules",
+      "target": "repo:1069120197",
+      "prs": 230
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:21764480",
+      "prs": 546
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:32944298",
+      "prs": 1
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:32973467",
+      "prs": 371
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:41117523",
+      "prs": 29
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:41881900",
+      "prs": 6
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:50626524",
+      "prs": 482
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:54298946",
+      "prs": 6
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:62963654",
+      "prs": 3
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:102537698",
+      "prs": 27
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:129699403",
+      "prs": 11
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:136202695",
+      "prs": 1
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:139199684",
+      "prs": 29
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:230706417",
+      "prs": 7
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:235901813",
+      "prs": 32
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:283046497",
+      "prs": 4
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:333303663",
+      "prs": 6
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:350360184",
+      "prs": 3
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:357728969",
+      "prs": 104
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:379667761",
+      "prs": 34
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:389974684",
+      "prs": 363
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:400215964",
+      "prs": 1
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:488804911",
+      "prs": 1
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:586920414",
+      "prs": 3
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:599431918",
       "prs": 2
     },
     {
-      "source": "agent:Jules",
-      "target": "repo:227265548",
+      "source": "agent:Codex",
+      "target": "repo:599547518",
+      "prs": 51
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:601205363",
+      "prs": 2
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:633927609",
+      "prs": 180
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:642497346",
+      "prs": 69
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:643445235",
+      "prs": 16
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:671269505",
+      "prs": 34
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:710601088",
+      "prs": 26
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:775839592",
+      "prs": 224
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:776121034",
+      "prs": 38
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:777230015",
+      "prs": 124
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:839216423",
+      "prs": 6
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:845317529",
+      "prs": 140
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:922805069",
+      "prs": 4102
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:922867547",
+      "prs": 461
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:923332984",
+      "prs": 88
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:965250949",
+      "prs": 11
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:965415649",
+      "prs": 550
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:969263461",
+      "prs": 3
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:984851797",
+      "prs": 507
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:985853139",
+      "prs": 13461
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1001987029",
+      "prs": 409
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1004340390",
+      "prs": 45
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1011075840",
+      "prs": 602
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1029240529",
+      "prs": 554
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1036865607",
+      "prs": 16
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1069120197",
+      "prs": 209
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1071945250",
+      "prs": 2
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1074561042",
+      "prs": 43
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1078528927",
+      "prs": 15
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1103012935",
+      "prs": 2073
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1110222585",
       "prs": 1
     },
     {
-      "source": "agent:Jules",
-      "target": "repo:1046809510",
+      "source": "agent:Codex",
+      "target": "repo:1117184424",
+      "prs": 34
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1130809465",
+      "prs": 2
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1138200460",
+      "prs": 60
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1146738089",
+      "prs": 9
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1147536369",
       "prs": 1
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1148615527",
+      "prs": 112
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1151870687",
+      "prs": 362
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1156956890",
+      "prs": 120
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1170821064",
+      "prs": 52
+    },
+    {
+      "source": "agent:Codex",
+      "target": "repo:1178493295",
+      "prs": 9
     }
   ],
   "config": {

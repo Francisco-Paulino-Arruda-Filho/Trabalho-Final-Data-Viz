@@ -15,6 +15,11 @@ Permitir que agentes capturem e inspecionem o dashboard em diferentes tamanhos d
 - VIS-005: Um comando executa uma matriz reproduzível de capturas nos três tamanhos, incluindo o estado inicial e um estado com filtros selecionados. Artefatos gerados ficam fora do controle de versão.
 - VIS-006: O README documenta instalação do navegador, comandos, parâmetros, exemplos de filtros e localização dos artefatos. A ajuda dos comandos descreve as opções disponíveis.
 - VIS-007: A verificação inclui executar capturas reais de um estado inicial e de um estado filtrado, além das verificações existentes pertinentes à mudança.
+- VIS-008: O Makefile expõe a captura com repasse de opções (`make visual ARGS="..."`), uma captura contra o servidor de desenvolvimento já em execução (`make visual-dev`, que falha com mensagem clara se ele não responder) e a ajuda das opções (`make visual-help`).
+
+## Requisitos propostos (aguardando aprovação)
+
+- VIS-009: O comando de captura aceita `--selector SELETOR` para salvar apenas o elemento indicado (por exemplo, o `.card` de um gráfico), em vez da página ou do viewport, mantendo filtros e interações. O seletor deve identificar exatamente um elemento; zero ou vários causam erro explícito e código de saída diferente de zero. `--selector` é incompatível com `--matrix` e `--viewport-only`.
 
 ## Limites
 

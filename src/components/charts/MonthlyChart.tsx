@@ -36,7 +36,15 @@ const MONTH_EXPR =
 // 3. COMPONENTE
 // ======================================================
 
-export default function MonthlyChart({ data }: { data: MonthlyRow[] }) {
+export default function MonthlyChart({
+  data,
+  dateMin,
+  dateMax,
+}: {
+  data: MonthlyRow[]
+  dateMin?: string
+  dateMax?: string
+}) {
   const { filters, focusAgents, toggleAgent, setRange, resetToken } = useFilters()
 
   const { range } = filters
@@ -47,7 +55,10 @@ export default function MonthlyChart({ data }: { data: MonthlyRow[] }) {
   // 4. PREPARAÇÃO DOS DADOS
   // ====================================================
 
-  const { rows, ticks } = useMemo(() => prepareMonthlyRows(data), [data])
+  const { rows, ticks } = useMemo(
+    () => prepareMonthlyRows(data, dateMin || dateMax ? { dateMin, dateMax } : undefined),
+    [data, dateMin, dateMax],
+  )
 
   // ====================================================
   // 5. SELEÇÃO TEMPORAL

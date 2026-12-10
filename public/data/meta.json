@@ -1,6 +1,8 @@
 {
-  "total_prs": 71677,
-  "total_repositories": 6673,
+  "total_prs": 361296,
+  "total_repositories": 25402,
+  "universe_total_prs": 7685281,
+  "universe_total_repositories": 957209,
   "agents": [
     "Claude Code",
     "Codex",
@@ -17,12 +19,12 @@
     "Go",
     "Java",
     "JavaScript",
-    "Kotlin",
     "Outras",
     "PHP",
     "Python",
-    "Ruby",
     "Rust",
+    "Shell",
+    "Swift",
     "TypeScript"
   ],
   "outcomes": [
@@ -45,10 +47,10 @@
     "20k+"
   ],
   "date_min": "2024-12-24",
-  "date_max": "2025-10-24",
+  "date_max": "2026-03-31",
   "network_top_repositories": 100,
   "source_metadata": {
-    "n_pr": 71677,
+    "n_pr": 361296,
     "agents": [
       "Claude Code",
       "Codex",
@@ -61,15 +63,15 @@
       "TypeScript",
       "Python",
       "Go",
-      "C#",
       "JavaScript",
       "Rust",
       "C++",
+      "C#",
       "Java",
       "PHP",
       "C",
-      "Kotlin",
-      "Ruby",
+      "Shell",
+      "Swift",
       "Outras",
       "Desconhecida"
     ],
@@ -82,7 +84,7 @@
       "20k+"
     ],
     "date_min": "2024-12-24",
-    "date_max": "2025-10-24",
+    "date_max": "2026-03-31",
     "review_types": [
       "none",
       "bot_only",
@@ -90,12 +92,89 @@
       "human_changes"
     ]
   },
+  "datasets": {
+    "monthly_agents.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Volume mensal de PRs por agente"
+    },
+    "outcomes.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Distribuição de desfechos (merged/closed/open) por agente"
+    },
+    "merge_times.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Sumário quantílico e ECDF do tempo até merge"
+    },
+    "calendar.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Série diária contínua de PRs por agente"
+    },
+    "languages.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Distribuição por linguagem, agente e desfecho"
+    },
+    "repositories.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Métricas agregadas por repositório curado"
+    },
+    "agent_repository_network.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Rede bipartida agente-repositório (Top N)"
+    },
+    "review_types.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Classificação de revisão por PR (none/bot_only/human/human_changes)"
+    },
+    "hourly_activity.json": {
+      "slice": "Curado (≥100★)",
+      "description": "Atividade por data, dia da semana e hora UTC"
+    },
+    "multi_agent_teams.json": {
+      "slice": "Curado (≥100★)",
+      "description": "P1–P3: PRs multiagente, distribuição e equipes mais comuns"
+    },
+    "corrections_before_merge.json": {
+      "slice": "Universo + Curado",
+      "description": "P4–P5: Tempo até merge e múltiplas correções (commits, CHANGES_REQUESTED, force-push)"
+    },
+    "repo_pareto.json": {
+      "slice": "Universo + Curado",
+      "description": "P6–P7: Concentração de Pareto/Gini e top repositórios"
+    },
+    "review_reliability.json": {
+      "slice": "Curado (≥100★)",
+      "description": "P8: Estados de revisão (User vs Bot) e hipótese de confiabilidade"
+    },
+    "daily_activity_universe.json": {
+      "slice": "Universo (all_*)",
+      "description": "P9: Atividade diária, datas de pico e perfil semanal (UTC)"
+    },
+    "developer_migration_profile.json": {
+      "slice": "Universo (contas humanas)",
+      "description": "P10–P11: Migração 2025->2026 e perfil de antiguidade/seguidores"
+    },
+    "tests_bloat_ai_reviewers.json": {
+      "slice": "Curado (≥100★)",
+      "description": "P12–P13: Escrita de testes, adições vs deleções e efeito de revisores de IA"
+    },
+    "issues_resolution.json": {
+      "slice": "Curado (≥100★)",
+      "description": "P14: PRs vinculados a issues, impacto no merge e tempo issue -> PR"
+    },
+    "stars_languages_inline.json": {
+      "slice": "Universo + Curado",
+      "description": "P15–P17: Muro das estrelas, linguagens no universo e comentários inline"
+    },
+    "claude_filter_coverage.json": {
+      "slice": "Universo + Curado",
+      "description": "P18: Cobertura dos filtros do Claude Code (antigo vs ampliado) e viés"
+    }
+  },
   "methodological_notes": [
-    "Os dados representam o recorte fornecido em pr_slim.csv e repos.csv.",
+    "Os 10 JSONs base representam o recorte curado atualizado (pull_request.parquet, repos >=100 estrelas).",
+    "Os 10 JSONs analíticos adicionais cobrem as perguntas P1–P18 nos recortes Universo (all_*) ou Curado conforme declarado em meta.datasets.",
     "O tempo até merge considera somente PRs com outcome merged e ttm_hours positivo.",
-    "A rede é bipartida: agente-repositório.",
-    "O peso da aresta representa a quantidade de Pull Requests.",
-    "A rede considera os repositórios mais ativos definidos por NETWORK_TOP.",
+    "A rede é bipartida: agente-repositório, ponderada por PRs nos Top N repositórios.",
     "calendar.json inclui dias sem PRs no intervalo, com contagem zero.",
     "Os percentuais em outcomes.json são calculados dentro de cada agente.",
     "Os percentuais em languages.json são calculados dentro de cada linguagem."

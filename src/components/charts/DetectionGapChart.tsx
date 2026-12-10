@@ -61,7 +61,8 @@ export default function DetectionGapChart({ data }: { data: DetectionRow[] }) {
       <VegaChart spec={spec} />
 
       <p className="note">
-        Universo completo do AIDev (sem o filtro de 100 estrelas). Controles, busca ÷ AIDev:{" "}
+        Auditoria histórica do AIDev v4 (mar–set/2025) no universo completo, separada do snapshot
+        atualizado exibido nos demais gráficos. Controles, busca ÷ AIDev:{" "}
         {summary.controls.map((c) => `${c.agent} ${fmtRatio(c.ratio)}`).join(", ")}. Réplica da
         consulta do AIDev para o Claude Code: {fmtRatio(summary.replicaRatio)}. A busca é de
         dezembro de 2026, não vê mensagens de commit e pode incluir PRs que apenas citam a frase.

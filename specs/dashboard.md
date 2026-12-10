@@ -15,7 +15,7 @@ Sucesso: comunicar os achados com clareza e justificar cada escolha de codifica�
 - DASH-004 (must): Os gráficos ficam agrupados em seções temáticas, cada um dentro de um `ChartCard` com título, pergunta, codificação, justificativa e a lista de filtros a que reage. Os textos desses cartões são contrato do trabalho e só mudam com atualização de spec. Verification: manual read-through.
 - DASH-005 (must): Uma barra de filtros global (`FilterBar`) e uma barra de comparação (`ComparisonBar`) ficam acima dos gráficos e afetam todas as visões (ver `filters-comparison.md`). Verification: manual.
 - DASH-006 (must): O build é publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml`, com `base` `/Trabalho-Final-Data-Viz/`. Verification: `bun run build` sai com 0; workflow verde no GitHub.
-- DASH-007 (should, inferido): Os agentes são exatamente Claude Code, Codex, Copilot, Cursor, Devin e Jules, cada um com uma cor fixa definida em `src/lib/colors.ts`. Verification: `bun run test` (`tests/lib/colors.test.ts`).
+- DASH-007 (should, inferido): Os agentes são exatamente Claude Code, Codex, Copilot, Cursor, Devin e Jules, cada um com uma cor fixa definida em `src/lib/colors.ts`, alinhada à paleta oficial de `docs/GUIA_DADOS_E_INSIGHTS.md` (`Claude Code`: `#8C6D00`, `Codex`: `#0072B2`, `Copilot`: `#D55E00`, `Cursor`: `#009E73`, `Devin`: `#6B5B95`, `Jules`: `#CC79A7`). Verification: `bun run test` (`tests/lib/colors.test.ts`).
 - DASH-008 (should): O código legado `src/hooks/useDashboardData.ts`, `src/context/vegaHelpers.ts` e `src/components/charts/MonthlyAgentsChart.tsx`, que não é importado, deve ser removido. Verification: `grep` sem referências e `bun run build` sai com 0.
 
 ## Contract

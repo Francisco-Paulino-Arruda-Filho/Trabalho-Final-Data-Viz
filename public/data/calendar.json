@@ -15,7 +15,7 @@
   },
   {
     "date": "2024-12-25",
-    "count": 6,
+    "count": 8,
     "dow": 2,
     "week": "2024-12-23",
     "agents": {
@@ -23,13 +23,13 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 6,
+      "Devin": 8,
       "Jules": 0
     }
   },
   {
     "date": "2024-12-26",
-    "count": 7,
+    "count": 8,
     "dow": 3,
     "week": "2024-12-23",
     "agents": {
@@ -37,7 +37,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 7,
+      "Devin": 8,
       "Jules": 0
     }
   },
@@ -85,7 +85,7 @@
   },
   {
     "date": "2024-12-30",
-    "count": 9,
+    "count": 12,
     "dow": 0,
     "week": "2024-12-30",
     "agents": {
@@ -93,7 +93,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 9,
+      "Devin": 12,
       "Jules": 0
     }
   },
@@ -127,7 +127,7 @@
   },
   {
     "date": "2025-01-02",
-    "count": 11,
+    "count": 10,
     "dow": 3,
     "week": "2024-12-30",
     "agents": {
@@ -135,7 +135,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 11,
+      "Devin": 10,
       "Jules": 0
     }
   },
@@ -239,7 +239,7 @@
   },
   {
     "date": "2025-01-10",
-    "count": 17,
+    "count": 16,
     "dow": 4,
     "week": "2025-01-06",
     "agents": {
@@ -247,7 +247,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 17,
+      "Devin": 16,
       "Jules": 0
     }
   },
@@ -267,7 +267,7 @@
   },
   {
     "date": "2025-01-12",
-    "count": 10,
+    "count": 11,
     "dow": 6,
     "week": "2025-01-06",
     "agents": {
@@ -275,7 +275,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 10,
+      "Devin": 11,
       "Jules": 0
     }
   },
@@ -295,7 +295,7 @@
   },
   {
     "date": "2025-01-14",
-    "count": 11,
+    "count": 12,
     "dow": 1,
     "week": "2025-01-13",
     "agents": {
@@ -303,13 +303,13 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 11,
+      "Devin": 12,
       "Jules": 0
     }
   },
   {
     "date": "2025-01-15",
-    "count": 17,
+    "count": 18,
     "dow": 2,
     "week": "2025-01-13",
     "agents": {
@@ -317,7 +317,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 17,
+      "Devin": 18,
       "Jules": 0
     }
   },
@@ -337,7 +337,7 @@
   },
   {
     "date": "2025-01-17",
-    "count": 21,
+    "count": 22,
     "dow": 4,
     "week": "2025-01-13",
     "agents": {
@@ -345,7 +345,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 21,
+      "Devin": 22,
       "Jules": 0
     }
   },
@@ -435,7 +435,7 @@
   },
   {
     "date": "2025-01-24",
-    "count": 4,
+    "count": 5,
     "dow": 4,
     "week": "2025-01-20",
     "agents": {
@@ -443,7 +443,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 4,
+      "Devin": 5,
       "Jules": 0
     }
   },
@@ -477,7 +477,7 @@
   },
   {
     "date": "2025-01-27",
-    "count": 15,
+    "count": 14,
     "dow": 0,
     "week": "2025-01-27",
     "agents": {
@@ -485,13 +485,13 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 15,
+      "Devin": 14,
       "Jules": 0
     }
   },
   {
     "date": "2025-01-28",
-    "count": 36,
+    "count": 35,
     "dow": 1,
     "week": "2025-01-27",
     "agents": {
@@ -499,7 +499,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 36,
+      "Devin": 35,
       "Jules": 0
     }
   },
@@ -533,7 +533,7 @@
   },
   {
     "date": "2025-01-31",
-    "count": 18,
+    "count": 19,
     "dow": 4,
     "week": "2025-01-27",
     "agents": {
@@ -541,7 +541,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 18,
+      "Devin": 19,
       "Jules": 0
     }
   },
@@ -575,7 +575,7 @@
   },
   {
     "date": "2025-02-03",
-    "count": 14,
+    "count": 13,
     "dow": 0,
     "week": "2025-02-03",
     "agents": {
@@ -583,7 +583,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 14,
+      "Devin": 13,
       "Jules": 0
     }
   },
@@ -603,7 +603,7 @@
   },
   {
     "date": "2025-02-05",
-    "count": 21,
+    "count": 19,
     "dow": 2,
     "week": "2025-02-03",
     "agents": {
@@ -611,13 +611,13 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 21,
+      "Devin": 19,
       "Jules": 0
     }
   },
   {
     "date": "2025-02-06",
-    "count": 26,
+    "count": 24,
     "dow": 3,
     "week": "2025-02-03",
     "agents": {
@@ -625,7 +625,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 1,
-      "Devin": 25,
+      "Devin": 23,
       "Jules": 0
     }
   },
@@ -673,7 +673,7 @@
   },
   {
     "date": "2025-02-10",
-    "count": 13,
+    "count": 14,
     "dow": 0,
     "week": "2025-02-10",
     "agents": {
@@ -681,13 +681,13 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 13,
+      "Devin": 14,
       "Jules": 0
     }
   },
   {
     "date": "2025-02-11",
-    "count": 20,
+    "count": 18,
     "dow": 1,
     "week": "2025-02-10",
     "agents": {
@@ -695,7 +695,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 20,
+      "Devin": 18,
       "Jules": 0
     }
   },
@@ -813,7 +813,7 @@
   },
   {
     "date": "2025-02-20",
-    "count": 23,
+    "count": 22,
     "dow": 3,
     "week": "2025-02-17",
     "agents": {
@@ -821,7 +821,7 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 23,
+      "Devin": 22,
       "Jules": 0
     }
   },
@@ -883,11 +883,11 @@
   },
   {
     "date": "2025-02-25",
-    "count": 40,
+    "count": 41,
     "dow": 1,
     "week": "2025-02-24",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -897,11 +897,11 @@
   },
   {
     "date": "2025-02-26",
-    "count": 23,
+    "count": 34,
     "dow": 2,
     "week": "2025-02-24",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 12,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -911,11 +911,11 @@
   },
   {
     "date": "2025-02-27",
-    "count": 34,
+    "count": 40,
     "dow": 3,
     "week": "2025-02-24",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -925,11 +925,11 @@
   },
   {
     "date": "2025-02-28",
-    "count": 41,
+    "count": 44,
     "dow": 4,
     "week": "2025-02-24",
     "agents": {
-      "Claude Code": 3,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -939,11 +939,11 @@
   },
   {
     "date": "2025-03-01",
-    "count": 27,
+    "count": 28,
     "dow": 5,
     "week": "2025-02-24",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -953,7 +953,7 @@
   },
   {
     "date": "2025-03-02",
-    "count": 16,
+    "count": 13,
     "dow": 6,
     "week": "2025-02-24",
     "agents": {
@@ -961,31 +961,31 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 15,
+      "Devin": 12,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-03",
-    "count": 29,
+    "count": 28,
     "dow": 0,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 5,
+      "Claude Code": 11,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 17,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-04",
-    "count": 50,
+    "count": 53,
     "dow": 1,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 4,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -995,39 +995,39 @@
   },
   {
     "date": "2025-03-05",
-    "count": 39,
+    "count": 41,
     "dow": 2,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 39,
+      "Devin": 33,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-06",
-    "count": 53,
+    "count": 49,
     "dow": 3,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 53,
+      "Devin": 43,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-07",
-    "count": 26,
+    "count": 38,
     "dow": 4,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 13,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1037,11 +1037,11 @@
   },
   {
     "date": "2025-03-08",
-    "count": 10,
+    "count": 14,
     "dow": 5,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 4,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1051,11 +1051,11 @@
   },
   {
     "date": "2025-03-09",
-    "count": 11,
+    "count": 14,
     "dow": 6,
     "week": "2025-03-03",
     "agents": {
-      "Claude Code": 3,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1065,25 +1065,25 @@
   },
   {
     "date": "2025-03-10",
-    "count": 17,
+    "count": 20,
     "dow": 0,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 16,
+      "Devin": 14,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-11",
-    "count": 36,
+    "count": 39,
     "dow": 1,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 5,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1093,25 +1093,25 @@
   },
   {
     "date": "2025-03-12",
-    "count": 37,
+    "count": 49,
     "dow": 2,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 5,
+      "Claude Code": 23,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 32,
+      "Devin": 26,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-13",
-    "count": 35,
+    "count": 49,
     "dow": 3,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 3,
+      "Claude Code": 17,
       "Codex": 0,
       "Copilot": 1,
       "Cursor": 0,
@@ -1121,95 +1121,95 @@
   },
   {
     "date": "2025-03-14",
-    "count": 41,
+    "count": 54,
     "dow": 4,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 16,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 39,
+      "Devin": 38,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-15",
-    "count": 24,
+    "count": 38,
     "dow": 5,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 15,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 23,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-16",
-    "count": 18,
+    "count": 28,
     "dow": 6,
     "week": "2025-03-10",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 13,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 16,
+      "Devin": 15,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-17",
-    "count": 20,
+    "count": 19,
     "dow": 0,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 4,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 19,
+      "Devin": 15,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-18",
-    "count": 17,
+    "count": 19,
     "dow": 1,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 5,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 17,
+      "Devin": 14,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-19",
-    "count": 21,
+    "count": 27,
     "dow": 2,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 7,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 21,
+      "Devin": 20,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-20",
-    "count": 22,
+    "count": 30,
     "dow": 3,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1219,15 +1219,15 @@
   },
   {
     "date": "2025-03-21",
-    "count": 14,
+    "count": 36,
     "dow": 4,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 12,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 13,
+      "Devin": 24,
       "Jules": 0
     }
   },
@@ -1247,11 +1247,11 @@
   },
   {
     "date": "2025-03-23",
-    "count": 5,
+    "count": 8,
     "dow": 6,
     "week": "2025-03-17",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 3,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1261,15 +1261,15 @@
   },
   {
     "date": "2025-03-24",
-    "count": 21,
+    "count": 28,
     "dow": 0,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 10,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 21,
+      "Devin": 18,
       "Jules": 0
     }
   },
@@ -1279,77 +1279,77 @@
     "dow": 1,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 18,
+      "Devin": 16,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-26",
-    "count": 17,
+    "count": 24,
     "dow": 2,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 17,
+      "Devin": 16,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-27",
-    "count": 29,
+    "count": 33,
     "dow": 3,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 12,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 29,
+      "Devin": 21,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-28",
-    "count": 17,
+    "count": 31,
     "dow": 4,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 15,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 17,
+      "Devin": 16,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-29",
-    "count": 32,
+    "count": 37,
     "dow": 5,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 7,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 32,
+      "Devin": 30,
       "Jules": 0
     }
   },
   {
     "date": "2025-03-30",
-    "count": 18,
+    "count": 22,
     "dow": 6,
     "week": "2025-03-24",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 5,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1359,81 +1359,81 @@
   },
   {
     "date": "2025-03-31",
-    "count": 24,
+    "count": 29,
     "dow": 0,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 11,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 18,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-01",
-    "count": 44,
+    "count": 64,
     "dow": 1,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 24,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 42,
+      "Devin": 40,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-02",
-    "count": 24,
+    "count": 45,
     "dow": 2,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 23,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 22,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-03",
-    "count": 31,
+    "count": 40,
     "dow": 3,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 11,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 30,
+      "Devin": 29,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-04",
-    "count": 63,
+    "count": 84,
     "dow": 4,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 24,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 62,
+      "Devin": 60,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-05",
-    "count": 13,
+    "count": 25,
     "dow": 5,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 13,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1443,11 +1443,11 @@
   },
   {
     "date": "2025-04-06",
-    "count": 12,
+    "count": 19,
     "dow": 6,
     "week": "2025-03-31",
     "agents": {
-      "Claude Code": 2,
+      "Claude Code": 9,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1457,53 +1457,53 @@
   },
   {
     "date": "2025-04-07",
-    "count": 27,
+    "count": 31,
     "dow": 0,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 27,
+      "Devin": 25,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-08",
-    "count": 33,
+    "count": 37,
     "dow": 1,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 32,
+      "Devin": 29,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-09",
-    "count": 39,
+    "count": 46,
     "dow": 2,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 39,
+      "Devin": 38,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-10",
-    "count": 33,
+    "count": 44,
     "dow": 3,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 3,
+      "Claude Code": 14,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1513,25 +1513,25 @@
   },
   {
     "date": "2025-04-11",
-    "count": 48,
+    "count": 49,
     "dow": 4,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 15,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 48,
+      "Devin": 34,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-12",
-    "count": 23,
+    "count": 24,
     "dow": 5,
     "week": "2025-04-07",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1541,7 +1541,7 @@
   },
   {
     "date": "2025-04-13",
-    "count": 8,
+    "count": 5,
     "dow": 6,
     "week": "2025-04-07",
     "agents": {
@@ -1549,73 +1549,59 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 8,
+      "Devin": 5,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-14",
-    "count": 23,
+    "count": 20,
     "dow": 0,
-    "week": "2025-04-14",
-    "agents": {
-      "Claude Code": 0,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 23,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-04-15",
-    "count": 27,
-    "dow": 1,
     "week": "2025-04-14",
     "agents": {
       "Claude Code": 1,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 26,
+      "Devin": 19,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-04-15",
+    "count": 26,
+    "dow": 1,
+    "week": "2025-04-14",
+    "agents": {
+      "Claude Code": 6,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 20,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-16",
-    "count": 21,
+    "count": 30,
     "dow": 2,
     "week": "2025-04-14",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 11,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 21,
+      "Devin": 19,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-17",
-    "count": 23,
+    "count": 32,
     "dow": 3,
     "week": "2025-04-14",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 23,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-04-18",
-    "count": 24,
-    "dow": 4,
-    "week": "2025-04-14",
-    "agents": {
-      "Claude Code": 0,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1624,12 +1610,26 @@
     }
   },
   {
+    "date": "2025-04-18",
+    "count": 29,
+    "dow": 4,
+    "week": "2025-04-14",
+    "agents": {
+      "Claude Code": 9,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 20,
+      "Jules": 0
+    }
+  },
+  {
     "date": "2025-04-19",
-    "count": 17,
+    "count": 20,
     "dow": 5,
     "week": "2025-04-14",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 3,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1639,91 +1639,91 @@
   },
   {
     "date": "2025-04-20",
-    "count": 8,
+    "count": 9,
     "dow": 6,
     "week": "2025-04-14",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 3,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 8,
+      "Devin": 6,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-21",
-    "count": 12,
+    "count": 18,
     "dow": 0,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 8,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 11,
+      "Devin": 10,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-22",
-    "count": 30,
+    "count": 27,
     "dow": 1,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 30,
+      "Devin": 25,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-23",
-    "count": 24,
+    "count": 33,
     "dow": 2,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 14,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 19,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-24",
-    "count": 39,
+    "count": 40,
     "dow": 3,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 7,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 39,
+      "Devin": 33,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-25",
-    "count": 49,
+    "count": 41,
     "dow": 4,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 9,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 49,
+      "Devin": 32,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-26",
-    "count": 15,
+    "count": 7,
     "dow": 5,
     "week": "2025-04-21",
     "agents": {
@@ -1731,45 +1731,45 @@
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 15,
+      "Devin": 7,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-27",
-    "count": 31,
+    "count": 54,
     "dow": 6,
     "week": "2025-04-21",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 33,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 31,
+      "Devin": 21,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-28",
-    "count": 20,
+    "count": 33,
     "dow": 0,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 15,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 20,
+      "Devin": 18,
       "Jules": 0
     }
   },
   {
     "date": "2025-04-29",
-    "count": 31,
+    "count": 38,
     "dow": 1,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 7,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1779,11 +1779,11 @@
   },
   {
     "date": "2025-04-30",
-    "count": 35,
+    "count": 39,
     "dow": 2,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 5,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 1,
@@ -1793,71 +1793,71 @@
   },
   {
     "date": "2025-05-01",
-    "count": 30,
+    "count": 34,
     "dow": 3,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 9,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 1,
-      "Devin": 29,
+      "Devin": 24,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-02",
-    "count": 53,
+    "count": 56,
     "dow": 4,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 7,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 53,
+      "Devin": 49,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-03",
-    "count": 27,
+    "count": 26,
     "dow": 5,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 3,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 26,
+      "Devin": 23,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-04",
-    "count": 11,
+    "count": 8,
     "dow": 6,
     "week": "2025-04-28",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 3,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 10,
+      "Devin": 5,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-05",
-    "count": 26,
+    "count": 27,
     "dow": 0,
     "week": "2025-05-05",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 5,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 26,
+      "Devin": 22,
       "Jules": 0
     }
   },
@@ -1867,49 +1867,119 @@
     "dow": 1,
     "week": "2025-05-05",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 2,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 11,
+      "Devin": 9,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-07",
-    "count": 43,
+    "count": 42,
     "dow": 2,
     "week": "2025-05-05",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 43,
+      "Devin": 36,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-08",
-    "count": 44,
+    "count": 40,
     "dow": 3,
     "week": "2025-05-05",
     "agents": {
-      "Claude Code": 1,
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 43,
+      "Devin": 34,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-09",
-    "count": 35,
+    "count": 50,
     "dow": 4,
     "week": "2025-05-05",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 5,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 45,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-05-10",
+    "count": 39,
+    "dow": 5,
+    "week": "2025-05-05",
+    "agents": {
+      "Claude Code": 7,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 32,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-05-11",
+    "count": 24,
+    "dow": 6,
+    "week": "2025-05-05",
+    "agents": {
+      "Claude Code": 5,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 19,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-05-12",
+    "count": 44,
+    "dow": 0,
+    "week": "2025-05-12",
+    "agents": {
+      "Claude Code": 3,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 41,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-05-13",
+    "count": 52,
+    "dow": 1,
+    "week": "2025-05-12",
+    "agents": {
+      "Claude Code": 6,
+      "Codex": 0,
+      "Copilot": 0,
+      "Cursor": 0,
+      "Devin": 46,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-05-14",
+    "count": 41,
+    "dow": 2,
+    "week": "2025-05-12",
+    "agents": {
+      "Claude Code": 6,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
@@ -1918,224 +1988,154 @@
     }
   },
   {
-    "date": "2025-05-10",
-    "count": 21,
-    "dow": 5,
-    "week": "2025-05-05",
-    "agents": {
-      "Claude Code": 1,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 20,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-05-11",
-    "count": 17,
-    "dow": 6,
-    "week": "2025-05-05",
-    "agents": {
-      "Claude Code": 0,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 17,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-05-12",
-    "count": 35,
-    "dow": 0,
-    "week": "2025-05-12",
-    "agents": {
-      "Claude Code": 1,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 34,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-05-13",
-    "count": 34,
-    "dow": 1,
-    "week": "2025-05-12",
-    "agents": {
-      "Claude Code": 0,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 34,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-05-14",
-    "count": 30,
-    "dow": 2,
-    "week": "2025-05-12",
-    "agents": {
-      "Claude Code": 1,
-      "Codex": 0,
-      "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 29,
-      "Jules": 0
-    }
-  },
-  {
     "date": "2025-05-15",
-    "count": 53,
+    "count": 71,
     "dow": 3,
     "week": "2025-05-12",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 17,
       "Codex": 0,
       "Copilot": 0,
       "Cursor": 0,
-      "Devin": 53,
+      "Devin": 54,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-16",
-    "count": 82,
+    "count": 100,
     "dow": 4,
     "week": "2025-05-12",
     "agents": {
-      "Claude Code": 3,
+      "Claude Code": 18,
       "Codex": 36,
       "Copilot": 0,
-      "Cursor": 0,
-      "Devin": 43,
+      "Cursor": 5,
+      "Devin": 41,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-17",
-    "count": 663,
+    "count": 686,
     "dow": 5,
     "week": "2025-05-12",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 637,
+      "Claude Code": 12,
+      "Codex": 652,
       "Copilot": 0,
       "Cursor": 1,
-      "Devin": 22,
+      "Devin": 21,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-18",
-    "count": 430,
+    "count": 431,
     "dow": 6,
     "week": "2025-05-12",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 405,
+      "Claude Code": 7,
+      "Codex": 398,
       "Copilot": 0,
-      "Cursor": 0,
+      "Cursor": 1,
       "Devin": 25,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-19",
-    "count": 407,
+    "count": 427,
     "dow": 0,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 272,
-      "Copilot": 98,
-      "Cursor": 0,
-      "Devin": 37,
+      "Claude Code": 14,
+      "Codex": 275,
+      "Copilot": 103,
+      "Cursor": 1,
+      "Devin": 34,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-20",
-    "count": 575,
+    "count": 583,
     "dow": 1,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 350,
-      "Copilot": 192,
+      "Claude Code": 13,
+      "Codex": 353,
+      "Copilot": 190,
       "Cursor": 3,
-      "Devin": 29,
+      "Devin": 24,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-21",
-    "count": 461,
+    "count": 494,
     "dow": 2,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 311,
-      "Copilot": 104,
+      "Claude Code": 25,
+      "Codex": 312,
+      "Copilot": 115,
       "Cursor": 0,
-      "Devin": 45,
+      "Devin": 42,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-22",
-    "count": 424,
+    "count": 489,
     "dow": 3,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 268,
-      "Copilot": 115,
+      "Claude Code": 43,
+      "Codex": 279,
+      "Copilot": 128,
       "Cursor": 1,
-      "Devin": 40,
+      "Devin": 38,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-23",
-    "count": 358,
+    "count": 390,
     "dow": 4,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 266,
-      "Copilot": 62,
+      "Claude Code": 41,
+      "Codex": 259,
+      "Copilot": 68,
       "Cursor": 1,
-      "Devin": 28,
+      "Devin": 21,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-24",
-    "count": 331,
+    "count": 379,
     "dow": 5,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 264,
+      "Claude Code": 37,
+      "Codex": 277,
       "Copilot": 33,
       "Cursor": 0,
-      "Devin": 31,
+      "Devin": 32,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-25",
-    "count": 305,
+    "count": 337,
     "dow": 6,
     "week": "2025-05-19",
     "agents": {
-      "Claude Code": 0,
+      "Claude Code": 26,
       "Codex": 278,
-      "Copilot": 17,
+      "Copilot": 23,
       "Cursor": 0,
       "Devin": 10,
       "Jules": 0
@@ -2143,41 +2143,41 @@
   },
   {
     "date": "2025-05-26",
-    "count": 355,
+    "count": 394,
     "dow": 0,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 2,
-      "Codex": 287,
-      "Copilot": 35,
+      "Claude Code": 41,
+      "Codex": 286,
+      "Copilot": 38,
       "Cursor": 1,
-      "Devin": 30,
+      "Devin": 28,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-27",
-    "count": 361,
+    "count": 407,
     "dow": 1,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 256,
-      "Copilot": 63,
+      "Claude Code": 51,
+      "Codex": 249,
+      "Copilot": 69,
       "Cursor": 0,
-      "Devin": 41,
+      "Devin": 38,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-28",
-    "count": 273,
+    "count": 344,
     "dow": 2,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 178,
-      "Copilot": 58,
+      "Claude Code": 46,
+      "Codex": 195,
+      "Copilot": 67,
       "Cursor": 0,
       "Devin": 36,
       "Jules": 0
@@ -2185,13 +2185,13 @@
   },
   {
     "date": "2025-05-29",
-    "count": 291,
+    "count": 332,
     "dow": 3,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 205,
-      "Copilot": 51,
+      "Claude Code": 37,
+      "Codex": 208,
+      "Copilot": 53,
       "Cursor": 4,
       "Devin": 30,
       "Jules": 0
@@ -2199,40 +2199,40 @@
   },
   {
     "date": "2025-05-30",
-    "count": 380,
+    "count": 425,
     "dow": 4,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 296,
-      "Copilot": 60,
+      "Claude Code": 42,
+      "Codex": 298,
+      "Copilot": 65,
       "Cursor": 0,
-      "Devin": 24,
+      "Devin": 20,
       "Jules": 0
     }
   },
   {
     "date": "2025-05-31",
-    "count": 231,
+    "count": 260,
     "dow": 5,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 154,
+      "Claude Code": 30,
+      "Codex": 155,
       "Copilot": 50,
       "Cursor": 2,
-      "Devin": 25,
+      "Devin": 23,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-01",
-    "count": 195,
+    "count": 314,
     "dow": 6,
     "week": "2025-05-26",
     "agents": {
-      "Claude Code": 1,
-      "Codex": 173,
+      "Claude Code": 108,
+      "Codex": 185,
       "Copilot": 11,
       "Cursor": 0,
       "Devin": 10,
@@ -2241,26 +2241,26 @@
   },
   {
     "date": "2025-06-02",
-    "count": 303,
+    "count": 360,
     "dow": 0,
     "week": "2025-06-02",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 214,
-      "Copilot": 55,
+      "Claude Code": 58,
+      "Codex": 217,
+      "Copilot": 56,
       "Cursor": 1,
-      "Devin": 30,
+      "Devin": 28,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-03",
-    "count": 351,
+    "count": 427,
     "dow": 1,
     "week": "2025-06-02",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 229,
+      "Claude Code": 68,
+      "Codex": 242,
       "Copilot": 67,
       "Cursor": 2,
       "Devin": 48,
@@ -2269,54 +2269,54 @@
   },
   {
     "date": "2025-06-04",
-    "count": 647,
+    "count": 741,
     "dow": 2,
     "week": "2025-06-02",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 536,
-      "Copilot": 75,
+      "Claude Code": 30,
+      "Codex": 603,
+      "Copilot": 76,
       "Cursor": 2,
-      "Devin": 31,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-06-05",
-    "count": 516,
-    "dow": 3,
-    "week": "2025-06-02",
-    "agents": {
-      "Claude Code": 2,
-      "Codex": 405,
-      "Copilot": 74,
-      "Cursor": 8,
-      "Devin": 27,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-06-06",
-    "count": 418,
-    "dow": 4,
-    "week": "2025-06-02",
-    "agents": {
-      "Claude Code": 4,
-      "Codex": 280,
-      "Copilot": 89,
-      "Cursor": 15,
       "Devin": 30,
       "Jules": 0
     }
   },
   {
+    "date": "2025-06-05",
+    "count": 623,
+    "dow": 3,
+    "week": "2025-06-02",
+    "agents": {
+      "Claude Code": 70,
+      "Codex": 445,
+      "Copilot": 77,
+      "Cursor": 8,
+      "Devin": 23,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-06-06",
+    "count": 541,
+    "dow": 4,
+    "week": "2025-06-02",
+    "agents": {
+      "Claude Code": 78,
+      "Codex": 334,
+      "Copilot": 90,
+      "Cursor": 11,
+      "Devin": 28,
+      "Jules": 0
+    }
+  },
+  {
     "date": "2025-06-07",
-    "count": 342,
+    "count": 433,
     "dow": 5,
     "week": "2025-06-02",
     "agents": {
-      "Claude Code": 0,
-      "Codex": 282,
+      "Claude Code": 53,
+      "Codex": 320,
       "Copilot": 33,
       "Cursor": 9,
       "Devin": 18,
@@ -2325,27 +2325,27 @@
   },
   {
     "date": "2025-06-08",
-    "count": 419,
+    "count": 508,
     "dow": 6,
     "week": "2025-06-02",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 362,
+      "Claude Code": 68,
+      "Codex": 389,
       "Copilot": 35,
       "Cursor": 7,
-      "Devin": 10,
+      "Devin": 9,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-09",
-    "count": 393,
+    "count": 465,
     "dow": 0,
     "week": "2025-06-09",
     "agents": {
-      "Claude Code": 2,
-      "Codex": 275,
-      "Copilot": 71,
+      "Claude Code": 61,
+      "Codex": 287,
+      "Copilot": 72,
       "Cursor": 18,
       "Devin": 27,
       "Jules": 0
@@ -2353,180 +2353,180 @@
   },
   {
     "date": "2025-06-10",
-    "count": 581,
+    "count": 643,
     "dow": 1,
     "week": "2025-06-09",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 411,
-      "Copilot": 106,
-      "Cursor": 33,
-      "Devin": 21,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-06-11",
-    "count": 545,
-    "dow": 2,
-    "week": "2025-06-09",
-    "agents": {
-      "Claude Code": 8,
-      "Codex": 373,
-      "Copilot": 109,
-      "Cursor": 28,
-      "Devin": 27,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-06-12",
-    "count": 416,
-    "dow": 3,
-    "week": "2025-06-09",
-    "agents": {
-      "Claude Code": 5,
-      "Codex": 264,
-      "Copilot": 110,
-      "Cursor": 18,
+      "Claude Code": 70,
+      "Codex": 418,
+      "Copilot": 105,
+      "Cursor": 31,
       "Devin": 19,
       "Jules": 0
     }
   },
   {
+    "date": "2025-06-11",
+    "count": 653,
+    "dow": 2,
+    "week": "2025-06-09",
+    "agents": {
+      "Claude Code": 99,
+      "Codex": 388,
+      "Copilot": 112,
+      "Cursor": 28,
+      "Devin": 26,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-06-12",
+    "count": 534,
+    "dow": 3,
+    "week": "2025-06-09",
+    "agents": {
+      "Claude Code": 103,
+      "Codex": 281,
+      "Copilot": 111,
+      "Cursor": 18,
+      "Devin": 21,
+      "Jules": 0
+    }
+  },
+  {
     "date": "2025-06-13",
-    "count": 406,
+    "count": 504,
     "dow": 4,
     "week": "2025-06-09",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 289,
+      "Claude Code": 95,
+      "Codex": 303,
       "Copilot": 77,
       "Cursor": 14,
-      "Devin": 23,
+      "Devin": 15,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-14",
-    "count": 367,
+    "count": 464,
     "dow": 5,
     "week": "2025-06-09",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 318,
+      "Claude Code": 81,
+      "Codex": 339,
       "Copilot": 31,
-      "Cursor": 3,
-      "Devin": 10,
+      "Cursor": 5,
+      "Devin": 8,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-15",
-    "count": 637,
+    "count": 749,
     "dow": 6,
     "week": "2025-06-09",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 576,
-      "Copilot": 41,
-      "Cursor": 6,
+      "Claude Code": 83,
+      "Codex": 606,
+      "Copilot": 42,
+      "Cursor": 7,
       "Devin": 11,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-16",
-    "count": 587,
+    "count": 696,
     "dow": 0,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 4,
-      "Codex": 481,
-      "Copilot": 66,
+      "Claude Code": 101,
+      "Codex": 492,
+      "Copilot": 68,
       "Cursor": 19,
-      "Devin": 17,
+      "Devin": 16,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-17",
-    "count": 632,
+    "count": 722,
     "dow": 1,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 11,
-      "Codex": 491,
+      "Claude Code": 102,
+      "Codex": 495,
       "Copilot": 80,
       "Cursor": 22,
-      "Devin": 28,
+      "Devin": 23,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-18",
-    "count": 732,
+    "count": 838,
     "dow": 2,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 2,
-      "Codex": 609,
-      "Copilot": 70,
+      "Claude Code": 105,
+      "Codex": 613,
+      "Copilot": 71,
       "Cursor": 15,
-      "Devin": 36,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-06-19",
-    "count": 542,
-    "dow": 3,
-    "week": "2025-06-16",
-    "agents": {
-      "Claude Code": 12,
-      "Codex": 387,
-      "Copilot": 89,
-      "Cursor": 20,
       "Devin": 34,
       "Jules": 0
     }
   },
   {
+    "date": "2025-06-19",
+    "count": 651,
+    "dow": 3,
+    "week": "2025-06-16",
+    "agents": {
+      "Claude Code": 114,
+      "Codex": 396,
+      "Copilot": 90,
+      "Cursor": 20,
+      "Devin": 30,
+      "Jules": 1
+    }
+  },
+  {
     "date": "2025-06-20",
-    "count": 379,
+    "count": 522,
     "dow": 4,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 263,
-      "Copilot": 50,
-      "Cursor": 24,
-      "Devin": 36,
+      "Claude Code": 128,
+      "Codex": 285,
+      "Copilot": 52,
+      "Cursor": 29,
+      "Devin": 28,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-21",
-    "count": 272,
+    "count": 374,
     "dow": 5,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 203,
-      "Copilot": 34,
-      "Cursor": 11,
-      "Devin": 14,
+      "Claude Code": 100,
+      "Codex": 213,
+      "Copilot": 39,
+      "Cursor": 12,
+      "Devin": 10,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-22",
-    "count": 181,
+    "count": 267,
     "dow": 6,
     "week": "2025-06-16",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 135,
+      "Claude Code": 81,
+      "Codex": 145,
       "Copilot": 20,
       "Cursor": 15,
       "Devin": 6,
@@ -2535,96 +2535,96 @@
   },
   {
     "date": "2025-06-23",
-    "count": 369,
+    "count": 501,
     "dow": 0,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 211,
-      "Copilot": 103,
-      "Cursor": 22,
-      "Devin": 26,
+      "Claude Code": 110,
+      "Codex": 237,
+      "Copilot": 102,
+      "Cursor": 24,
+      "Devin": 27,
       "Jules": 1
     }
   },
   {
     "date": "2025-06-24",
-    "count": 540,
+    "count": 660,
     "dow": 1,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 401,
-      "Copilot": 82,
-      "Cursor": 25,
-      "Devin": 25,
+      "Claude Code": 105,
+      "Codex": 419,
+      "Copilot": 83,
+      "Cursor": 26,
+      "Devin": 27,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-25",
-    "count": 454,
+    "count": 555,
     "dow": 2,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 276,
+      "Claude Code": 95,
+      "Codex": 285,
       "Copilot": 105,
       "Cursor": 34,
-      "Devin": 34,
+      "Devin": 36,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-26",
-    "count": 419,
+    "count": 551,
     "dow": 3,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 282,
-      "Copilot": 80,
+      "Claude Code": 116,
+      "Codex": 306,
+      "Copilot": 72,
       "Cursor": 25,
-      "Devin": 29,
+      "Devin": 32,
       "Jules": 0
     }
   },
   {
     "date": "2025-06-27",
-    "count": 444,
+    "count": 632,
     "dow": 4,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 2,
-      "Codex": 310,
-      "Copilot": 85,
+      "Claude Code": 114,
+      "Codex": 374,
+      "Copilot": 94,
       "Cursor": 23,
-      "Devin": 16,
-      "Jules": 8
+      "Devin": 18,
+      "Jules": 9
     }
   },
   {
     "date": "2025-06-28",
-    "count": 185,
+    "count": 288,
     "dow": 5,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 126,
-      "Copilot": 29,
-      "Cursor": 17,
-      "Devin": 10,
-      "Jules": 0
+      "Claude Code": 73,
+      "Codex": 156,
+      "Copilot": 31,
+      "Cursor": 18,
+      "Devin": 9,
+      "Jules": 1
     }
   },
   {
     "date": "2025-06-29",
-    "count": 229,
+    "count": 315,
     "dow": 6,
     "week": "2025-06-23",
     "agents": {
-      "Claude Code": 2,
-      "Codex": 174,
+      "Claude Code": 70,
+      "Codex": 192,
       "Copilot": 24,
       "Cursor": 19,
       "Devin": 6,
@@ -2633,41 +2633,41 @@
   },
   {
     "date": "2025-06-30",
-    "count": 584,
+    "count": 672,
     "dow": 0,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 412,
-      "Copilot": 81,
+      "Claude Code": 83,
+      "Codex": 419,
+      "Copilot": 85,
       "Cursor": 60,
-      "Devin": 16,
+      "Devin": 15,
       "Jules": 10
     }
   },
   {
     "date": "2025-07-01",
-    "count": 478,
+    "count": 593,
     "dow": 1,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 221,
-      "Copilot": 125,
+      "Claude Code": 90,
+      "Codex": 245,
+      "Copilot": 133,
       "Cursor": 94,
-      "Devin": 31,
+      "Devin": 29,
       "Jules": 2
     }
   },
   {
     "date": "2025-07-02",
-    "count": 502,
+    "count": 604,
     "dow": 2,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 273,
-      "Copilot": 120,
+      "Claude Code": 109,
+      "Codex": 267,
+      "Copilot": 125,
       "Cursor": 82,
       "Devin": 20,
       "Jules": 1
@@ -2675,55 +2675,55 @@
   },
   {
     "date": "2025-07-03",
-    "count": 485,
+    "count": 631,
     "dow": 3,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 260,
-      "Copilot": 145,
-      "Cursor": 40,
-      "Devin": 29,
+      "Claude Code": 145,
+      "Codex": 263,
+      "Copilot": 154,
+      "Cursor": 43,
+      "Devin": 23,
       "Jules": 3
     }
   },
   {
     "date": "2025-07-04",
-    "count": 384,
+    "count": 521,
     "dow": 4,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 235,
-      "Copilot": 71,
-      "Cursor": 47,
-      "Devin": 22,
+      "Claude Code": 122,
+      "Codex": 250,
+      "Copilot": 76,
+      "Cursor": 52,
+      "Devin": 20,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-05",
-    "count": 440,
+    "count": 529,
     "dow": 5,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 365,
+      "Claude Code": 85,
+      "Codex": 377,
       "Copilot": 35,
-      "Cursor": 22,
-      "Devin": 9,
+      "Cursor": 24,
+      "Devin": 6,
       "Jules": 2
     }
   },
   {
     "date": "2025-07-06",
-    "count": 594,
+    "count": 707,
     "dow": 6,
     "week": "2025-06-30",
     "agents": {
-      "Claude Code": 9,
-      "Codex": 506,
-      "Copilot": 41,
+      "Claude Code": 87,
+      "Codex": 540,
+      "Copilot": 42,
       "Cursor": 31,
       "Devin": 6,
       "Jules": 1
@@ -2731,139 +2731,139 @@
   },
   {
     "date": "2025-07-07",
-    "count": 565,
+    "count": 689,
     "dow": 0,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 368,
-      "Copilot": 126,
-      "Cursor": 42,
-      "Devin": 19,
+      "Claude Code": 121,
+      "Codex": 371,
+      "Copilot": 136,
+      "Cursor": 47,
+      "Devin": 14,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-08",
-    "count": 477,
+    "count": 628,
     "dow": 1,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 288,
-      "Copilot": 126,
+      "Claude Code": 139,
+      "Codex": 300,
+      "Copilot": 130,
       "Cursor": 37,
-      "Devin": 16,
+      "Devin": 18,
       "Jules": 4
     }
   },
   {
     "date": "2025-07-09",
-    "count": 606,
+    "count": 727,
     "dow": 2,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 9,
-      "Codex": 436,
-      "Copilot": 91,
+      "Claude Code": 138,
+      "Codex": 429,
+      "Copilot": 93,
       "Cursor": 50,
-      "Devin": 19,
+      "Devin": 16,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-10",
-    "count": 560,
+    "count": 685,
     "dow": 3,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 4,
-      "Codex": 332,
-      "Copilot": 125,
-      "Cursor": 53,
-      "Devin": 43,
+      "Claude Code": 155,
+      "Codex": 315,
+      "Copilot": 123,
+      "Cursor": 48,
+      "Devin": 41,
       "Jules": 3
     }
   },
   {
     "date": "2025-07-11",
-    "count": 578,
+    "count": 738,
     "dow": 4,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 328,
-      "Copilot": 151,
-      "Cursor": 57,
-      "Devin": 35,
+      "Claude Code": 151,
+      "Codex": 330,
+      "Copilot": 152,
+      "Cursor": 58,
+      "Devin": 46,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-12",
-    "count": 397,
+    "count": 521,
     "dow": 5,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 3,
-      "Codex": 293,
-      "Copilot": 58,
-      "Cursor": 38,
-      "Devin": 5,
+      "Claude Code": 125,
+      "Codex": 291,
+      "Copilot": 60,
+      "Cursor": 39,
+      "Devin": 6,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-13",
-    "count": 431,
+    "count": 521,
     "dow": 6,
     "week": "2025-07-07",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 289,
-      "Copilot": 68,
-      "Cursor": 45,
-      "Devin": 10,
+      "Claude Code": 112,
+      "Codex": 279,
+      "Copilot": 66,
+      "Cursor": 46,
+      "Devin": 9,
       "Jules": 9
     }
   },
   {
     "date": "2025-07-14",
-    "count": 345,
+    "count": 480,
     "dow": 0,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 164,
+      "Claude Code": 149,
+      "Codex": 155,
       "Copilot": 109,
-      "Cursor": 41,
-      "Devin": 25,
+      "Cursor": 42,
+      "Devin": 24,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-15",
-    "count": 425,
+    "count": 575,
     "dow": 1,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 164,
-      "Copilot": 166,
+      "Claude Code": 145,
+      "Codex": 169,
+      "Copilot": 181,
       "Cursor": 52,
-      "Devin": 31,
+      "Devin": 28,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-16",
-    "count": 546,
+    "count": 720,
     "dow": 2,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 282,
-      "Copilot": 177,
+      "Claude Code": 167,
+      "Codex": 286,
+      "Copilot": 188,
       "Cursor": 38,
       "Devin": 35,
       "Jules": 6
@@ -2871,111 +2871,111 @@
   },
   {
     "date": "2025-07-17",
-    "count": 465,
+    "count": 600,
     "dow": 3,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 276,
-      "Copilot": 115,
-      "Cursor": 41,
-      "Devin": 27,
+      "Claude Code": 109,
+      "Codex": 299,
+      "Copilot": 131,
+      "Cursor": 39,
+      "Devin": 22,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-18",
-    "count": 534,
+    "count": 674,
     "dow": 4,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 334,
-      "Copilot": 143,
+      "Claude Code": 137,
+      "Codex": 335,
+      "Copilot": 153,
       "Cursor": 29,
-      "Devin": 17,
+      "Devin": 15,
       "Jules": 5
     }
   },
   {
     "date": "2025-07-19",
-    "count": 634,
+    "count": 861,
     "dow": 5,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 544,
-      "Copilot": 37,
-      "Cursor": 27,
-      "Devin": 11,
+      "Claude Code": 240,
+      "Codex": 540,
+      "Copilot": 45,
+      "Cursor": 26,
+      "Devin": 9,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-20",
-    "count": 613,
+    "count": 728,
     "dow": 6,
     "week": "2025-07-14",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 534,
-      "Copilot": 48,
-      "Cursor": 11,
-      "Devin": 9,
+      "Claude Code": 126,
+      "Codex": 529,
+      "Copilot": 50,
+      "Cursor": 12,
+      "Devin": 8,
       "Jules": 3
     }
   },
   {
     "date": "2025-07-21",
-    "count": 612,
+    "count": 742,
     "dow": 0,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 15,
-      "Codex": 430,
-      "Copilot": 104,
-      "Cursor": 46,
+      "Claude Code": 137,
+      "Codex": 439,
+      "Copilot": 106,
+      "Cursor": 43,
       "Devin": 17,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-22",
-    "count": 611,
+    "count": 754,
     "dow": 1,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 424,
-      "Copilot": 112,
-      "Cursor": 38,
-      "Devin": 29,
+      "Claude Code": 128,
+      "Codex": 443,
+      "Copilot": 114,
+      "Cursor": 44,
+      "Devin": 24,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-23",
-    "count": 454,
+    "count": 627,
     "dow": 2,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 11,
-      "Codex": 253,
-      "Copilot": 134,
+      "Claude Code": 173,
+      "Codex": 257,
+      "Copilot": 146,
       "Cursor": 31,
-      "Devin": 23,
+      "Devin": 18,
       "Jules": 2
     }
   },
   {
     "date": "2025-07-24",
-    "count": 462,
+    "count": 604,
     "dow": 3,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 11,
-      "Codex": 230,
-      "Copilot": 169,
+      "Claude Code": 133,
+      "Codex": 252,
+      "Copilot": 167,
       "Cursor": 31,
       "Devin": 20,
       "Jules": 1
@@ -2983,335 +2983,335 @@
   },
   {
     "date": "2025-07-25",
-    "count": 484,
+    "count": 610,
     "dow": 4,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 226,
+      "Claude Code": 125,
+      "Codex": 236,
       "Copilot": 163,
       "Cursor": 59,
-      "Devin": 28,
+      "Devin": 25,
       "Jules": 2
     }
   },
   {
     "date": "2025-07-26",
-    "count": 256,
+    "count": 372,
     "dow": 5,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 165,
-      "Copilot": 53,
-      "Cursor": 25,
-      "Devin": 4,
+      "Claude Code": 110,
+      "Codex": 175,
+      "Copilot": 52,
+      "Cursor": 30,
+      "Devin": 3,
       "Jules": 2
     }
   },
   {
     "date": "2025-07-27",
-    "count": 271,
+    "count": 439,
     "dow": 6,
     "week": "2025-07-21",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 192,
-      "Copilot": 49,
-      "Cursor": 21,
+      "Claude Code": 141,
+      "Codex": 221,
+      "Copilot": 51,
+      "Cursor": 22,
       "Devin": 3,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-28",
-    "count": 504,
+    "count": 711,
     "dow": 0,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 273,
-      "Copilot": 137,
+      "Claude Code": 190,
+      "Codex": 305,
+      "Copilot": 139,
       "Cursor": 48,
-      "Devin": 27,
+      "Devin": 23,
       "Jules": 6
     }
   },
   {
     "date": "2025-07-29",
-    "count": 720,
+    "count": 918,
     "dow": 1,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 22,
-      "Codex": 464,
-      "Copilot": 144,
-      "Cursor": 40,
-      "Devin": 50,
+      "Claude Code": 206,
+      "Codex": 475,
+      "Copilot": 148,
+      "Cursor": 43,
+      "Devin": 46,
       "Jules": 0
     }
   },
   {
     "date": "2025-07-30",
-    "count": 670,
+    "count": 838,
     "dow": 2,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 19,
-      "Codex": 313,
-      "Copilot": 244,
-      "Cursor": 40,
-      "Devin": 53,
+      "Claude Code": 186,
+      "Codex": 312,
+      "Copilot": 246,
+      "Cursor": 42,
+      "Devin": 51,
       "Jules": 1
     }
   },
   {
     "date": "2025-07-31",
-    "count": 546,
+    "count": 723,
     "dow": 3,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 19,
-      "Codex": 285,
+      "Claude Code": 201,
+      "Codex": 287,
       "Copilot": 186,
       "Cursor": 29,
-      "Devin": 27,
+      "Devin": 20,
       "Jules": 0
     }
   },
   {
     "date": "2025-08-01",
-    "count": 437,
+    "count": 614,
     "dow": 4,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 27,
-      "Codex": 143,
-      "Copilot": 191,
-      "Cursor": 34,
-      "Devin": 38,
+      "Claude Code": 215,
+      "Codex": 129,
+      "Copilot": 195,
+      "Cursor": 37,
+      "Devin": 34,
       "Jules": 4
     }
   },
   {
     "date": "2025-08-02",
-    "count": 269,
+    "count": 396,
     "dow": 5,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 140,
-      "Copilot": 70,
-      "Cursor": 32,
-      "Devin": 12,
+      "Claude Code": 140,
+      "Codex": 130,
+      "Copilot": 76,
+      "Cursor": 35,
+      "Devin": 13,
       "Jules": 2
     }
   },
   {
     "date": "2025-08-03",
-    "count": 272,
+    "count": 432,
     "dow": 6,
     "week": "2025-07-28",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 120,
-      "Copilot": 100,
-      "Cursor": 30,
+      "Claude Code": 160,
+      "Codex": 125,
+      "Copilot": 108,
+      "Cursor": 31,
       "Devin": 4,
-      "Jules": 5
+      "Jules": 4
     }
   },
   {
     "date": "2025-08-04",
-    "count": 439,
+    "count": 588,
     "dow": 0,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 17,
-      "Codex": 228,
-      "Copilot": 139,
-      "Cursor": 20,
-      "Devin": 32,
+      "Claude Code": 194,
+      "Codex": 209,
+      "Copilot": 142,
+      "Cursor": 19,
+      "Devin": 21,
       "Jules": 3
     }
   },
   {
     "date": "2025-08-05",
-    "count": 1069,
+    "count": 1232,
     "dow": 1,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 27,
-      "Codex": 765,
-      "Copilot": 172,
-      "Cursor": 42,
-      "Devin": 61,
+      "Claude Code": 204,
+      "Codex": 748,
+      "Copilot": 179,
+      "Cursor": 45,
+      "Devin": 54,
       "Jules": 2
     }
   },
   {
     "date": "2025-08-06",
-    "count": 917,
+    "count": 1054,
     "dow": 2,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 9,
-      "Codex": 642,
-      "Copilot": 186,
-      "Cursor": 31,
-      "Devin": 34,
-      "Jules": 15
+      "Claude Code": 163,
+      "Codex": 628,
+      "Copilot": 185,
+      "Cursor": 34,
+      "Devin": 31,
+      "Jules": 13
     }
   },
   {
     "date": "2025-08-07",
-    "count": 583,
+    "count": 722,
     "dow": 3,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 10,
+      "Claude Code": 137,
       "Codex": 268,
-      "Copilot": 188,
-      "Cursor": 50,
-      "Devin": 39,
-      "Jules": 28
+      "Copilot": 198,
+      "Cursor": 59,
+      "Devin": 31,
+      "Jules": 29
     }
   },
   {
     "date": "2025-08-08",
-    "count": 568,
+    "count": 767,
     "dow": 4,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 18,
-      "Codex": 239,
-      "Copilot": 220,
-      "Cursor": 43,
-      "Devin": 35,
+      "Claude Code": 203,
+      "Codex": 235,
+      "Copilot": 234,
+      "Cursor": 51,
+      "Devin": 31,
       "Jules": 13
     }
   },
   {
     "date": "2025-08-09",
-    "count": 316,
+    "count": 474,
     "dow": 5,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 11,
-      "Codex": 139,
-      "Copilot": 111,
-      "Cursor": 42,
+      "Claude Code": 157,
+      "Codex": 138,
+      "Copilot": 123,
+      "Cursor": 43,
       "Devin": 4,
       "Jules": 9
     }
   },
   {
     "date": "2025-08-10",
-    "count": 213,
+    "count": 348,
     "dow": 6,
     "week": "2025-08-04",
     "agents": {
-      "Claude Code": 15,
-      "Codex": 66,
-      "Copilot": 78,
+      "Claude Code": 151,
+      "Codex": 61,
+      "Copilot": 84,
       "Cursor": 24,
-      "Devin": 13,
-      "Jules": 17
+      "Devin": 12,
+      "Jules": 16
     }
   },
   {
     "date": "2025-08-11",
-    "count": 435,
+    "count": 613,
     "dow": 0,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 172,
-      "Copilot": 158,
-      "Cursor": 53,
-      "Devin": 32,
-      "Jules": 6
+      "Claude Code": 210,
+      "Codex": 155,
+      "Copilot": 162,
+      "Cursor": 54,
+      "Devin": 24,
+      "Jules": 8
     }
   },
   {
     "date": "2025-08-12",
-    "count": 467,
+    "count": 616,
     "dow": 1,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 179,
-      "Copilot": 170,
-      "Cursor": 79,
-      "Devin": 24,
-      "Jules": 2
+      "Claude Code": 159,
+      "Codex": 175,
+      "Copilot": 175,
+      "Cursor": 83,
+      "Devin": 17,
+      "Jules": 7
     }
   },
   {
     "date": "2025-08-13",
-    "count": 380,
+    "count": 559,
     "dow": 2,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 17,
-      "Codex": 130,
-      "Copilot": 157,
-      "Cursor": 45,
-      "Devin": 28,
-      "Jules": 3
+      "Claude Code": 190,
+      "Codex": 125,
+      "Copilot": 163,
+      "Cursor": 47,
+      "Devin": 29,
+      "Jules": 5
     }
   },
   {
     "date": "2025-08-14",
-    "count": 493,
+    "count": 630,
     "dow": 3,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 262,
-      "Copilot": 174,
-      "Cursor": 34,
-      "Devin": 9,
-      "Jules": 4
+      "Claude Code": 151,
+      "Codex": 239,
+      "Copilot": 193,
+      "Cursor": 36,
+      "Devin": 8,
+      "Jules": 3
     }
   },
   {
     "date": "2025-08-15",
-    "count": 317,
+    "count": 475,
     "dow": 4,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 16,
+      "Claude Code": 149,
       "Codex": 135,
-      "Copilot": 117,
-      "Cursor": 37,
+      "Copilot": 130,
+      "Cursor": 47,
       "Devin": 9,
-      "Jules": 3
+      "Jules": 5
     }
   },
   {
     "date": "2025-08-16",
-    "count": 316,
+    "count": 413,
     "dow": 5,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 15,
+      "Claude Code": 106,
       "Codex": 195,
-      "Copilot": 67,
+      "Copilot": 74,
       "Cursor": 34,
-      "Devin": 2,
-      "Jules": 3
+      "Devin": 0,
+      "Jules": 4
     }
   },
   {
     "date": "2025-08-17",
-    "count": 279,
+    "count": 372,
     "dow": 6,
     "week": "2025-08-11",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 177,
-      "Copilot": 76,
+      "Claude Code": 98,
+      "Codex": 181,
+      "Copilot": 74,
       "Cursor": 12,
       "Devin": 3,
       "Jules": 4
@@ -3319,27 +3319,27 @@
   },
   {
     "date": "2025-08-18",
-    "count": 270,
+    "count": 418,
     "dow": 0,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 72,
-      "Copilot": 120,
+      "Claude Code": 141,
+      "Codex": 78,
+      "Copilot": 136,
       "Cursor": 34,
-      "Devin": 26,
-      "Jules": 4
+      "Devin": 24,
+      "Jules": 5
     }
   },
   {
     "date": "2025-08-19",
-    "count": 438,
+    "count": 594,
     "dow": 1,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 17,
-      "Codex": 102,
-      "Copilot": 266,
+      "Claude Code": 157,
+      "Codex": 111,
+      "Copilot": 273,
       "Cursor": 25,
       "Devin": 19,
       "Jules": 9
@@ -3347,167 +3347,167 @@
   },
   {
     "date": "2025-08-20",
-    "count": 512,
+    "count": 668,
     "dow": 2,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 58,
-      "Copilot": 398,
+      "Claude Code": 142,
+      "Codex": 65,
+      "Copilot": 417,
       "Cursor": 25,
       "Devin": 16,
-      "Jules": 2
+      "Jules": 3
     }
   },
   {
     "date": "2025-08-21",
-    "count": 508,
+    "count": 630,
     "dow": 3,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 18,
-      "Codex": 98,
-      "Copilot": 339,
+      "Claude Code": 135,
+      "Codex": 81,
+      "Copilot": 364,
       "Cursor": 29,
-      "Devin": 21,
-      "Jules": 3
+      "Devin": 17,
+      "Jules": 4
     }
   },
   {
     "date": "2025-08-22",
-    "count": 551,
+    "count": 667,
     "dow": 4,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 21,
-      "Codex": 223,
-      "Copilot": 252,
+      "Claude Code": 147,
+      "Codex": 197,
+      "Copilot": 254,
       "Cursor": 38,
       "Devin": 11,
-      "Jules": 6
+      "Jules": 20
     }
   },
   {
     "date": "2025-08-23",
-    "count": 374,
+    "count": 480,
     "dow": 5,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 205,
-      "Copilot": 136,
+      "Claude Code": 95,
+      "Codex": 206,
+      "Copilot": 141,
       "Cursor": 15,
       "Devin": 6,
-      "Jules": 0
+      "Jules": 17
     }
   },
   {
     "date": "2025-08-24",
-    "count": 379,
+    "count": 492,
     "dow": 6,
     "week": "2025-08-18",
     "agents": {
-      "Claude Code": 5,
-      "Codex": 221,
-      "Copilot": 106,
+      "Claude Code": 90,
+      "Codex": 228,
+      "Copilot": 110,
       "Cursor": 36,
       "Devin": 8,
-      "Jules": 3
+      "Jules": 20
     }
   },
   {
     "date": "2025-08-25",
-    "count": 432,
+    "count": 582,
     "dow": 0,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 189,
-      "Copilot": 187,
+      "Claude Code": 121,
+      "Codex": 210,
+      "Copilot": 193,
       "Cursor": 37,
-      "Devin": 10,
-      "Jules": 2
+      "Devin": 9,
+      "Jules": 12
     }
   },
   {
     "date": "2025-08-26",
-    "count": 692,
+    "count": 885,
     "dow": 1,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 418,
-      "Copilot": 223,
-      "Cursor": 27,
-      "Devin": 10,
-      "Jules": 2
+      "Claude Code": 179,
+      "Codex": 424,
+      "Copilot": 236,
+      "Cursor": 28,
+      "Devin": 9,
+      "Jules": 9
     }
   },
   {
     "date": "2025-08-27",
-    "count": 668,
+    "count": 856,
     "dow": 2,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 15,
-      "Codex": 384,
-      "Copilot": 199,
-      "Cursor": 44,
-      "Devin": 21,
-      "Jules": 5
+      "Claude Code": 164,
+      "Codex": 395,
+      "Copilot": 213,
+      "Cursor": 54,
+      "Devin": 18,
+      "Jules": 12
     }
   },
   {
     "date": "2025-08-28",
-    "count": 726,
+    "count": 941,
     "dow": 3,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 419,
-      "Copilot": 228,
-      "Cursor": 35,
-      "Devin": 29,
-      "Jules": 1
+      "Claude Code": 179,
+      "Codex": 456,
+      "Copilot": 235,
+      "Cursor": 36,
+      "Devin": 27,
+      "Jules": 8
     }
   },
   {
     "date": "2025-08-29",
-    "count": 352,
+    "count": 565,
     "dow": 4,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 9,
-      "Codex": 58,
-      "Copilot": 237,
-      "Cursor": 31,
-      "Devin": 15,
-      "Jules": 2
-    }
-  },
-  {
-    "date": "2025-08-30",
-    "count": 380,
-    "dow": 5,
-    "week": "2025-08-25",
-    "agents": {
-      "Claude Code": 11,
-      "Codex": 230,
-      "Copilot": 116,
-      "Cursor": 20,
-      "Devin": 0,
+      "Claude Code": 164,
+      "Codex": 93,
+      "Copilot": 260,
+      "Cursor": 32,
+      "Devin": 13,
       "Jules": 3
     }
   },
   {
+    "date": "2025-08-30",
+    "count": 556,
+    "dow": 5,
+    "week": "2025-08-25",
+    "agents": {
+      "Claude Code": 147,
+      "Codex": 254,
+      "Copilot": 130,
+      "Cursor": 20,
+      "Devin": 0,
+      "Jules": 5
+    }
+  },
+  {
     "date": "2025-08-31",
-    "count": 341,
+    "count": 499,
     "dow": 6,
     "week": "2025-08-25",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 146,
-      "Copilot": 159,
+      "Claude Code": 137,
+      "Codex": 169,
+      "Copilot": 164,
       "Cursor": 19,
       "Devin": 5,
       "Jules": 5
@@ -3515,279 +3515,279 @@
   },
   {
     "date": "2025-09-01",
-    "count": 224,
+    "count": 396,
     "dow": 0,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 6,
-      "Codex": 55,
-      "Copilot": 128,
-      "Cursor": 25,
-      "Devin": 4,
-      "Jules": 6
+      "Claude Code": 138,
+      "Codex": 82,
+      "Copilot": 133,
+      "Cursor": 26,
+      "Devin": 5,
+      "Jules": 12
     }
   },
   {
     "date": "2025-09-02",
-    "count": 357,
+    "count": 549,
     "dow": 1,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 88,
-      "Copilot": 218,
-      "Cursor": 24,
-      "Devin": 12,
-      "Jules": 1
+      "Claude Code": 162,
+      "Codex": 121,
+      "Copilot": 222,
+      "Cursor": 25,
+      "Devin": 11,
+      "Jules": 8
     }
   },
   {
     "date": "2025-09-03",
-    "count": 376,
+    "count": 568,
     "dow": 2,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 16,
-      "Codex": 115,
-      "Copilot": 198,
-      "Cursor": 21,
-      "Devin": 23,
-      "Jules": 3
+      "Claude Code": 180,
+      "Codex": 132,
+      "Copilot": 202,
+      "Cursor": 22,
+      "Devin": 24,
+      "Jules": 8
     }
   },
   {
     "date": "2025-09-04",
-    "count": 353,
+    "count": 557,
     "dow": 3,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 88,
-      "Copilot": 206,
-      "Cursor": 24,
-      "Devin": 25,
-      "Jules": 0
+      "Claude Code": 169,
+      "Codex": 104,
+      "Copilot": 222,
+      "Cursor": 36,
+      "Devin": 22,
+      "Jules": 4
     }
   },
   {
     "date": "2025-09-05",
-    "count": 384,
+    "count": 532,
     "dow": 4,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 14,
-      "Codex": 73,
-      "Copilot": 253,
-      "Cursor": 31,
+      "Claude Code": 155,
+      "Codex": 72,
+      "Copilot": 259,
+      "Cursor": 32,
       "Devin": 11,
-      "Jules": 2
+      "Jules": 3
     }
   },
   {
     "date": "2025-09-06",
-    "count": 218,
+    "count": 369,
     "dow": 5,
     "week": "2025-09-01",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 61,
-      "Copilot": 134,
-      "Cursor": 12,
-      "Devin": 4,
-      "Jules": 0
-    }
-  },
-  {
-    "date": "2025-09-07",
-    "count": 207,
-    "dow": 6,
-    "week": "2025-09-01",
-    "agents": {
-      "Claude Code": 11,
-      "Codex": 67,
-      "Copilot": 103,
-      "Cursor": 24,
-      "Devin": 1,
+      "Claude Code": 139,
+      "Codex": 74,
+      "Copilot": 139,
+      "Cursor": 13,
+      "Devin": 3,
       "Jules": 1
     }
   },
   {
+    "date": "2025-09-07",
+    "count": 372,
+    "dow": 6,
+    "week": "2025-09-01",
+    "agents": {
+      "Claude Code": 136,
+      "Codex": 100,
+      "Copilot": 107,
+      "Cursor": 26,
+      "Devin": 1,
+      "Jules": 2
+    }
+  },
+  {
     "date": "2025-09-08",
-    "count": 334,
+    "count": 511,
     "dow": 0,
     "week": "2025-09-08",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 63,
-      "Copilot": 218,
+      "Claude Code": 153,
+      "Codex": 93,
+      "Copilot": 226,
       "Cursor": 23,
-      "Devin": 12,
+      "Devin": 11,
       "Jules": 5
     }
   },
   {
     "date": "2025-09-09",
-    "count": 410,
+    "count": 572,
     "dow": 1,
     "week": "2025-09-08",
     "agents": {
-      "Claude Code": 11,
-      "Codex": 94,
-      "Copilot": 262,
-      "Cursor": 29,
-      "Devin": 13,
+      "Claude Code": 155,
+      "Codex": 111,
+      "Copilot": 261,
+      "Cursor": 33,
+      "Devin": 11,
       "Jules": 1
     }
   },
   {
     "date": "2025-09-10",
-    "count": 312,
+    "count": 484,
     "dow": 2,
     "week": "2025-09-08",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 71,
-      "Copilot": 178,
-      "Cursor": 35,
-      "Devin": 11,
-      "Jules": 4
+      "Claude Code": 170,
+      "Codex": 75,
+      "Copilot": 186,
+      "Cursor": 36,
+      "Devin": 12,
+      "Jules": 5
     }
   },
   {
     "date": "2025-09-11",
-    "count": 341,
+    "count": 517,
     "dow": 3,
     "week": "2025-09-08",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 77,
-      "Copilot": 211,
-      "Cursor": 26,
-      "Devin": 14,
-      "Jules": 1
-    }
-  },
-  {
-    "date": "2025-09-12",
-    "count": 316,
-    "dow": 4,
-    "week": "2025-09-08",
-    "agents": {
-      "Claude Code": 14,
-      "Codex": 56,
-      "Copilot": 213,
-      "Cursor": 19,
-      "Devin": 8,
-      "Jules": 6
-    }
-  },
-  {
-    "date": "2025-09-13",
-    "count": 221,
-    "dow": 5,
-    "week": "2025-09-08",
-    "agents": {
-      "Claude Code": 5,
-      "Codex": 81,
-      "Copilot": 115,
-      "Cursor": 14,
-      "Devin": 3,
+      "Claude Code": 167,
+      "Codex": 80,
+      "Copilot": 224,
+      "Cursor": 30,
+      "Devin": 13,
       "Jules": 3
     }
   },
   {
+    "date": "2025-09-12",
+    "count": 447,
+    "dow": 4,
+    "week": "2025-09-08",
+    "agents": {
+      "Claude Code": 140,
+      "Codex": 54,
+      "Copilot": 219,
+      "Cursor": 20,
+      "Devin": 7,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2025-09-13",
+    "count": 336,
+    "dow": 5,
+    "week": "2025-09-08",
+    "agents": {
+      "Claude Code": 107,
+      "Codex": 82,
+      "Copilot": 126,
+      "Cursor": 14,
+      "Devin": 3,
+      "Jules": 4
+    }
+  },
+  {
     "date": "2025-09-14",
-    "count": 171,
+    "count": 275,
     "dow": 6,
     "week": "2025-09-08",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 57,
-      "Copilot": 84,
-      "Cursor": 16,
-      "Devin": 3,
+      "Claude Code": 94,
+      "Codex": 61,
+      "Copilot": 90,
+      "Cursor": 23,
+      "Devin": 4,
       "Jules": 3
     }
   },
   {
     "date": "2025-09-15",
-    "count": 323,
+    "count": 467,
     "dow": 0,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 15,
-      "Codex": 88,
-      "Copilot": 189,
-      "Cursor": 23,
+      "Claude Code": 135,
+      "Codex": 93,
+      "Copilot": 203,
+      "Cursor": 28,
       "Devin": 5,
       "Jules": 3
     }
   },
   {
     "date": "2025-09-16",
-    "count": 398,
+    "count": 563,
     "dow": 1,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 16,
-      "Codex": 98,
-      "Copilot": 197,
-      "Cursor": 54,
-      "Devin": 16,
-      "Jules": 17
+      "Claude Code": 152,
+      "Codex": 104,
+      "Copilot": 208,
+      "Cursor": 64,
+      "Devin": 13,
+      "Jules": 22
     }
   },
   {
     "date": "2025-09-17",
-    "count": 355,
+    "count": 535,
     "dow": 2,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 88,
-      "Copilot": 195,
-      "Cursor": 31,
-      "Devin": 12,
-      "Jules": 17
+      "Claude Code": 167,
+      "Codex": 99,
+      "Copilot": 204,
+      "Cursor": 37,
+      "Devin": 10,
+      "Jules": 18
     }
   },
   {
     "date": "2025-09-18",
-    "count": 343,
+    "count": 517,
     "dow": 3,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 13,
-      "Codex": 61,
-      "Copilot": 232,
-      "Cursor": 24,
+      "Claude Code": 170,
+      "Codex": 70,
+      "Copilot": 237,
+      "Cursor": 27,
       "Devin": 9,
       "Jules": 4
     }
   },
   {
     "date": "2025-09-19",
-    "count": 367,
+    "count": 482,
     "dow": 4,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 9,
-      "Codex": 127,
-      "Copilot": 190,
+      "Claude Code": 108,
+      "Codex": 132,
+      "Copilot": 201,
       "Cursor": 18,
-      "Devin": 12,
-      "Jules": 11
+      "Devin": 11,
+      "Jules": 12
     }
   },
   {
     "date": "2025-09-20",
-    "count": 259,
+    "count": 358,
     "dow": 5,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 12,
-      "Codex": 118,
-      "Copilot": 118,
+      "Claude Code": 112,
+      "Codex": 120,
+      "Copilot": 115,
       "Cursor": 5,
       "Devin": 2,
       "Jules": 4
@@ -3795,111 +3795,111 @@
   },
   {
     "date": "2025-09-21",
-    "count": 240,
+    "count": 336,
     "dow": 6,
     "week": "2025-09-15",
     "agents": {
-      "Claude Code": 4,
+      "Claude Code": 87,
       "Codex": 113,
-      "Copilot": 99,
-      "Cursor": 10,
-      "Devin": 4,
+      "Copilot": 109,
+      "Cursor": 14,
+      "Devin": 3,
       "Jules": 10
     }
   },
   {
     "date": "2025-09-22",
-    "count": 340,
+    "count": 463,
     "dow": 0,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 135,
-      "Copilot": 162,
-      "Cursor": 25,
-      "Devin": 6,
-      "Jules": 2
+      "Claude Code": 132,
+      "Codex": 130,
+      "Copilot": 166,
+      "Cursor": 27,
+      "Devin": 5,
+      "Jules": 3
     }
   },
   {
     "date": "2025-09-23",
-    "count": 357,
+    "count": 459,
     "dow": 1,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 117,
-      "Copilot": 194,
-      "Cursor": 23,
+      "Claude Code": 108,
+      "Codex": 115,
+      "Copilot": 199,
+      "Cursor": 24,
       "Devin": 7,
       "Jules": 6
     }
   },
   {
     "date": "2025-09-24",
-    "count": 447,
+    "count": 616,
     "dow": 2,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 8,
-      "Codex": 102,
-      "Copilot": 285,
-      "Cursor": 26,
+      "Claude Code": 164,
+      "Codex": 105,
+      "Copilot": 293,
+      "Cursor": 27,
       "Devin": 14,
-      "Jules": 12
+      "Jules": 13
     }
   },
   {
     "date": "2025-09-25",
-    "count": 414,
+    "count": 574,
     "dow": 3,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 120,
-      "Copilot": 225,
+      "Claude Code": 168,
+      "Codex": 125,
+      "Copilot": 224,
       "Cursor": 36,
-      "Devin": 17,
-      "Jules": 6
+      "Devin": 14,
+      "Jules": 7
     }
   },
   {
     "date": "2025-09-26",
-    "count": 439,
+    "count": 554,
     "dow": 4,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 27,
-      "Codex": 97,
-      "Copilot": 273,
-      "Cursor": 22,
-      "Devin": 11,
+      "Claude Code": 150,
+      "Codex": 86,
+      "Copilot": 276,
+      "Cursor": 21,
+      "Devin": 12,
       "Jules": 9
     }
   },
   {
     "date": "2025-09-27",
-    "count": 236,
+    "count": 322,
     "dow": 5,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 10,
-      "Codex": 68,
-      "Copilot": 117,
+      "Claude Code": 98,
+      "Codex": 65,
+      "Copilot": 119,
       "Cursor": 20,
-      "Devin": 19,
+      "Devin": 18,
       "Jules": 2
     }
   },
   {
     "date": "2025-09-28",
-    "count": 222,
+    "count": 338,
     "dow": 6,
     "week": "2025-09-22",
     "agents": {
-      "Claude Code": 7,
-      "Codex": 98,
-      "Copilot": 97,
+      "Claude Code": 115,
+      "Codex": 101,
+      "Copilot": 102,
       "Cursor": 14,
       "Devin": 3,
       "Jules": 3
@@ -3907,366 +3907,2578 @@
   },
   {
     "date": "2025-09-29",
-    "count": 356,
+    "count": 540,
     "dow": 0,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 22,
-      "Codex": 76,
-      "Copilot": 208,
-      "Cursor": 34,
+      "Claude Code": 188,
+      "Codex": 77,
+      "Copilot": 220,
+      "Cursor": 39,
       "Devin": 11,
       "Jules": 5
     }
   },
   {
     "date": "2025-09-30",
-    "count": 403,
+    "count": 614,
     "dow": 1,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 18,
-      "Codex": 88,
-      "Copilot": 226,
-      "Cursor": 35,
-      "Devin": 26,
+      "Claude Code": 204,
+      "Codex": 87,
+      "Copilot": 236,
+      "Cursor": 54,
+      "Devin": 23,
       "Jules": 10
     }
   },
   {
     "date": "2025-10-01",
-    "count": 319,
+    "count": 494,
     "dow": 2,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 26,
-      "Codex": 59,
-      "Copilot": 179,
+      "Claude Code": 183,
+      "Codex": 60,
+      "Copilot": 183,
       "Cursor": 27,
-      "Devin": 22,
+      "Devin": 35,
       "Jules": 6
     }
   },
   {
     "date": "2025-10-02",
-    "count": 381,
+    "count": 570,
     "dow": 3,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 16,
-      "Codex": 73,
-      "Copilot": 242,
-      "Cursor": 41,
-      "Devin": 6,
+      "Claude Code": 162,
+      "Codex": 92,
+      "Copilot": 253,
+      "Cursor": 49,
+      "Devin": 11,
       "Jules": 3
     }
   },
   {
     "date": "2025-10-03",
-    "count": 430,
+    "count": 655,
     "dow": 4,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 33,
-      "Codex": 79,
-      "Copilot": 272,
-      "Cursor": 28,
-      "Devin": 17,
+      "Claude Code": 196,
+      "Codex": 132,
+      "Copilot": 276,
+      "Cursor": 31,
+      "Devin": 19,
       "Jules": 1
     }
   },
   {
     "date": "2025-10-04",
-    "count": 254,
+    "count": 479,
     "dow": 5,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 20,
-      "Codex": 109,
-      "Copilot": 106,
+      "Claude Code": 177,
+      "Codex": 160,
+      "Copilot": 119,
       "Cursor": 8,
-      "Devin": 7,
-      "Jules": 4
+      "Devin": 8,
+      "Jules": 7
     }
   },
   {
     "date": "2025-10-05",
-    "count": 404,
+    "count": 552,
     "dow": 6,
     "week": "2025-09-29",
     "agents": {
-      "Claude Code": 19,
-      "Codex": 262,
-      "Copilot": 104,
-      "Cursor": 15,
-      "Devin": 2,
+      "Claude Code": 134,
+      "Codex": 287,
+      "Copilot": 107,
+      "Cursor": 17,
+      "Devin": 5,
       "Jules": 2
     }
   },
   {
     "date": "2025-10-06",
-    "count": 321,
+    "count": 516,
     "dow": 0,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 28,
-      "Codex": 57,
-      "Copilot": 194,
-      "Cursor": 27,
-      "Devin": 12,
-      "Jules": 3
+      "Claude Code": 178,
+      "Codex": 70,
+      "Copilot": 206,
+      "Cursor": 34,
+      "Devin": 21,
+      "Jules": 7
     }
   },
   {
     "date": "2025-10-07",
-    "count": 472,
+    "count": 688,
     "dow": 1,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 26,
-      "Codex": 78,
-      "Copilot": 313,
-      "Cursor": 22,
-      "Devin": 22,
-      "Jules": 11
+      "Claude Code": 208,
+      "Codex": 84,
+      "Copilot": 329,
+      "Cursor": 28,
+      "Devin": 24,
+      "Jules": 15
     }
   },
   {
     "date": "2025-10-08",
-    "count": 420,
+    "count": 591,
     "dow": 2,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 41,
-      "Codex": 85,
-      "Copilot": 241,
-      "Cursor": 20,
-      "Devin": 29,
-      "Jules": 4
-    }
-  },
-  {
-    "date": "2025-10-09",
-    "count": 483,
-    "dow": 3,
-    "week": "2025-10-06",
-    "agents": {
-      "Claude Code": 25,
-      "Codex": 93,
-      "Copilot": 318,
-      "Cursor": 28,
-      "Devin": 14,
+      "Claude Code": 166,
+      "Codex": 101,
+      "Copilot": 263,
+      "Cursor": 23,
+      "Devin": 33,
       "Jules": 5
     }
   },
   {
+    "date": "2025-10-09",
+    "count": 682,
+    "dow": 3,
+    "week": "2025-10-06",
+    "agents": {
+      "Claude Code": 185,
+      "Codex": 103,
+      "Copilot": 334,
+      "Cursor": 36,
+      "Devin": 18,
+      "Jules": 6
+    }
+  },
+  {
     "date": "2025-10-10",
-    "count": 413,
+    "count": 698,
     "dow": 4,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 31,
-      "Codex": 66,
-      "Copilot": 267,
-      "Cursor": 25,
+      "Claude Code": 218,
+      "Codex": 80,
+      "Copilot": 310,
+      "Cursor": 66,
       "Devin": 19,
       "Jules": 5
     }
   },
   {
     "date": "2025-10-11",
-    "count": 342,
+    "count": 532,
     "dow": 5,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 22,
-      "Codex": 80,
-      "Copilot": 212,
-      "Cursor": 20,
-      "Devin": 4,
+      "Claude Code": 186,
+      "Codex": 89,
+      "Copilot": 228,
+      "Cursor": 22,
+      "Devin": 3,
       "Jules": 4
     }
   },
   {
     "date": "2025-10-12",
-    "count": 337,
+    "count": 515,
     "dow": 6,
     "week": "2025-10-06",
     "agents": {
-      "Claude Code": 32,
-      "Codex": 62,
-      "Copilot": 230,
+      "Claude Code": 181,
+      "Codex": 80,
+      "Copilot": 240,
       "Cursor": 8,
-      "Devin": 2,
+      "Devin": 3,
       "Jules": 3
     }
   },
   {
     "date": "2025-10-13",
-    "count": 364,
+    "count": 561,
     "dow": 0,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 26,
-      "Codex": 56,
-      "Copilot": 251,
-      "Cursor": 16,
-      "Devin": 12,
-      "Jules": 3
+      "Claude Code": 190,
+      "Codex": 72,
+      "Copilot": 261,
+      "Cursor": 18,
+      "Devin": 16,
+      "Jules": 4
     }
   },
   {
     "date": "2025-10-14",
-    "count": 451,
+    "count": 693,
     "dow": 1,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 39,
-      "Codex": 88,
-      "Copilot": 290,
-      "Cursor": 12,
-      "Devin": 22,
+      "Claude Code": 234,
+      "Codex": 110,
+      "Copilot": 303,
+      "Cursor": 19,
+      "Devin": 27,
       "Jules": 0
     }
   },
   {
     "date": "2025-10-15",
-    "count": 431,
+    "count": 699,
     "dow": 2,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 25,
-      "Codex": 83,
-      "Copilot": 286,
-      "Cursor": 17,
-      "Devin": 19,
+      "Claude Code": 225,
+      "Codex": 116,
+      "Copilot": 294,
+      "Cursor": 40,
+      "Devin": 23,
       "Jules": 1
     }
   },
   {
     "date": "2025-10-16",
-    "count": 494,
+    "count": 722,
     "dow": 3,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 22,
-      "Codex": 93,
-      "Copilot": 337,
-      "Cursor": 12,
-      "Devin": 29,
+      "Claude Code": 222,
+      "Codex": 109,
+      "Copilot": 340,
+      "Cursor": 15,
+      "Devin": 35,
       "Jules": 1
     }
   },
   {
     "date": "2025-10-17",
-    "count": 480,
+    "count": 658,
     "dow": 4,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 31,
-      "Codex": 105,
-      "Copilot": 305,
-      "Cursor": 10,
-      "Devin": 29,
+      "Claude Code": 184,
+      "Codex": 120,
+      "Copilot": 312,
+      "Cursor": 12,
+      "Devin": 30,
       "Jules": 0
     }
   },
   {
     "date": "2025-10-18",
-    "count": 293,
+    "count": 437,
     "dow": 5,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 23,
-      "Codex": 75,
-      "Copilot": 178,
+      "Claude Code": 137,
+      "Codex": 98,
+      "Copilot": 184,
       "Cursor": 14,
-      "Devin": 2,
+      "Devin": 3,
       "Jules": 1
     }
   },
   {
     "date": "2025-10-19",
-    "count": 294,
+    "count": 459,
     "dow": 6,
     "week": "2025-10-13",
     "agents": {
-      "Claude Code": 27,
-      "Codex": 62,
-      "Copilot": 192,
-      "Cursor": 10,
-      "Devin": 3,
+      "Claude Code": 157,
+      "Codex": 83,
+      "Copilot": 203,
+      "Cursor": 12,
+      "Devin": 4,
       "Jules": 0
     }
   },
   {
     "date": "2025-10-20",
-    "count": 443,
+    "count": 655,
     "dow": 0,
     "week": "2025-10-20",
     "agents": {
-      "Claude Code": 31,
-      "Codex": 91,
-      "Copilot": 279,
-      "Cursor": 19,
-      "Devin": 14,
+      "Claude Code": 213,
+      "Codex": 103,
+      "Copilot": 287,
+      "Cursor": 27,
+      "Devin": 16,
       "Jules": 9
     }
   },
   {
     "date": "2025-10-21",
-    "count": 488,
+    "count": 771,
     "dow": 1,
     "week": "2025-10-20",
     "agents": {
-      "Claude Code": 25,
-      "Codex": 79,
-      "Copilot": 327,
-      "Cursor": 30,
-      "Devin": 24,
+      "Claude Code": 271,
+      "Codex": 98,
+      "Copilot": 340,
+      "Cursor": 34,
+      "Devin": 25,
       "Jules": 3
     }
   },
   {
     "date": "2025-10-22",
-    "count": 553,
+    "count": 844,
     "dow": 2,
     "week": "2025-10-20",
     "agents": {
-      "Claude Code": 28,
-      "Codex": 88,
-      "Copilot": 393,
+      "Claude Code": 267,
+      "Codex": 121,
+      "Copilot": 403,
       "Cursor": 12,
-      "Devin": 30,
-      "Jules": 2
+      "Devin": 38,
+      "Jules": 3
     }
   },
   {
     "date": "2025-10-23",
-    "count": 513,
+    "count": 784,
     "dow": 3,
     "week": "2025-10-20",
     "agents": {
-      "Claude Code": 36,
-      "Codex": 88,
-      "Copilot": 332,
+      "Claude Code": 267,
+      "Codex": 114,
+      "Copilot": 335,
       "Cursor": 26,
-      "Devin": 28,
-      "Jules": 3
+      "Devin": 35,
+      "Jules": 7
     }
   },
   {
     "date": "2025-10-24",
-    "count": 451,
+    "count": 719,
     "dow": 4,
     "week": "2025-10-20",
     "agents": {
-      "Claude Code": 23,
-      "Codex": 89,
-      "Copilot": 287,
+      "Claude Code": 254,
+      "Codex": 102,
+      "Copilot": 303,
       "Cursor": 16,
-      "Devin": 33,
+      "Devin": 40,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2025-10-25",
+    "count": 549,
+    "dow": 5,
+    "week": "2025-10-20",
+    "agents": {
+      "Claude Code": 189,
+      "Codex": 60,
+      "Copilot": 285,
+      "Cursor": 12,
+      "Devin": 3,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-10-26",
+    "count": 516,
+    "dow": 6,
+    "week": "2025-10-20",
+    "agents": {
+      "Claude Code": 206,
+      "Codex": 54,
+      "Copilot": 238,
+      "Cursor": 12,
+      "Devin": 4,
+      "Jules": 2
+    }
+  },
+  {
+    "date": "2025-10-27",
+    "count": 736,
+    "dow": 0,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 246,
+      "Codex": 87,
+      "Copilot": 345,
+      "Cursor": 18,
+      "Devin": 36,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2025-10-28",
+    "count": 866,
+    "dow": 1,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 276,
+      "Codex": 91,
+      "Copilot": 424,
+      "Cursor": 26,
+      "Devin": 45,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2025-10-29",
+    "count": 900,
+    "dow": 2,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 266,
+      "Codex": 73,
+      "Copilot": 497,
+      "Cursor": 24,
+      "Devin": 35,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2025-10-30",
+    "count": 824,
+    "dow": 3,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 239,
+      "Codex": 52,
+      "Copilot": 457,
+      "Cursor": 40,
+      "Devin": 31,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2025-10-31",
+    "count": 806,
+    "dow": 4,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 232,
+      "Codex": 52,
+      "Copilot": 468,
+      "Cursor": 33,
+      "Devin": 18,
       "Jules": 3
+    }
+  },
+  {
+    "date": "2025-11-01",
+    "count": 603,
+    "dow": 5,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 165,
+      "Codex": 39,
+      "Copilot": 351,
+      "Cursor": 26,
+      "Devin": 11,
+      "Jules": 11
+    }
+  },
+  {
+    "date": "2025-11-02",
+    "count": 618,
+    "dow": 6,
+    "week": "2025-10-27",
+    "agents": {
+      "Claude Code": 204,
+      "Codex": 42,
+      "Copilot": 349,
+      "Cursor": 14,
+      "Devin": 9,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-11-03",
+    "count": 763,
+    "dow": 0,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 233,
+      "Codex": 64,
+      "Copilot": 423,
+      "Cursor": 15,
+      "Devin": 27,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2025-11-04",
+    "count": 814,
+    "dow": 1,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 238,
+      "Codex": 39,
+      "Copilot": 463,
+      "Cursor": 33,
+      "Devin": 39,
+      "Jules": 2
+    }
+  },
+  {
+    "date": "2025-11-05",
+    "count": 874,
+    "dow": 2,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 260,
+      "Codex": 48,
+      "Copilot": 462,
+      "Cursor": 58,
+      "Devin": 39,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2025-11-06",
+    "count": 792,
+    "dow": 3,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 245,
+      "Codex": 55,
+      "Copilot": 425,
+      "Cursor": 36,
+      "Devin": 26,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2025-11-07",
+    "count": 838,
+    "dow": 4,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 254,
+      "Codex": 58,
+      "Copilot": 461,
+      "Cursor": 29,
+      "Devin": 31,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2025-11-08",
+    "count": 446,
+    "dow": 5,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 165,
+      "Codex": 20,
+      "Copilot": 233,
+      "Cursor": 20,
+      "Devin": 8,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2025-11-09",
+    "count": 438,
+    "dow": 6,
+    "week": "2025-11-03",
+    "agents": {
+      "Claude Code": 162,
+      "Codex": 27,
+      "Copilot": 219,
+      "Cursor": 21,
+      "Devin": 5,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2025-11-10",
+    "count": 678,
+    "dow": 0,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 234,
+      "Codex": 29,
+      "Copilot": 340,
+      "Cursor": 35,
+      "Devin": 33,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2025-11-11",
+    "count": 801,
+    "dow": 1,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 297,
+      "Codex": 47,
+      "Copilot": 406,
+      "Cursor": 22,
+      "Devin": 26,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2025-11-12",
+    "count": 807,
+    "dow": 2,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 205,
+      "Codex": 35,
+      "Copilot": 502,
+      "Cursor": 30,
+      "Devin": 28,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2025-11-13",
+    "count": 769,
+    "dow": 3,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 227,
+      "Codex": 49,
+      "Copilot": 434,
+      "Cursor": 13,
+      "Devin": 35,
+      "Jules": 11
+    }
+  },
+  {
+    "date": "2025-11-14",
+    "count": 789,
+    "dow": 4,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 220,
+      "Codex": 60,
+      "Copilot": 467,
+      "Cursor": 17,
+      "Devin": 16,
+      "Jules": 9
+    }
+  },
+  {
+    "date": "2025-11-15",
+    "count": 607,
+    "dow": 5,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 179,
+      "Codex": 52,
+      "Copilot": 349,
+      "Cursor": 17,
+      "Devin": 0,
+      "Jules": 10
+    }
+  },
+  {
+    "date": "2025-11-16",
+    "count": 543,
+    "dow": 6,
+    "week": "2025-11-10",
+    "agents": {
+      "Claude Code": 160,
+      "Codex": 40,
+      "Copilot": 327,
+      "Cursor": 8,
+      "Devin": 3,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2025-11-17",
+    "count": 823,
+    "dow": 0,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 255,
+      "Codex": 53,
+      "Copilot": 459,
+      "Cursor": 18,
+      "Devin": 29,
+      "Jules": 9
+    }
+  },
+  {
+    "date": "2025-11-18",
+    "count": 850,
+    "dow": 1,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 215,
+      "Codex": 55,
+      "Copilot": 516,
+      "Cursor": 24,
+      "Devin": 19,
+      "Jules": 21
+    }
+  },
+  {
+    "date": "2025-11-19",
+    "count": 800,
+    "dow": 2,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 213,
+      "Codex": 54,
+      "Copilot": 433,
+      "Cursor": 35,
+      "Devin": 53,
+      "Jules": 12
+    }
+  },
+  {
+    "date": "2025-11-20",
+    "count": 940,
+    "dow": 3,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 284,
+      "Codex": 76,
+      "Copilot": 479,
+      "Cursor": 23,
+      "Devin": 52,
+      "Jules": 26
+    }
+  },
+  {
+    "date": "2025-11-21",
+    "count": 876,
+    "dow": 4,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 263,
+      "Codex": 57,
+      "Copilot": 454,
+      "Cursor": 34,
+      "Devin": 33,
+      "Jules": 35
+    }
+  },
+  {
+    "date": "2025-11-22",
+    "count": 629,
+    "dow": 5,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 159,
+      "Codex": 37,
+      "Copilot": 348,
+      "Cursor": 31,
+      "Devin": 18,
+      "Jules": 36
+    }
+  },
+  {
+    "date": "2025-11-23",
+    "count": 558,
+    "dow": 6,
+    "week": "2025-11-17",
+    "agents": {
+      "Claude Code": 120,
+      "Codex": 66,
+      "Copilot": 322,
+      "Cursor": 13,
+      "Devin": 29,
+      "Jules": 8
+    }
+  },
+  {
+    "date": "2025-11-24",
+    "count": 811,
+    "dow": 0,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 232,
+      "Codex": 73,
+      "Copilot": 410,
+      "Cursor": 41,
+      "Devin": 46,
+      "Jules": 9
+    }
+  },
+  {
+    "date": "2025-11-25",
+    "count": 961,
+    "dow": 1,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 326,
+      "Codex": 78,
+      "Copilot": 470,
+      "Cursor": 32,
+      "Devin": 40,
+      "Jules": 15
+    }
+  },
+  {
+    "date": "2025-11-26",
+    "count": 909,
+    "dow": 2,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 354,
+      "Codex": 63,
+      "Copilot": 405,
+      "Cursor": 24,
+      "Devin": 41,
+      "Jules": 22
+    }
+  },
+  {
+    "date": "2025-11-27",
+    "count": 853,
+    "dow": 3,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 302,
+      "Codex": 57,
+      "Copilot": 403,
+      "Cursor": 38,
+      "Devin": 22,
+      "Jules": 31
+    }
+  },
+  {
+    "date": "2025-11-28",
+    "count": 812,
+    "dow": 4,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 265,
+      "Codex": 61,
+      "Copilot": 401,
+      "Cursor": 42,
+      "Devin": 15,
+      "Jules": 28
+    }
+  },
+  {
+    "date": "2025-11-29",
+    "count": 602,
+    "dow": 5,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 210,
+      "Codex": 65,
+      "Copilot": 253,
+      "Cursor": 23,
+      "Devin": 7,
+      "Jules": 44
+    }
+  },
+  {
+    "date": "2025-11-30",
+    "count": 575,
+    "dow": 6,
+    "week": "2025-11-24",
+    "agents": {
+      "Claude Code": 158,
+      "Codex": 65,
+      "Copilot": 226,
+      "Cursor": 31,
+      "Devin": 6,
+      "Jules": 89
+    }
+  },
+  {
+    "date": "2025-12-01",
+    "count": 1008,
+    "dow": 0,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 323,
+      "Codex": 65,
+      "Copilot": 492,
+      "Cursor": 31,
+      "Devin": 26,
+      "Jules": 71
+    }
+  },
+  {
+    "date": "2025-12-02",
+    "count": 1108,
+    "dow": 1,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 400,
+      "Codex": 51,
+      "Copilot": 499,
+      "Cursor": 43,
+      "Devin": 45,
+      "Jules": 70
+    }
+  },
+  {
+    "date": "2025-12-03",
+    "count": 990,
+    "dow": 2,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 375,
+      "Codex": 34,
+      "Copilot": 467,
+      "Cursor": 49,
+      "Devin": 32,
+      "Jules": 33
+    }
+  },
+  {
+    "date": "2025-12-04",
+    "count": 1020,
+    "dow": 3,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 359,
+      "Codex": 31,
+      "Copilot": 515,
+      "Cursor": 42,
+      "Devin": 31,
+      "Jules": 42
+    }
+  },
+  {
+    "date": "2025-12-05",
+    "count": 865,
+    "dow": 4,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 316,
+      "Codex": 28,
+      "Copilot": 429,
+      "Cursor": 28,
+      "Devin": 29,
+      "Jules": 35
+    }
+  },
+  {
+    "date": "2025-12-06",
+    "count": 658,
+    "dow": 5,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 219,
+      "Codex": 45,
+      "Copilot": 318,
+      "Cursor": 23,
+      "Devin": 10,
+      "Jules": 43
+    }
+  },
+  {
+    "date": "2025-12-07",
+    "count": 597,
+    "dow": 6,
+    "week": "2025-12-01",
+    "agents": {
+      "Claude Code": 191,
+      "Codex": 49,
+      "Copilot": 318,
+      "Cursor": 8,
+      "Devin": 10,
+      "Jules": 21
+    }
+  },
+  {
+    "date": "2025-12-08",
+    "count": 993,
+    "dow": 0,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 328,
+      "Codex": 41,
+      "Copilot": 507,
+      "Cursor": 30,
+      "Devin": 45,
+      "Jules": 42
+    }
+  },
+  {
+    "date": "2025-12-09",
+    "count": 1058,
+    "dow": 1,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 334,
+      "Codex": 50,
+      "Copilot": 533,
+      "Cursor": 57,
+      "Devin": 47,
+      "Jules": 37
+    }
+  },
+  {
+    "date": "2025-12-10",
+    "count": 1121,
+    "dow": 2,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 362,
+      "Codex": 54,
+      "Copilot": 558,
+      "Cursor": 49,
+      "Devin": 43,
+      "Jules": 55
+    }
+  },
+  {
+    "date": "2025-12-11",
+    "count": 1107,
+    "dow": 3,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 421,
+      "Codex": 68,
+      "Copilot": 450,
+      "Cursor": 47,
+      "Devin": 73,
+      "Jules": 48
+    }
+  },
+  {
+    "date": "2025-12-12",
+    "count": 1005,
+    "dow": 4,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 391,
+      "Codex": 47,
+      "Copilot": 406,
+      "Cursor": 37,
+      "Devin": 69,
+      "Jules": 55
+    }
+  },
+  {
+    "date": "2025-12-13",
+    "count": 705,
+    "dow": 5,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 301,
+      "Codex": 29,
+      "Copilot": 276,
+      "Cursor": 23,
+      "Devin": 25,
+      "Jules": 51
+    }
+  },
+  {
+    "date": "2025-12-14",
+    "count": 667,
+    "dow": 6,
+    "week": "2025-12-08",
+    "agents": {
+      "Claude Code": 301,
+      "Codex": 32,
+      "Copilot": 237,
+      "Cursor": 19,
+      "Devin": 25,
+      "Jules": 53
+    }
+  },
+  {
+    "date": "2025-12-15",
+    "count": 1165,
+    "dow": 0,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 406,
+      "Codex": 24,
+      "Copilot": 500,
+      "Cursor": 152,
+      "Devin": 34,
+      "Jules": 49
+    }
+  },
+  {
+    "date": "2025-12-16",
+    "count": 1000,
+    "dow": 1,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 369,
+      "Codex": 48,
+      "Copilot": 413,
+      "Cursor": 43,
+      "Devin": 82,
+      "Jules": 45
+    }
+  },
+  {
+    "date": "2025-12-17",
+    "count": 1131,
+    "dow": 2,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 463,
+      "Codex": 52,
+      "Copilot": 461,
+      "Cursor": 40,
+      "Devin": 59,
+      "Jules": 56
+    }
+  },
+  {
+    "date": "2025-12-18",
+    "count": 1162,
+    "dow": 3,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 483,
+      "Codex": 36,
+      "Copilot": 478,
+      "Cursor": 45,
+      "Devin": 65,
+      "Jules": 55
+    }
+  },
+  {
+    "date": "2025-12-19",
+    "count": 1025,
+    "dow": 4,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 405,
+      "Codex": 33,
+      "Copilot": 459,
+      "Cursor": 30,
+      "Devin": 46,
+      "Jules": 52
+    }
+  },
+  {
+    "date": "2025-12-20",
+    "count": 694,
+    "dow": 5,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 270,
+      "Codex": 25,
+      "Copilot": 306,
+      "Cursor": 23,
+      "Devin": 24,
+      "Jules": 46
+    }
+  },
+  {
+    "date": "2025-12-21",
+    "count": 684,
+    "dow": 6,
+    "week": "2025-12-15",
+    "agents": {
+      "Claude Code": 328,
+      "Codex": 24,
+      "Copilot": 241,
+      "Cursor": 35,
+      "Devin": 13,
+      "Jules": 43
+    }
+  },
+  {
+    "date": "2025-12-22",
+    "count": 949,
+    "dow": 0,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 421,
+      "Codex": 46,
+      "Copilot": 363,
+      "Cursor": 34,
+      "Devin": 34,
+      "Jules": 51
+    }
+  },
+  {
+    "date": "2025-12-23",
+    "count": 926,
+    "dow": 1,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 437,
+      "Codex": 26,
+      "Copilot": 348,
+      "Cursor": 37,
+      "Devin": 39,
+      "Jules": 39
+    }
+  },
+  {
+    "date": "2025-12-24",
+    "count": 748,
+    "dow": 2,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 303,
+      "Codex": 21,
+      "Copilot": 308,
+      "Cursor": 37,
+      "Devin": 37,
+      "Jules": 42
+    }
+  },
+  {
+    "date": "2025-12-25",
+    "count": 813,
+    "dow": 3,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 477,
+      "Codex": 19,
+      "Copilot": 235,
+      "Cursor": 39,
+      "Devin": 12,
+      "Jules": 31
+    }
+  },
+  {
+    "date": "2025-12-26",
+    "count": 800,
+    "dow": 4,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 422,
+      "Codex": 13,
+      "Copilot": 284,
+      "Cursor": 43,
+      "Devin": 4,
+      "Jules": 34
+    }
+  },
+  {
+    "date": "2025-12-27",
+    "count": 797,
+    "dow": 5,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 458,
+      "Codex": 23,
+      "Copilot": 243,
+      "Cursor": 34,
+      "Devin": 12,
+      "Jules": 27
+    }
+  },
+  {
+    "date": "2025-12-28",
+    "count": 865,
+    "dow": 6,
+    "week": "2025-12-22",
+    "agents": {
+      "Claude Code": 488,
+      "Codex": 32,
+      "Copilot": 249,
+      "Cursor": 41,
+      "Devin": 20,
+      "Jules": 35
+    }
+  },
+  {
+    "date": "2025-12-29",
+    "count": 1120,
+    "dow": 0,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 608,
+      "Codex": 37,
+      "Copilot": 320,
+      "Cursor": 56,
+      "Devin": 66,
+      "Jules": 33
+    }
+  },
+  {
+    "date": "2025-12-30",
+    "count": 1105,
+    "dow": 1,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 638,
+      "Codex": 36,
+      "Copilot": 307,
+      "Cursor": 40,
+      "Devin": 50,
+      "Jules": 34
+    }
+  },
+  {
+    "date": "2025-12-31",
+    "count": 925,
+    "dow": 2,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 460,
+      "Codex": 40,
+      "Copilot": 332,
+      "Cursor": 32,
+      "Devin": 29,
+      "Jules": 32
+    }
+  },
+  {
+    "date": "2026-01-01",
+    "count": 796,
+    "dow": 3,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 460,
+      "Codex": 17,
+      "Copilot": 248,
+      "Cursor": 24,
+      "Devin": 20,
+      "Jules": 27
+    }
+  },
+  {
+    "date": "2026-01-02",
+    "count": 1039,
+    "dow": 4,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 601,
+      "Codex": 28,
+      "Copilot": 356,
+      "Cursor": 13,
+      "Devin": 13,
+      "Jules": 28
+    }
+  },
+  {
+    "date": "2026-01-03",
+    "count": 877,
+    "dow": 5,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 516,
+      "Codex": 24,
+      "Copilot": 281,
+      "Cursor": 14,
+      "Devin": 16,
+      "Jules": 26
+    }
+  },
+  {
+    "date": "2026-01-04",
+    "count": 1024,
+    "dow": 6,
+    "week": "2025-12-29",
+    "agents": {
+      "Claude Code": 571,
+      "Codex": 33,
+      "Copilot": 316,
+      "Cursor": 44,
+      "Devin": 23,
+      "Jules": 37
+    }
+  },
+  {
+    "date": "2026-01-05",
+    "count": 1267,
+    "dow": 0,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 659,
+      "Codex": 55,
+      "Copilot": 461,
+      "Cursor": 32,
+      "Devin": 24,
+      "Jules": 36
+    }
+  },
+  {
+    "date": "2026-01-06",
+    "count": 1342,
+    "dow": 1,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 618,
+      "Codex": 62,
+      "Copilot": 564,
+      "Cursor": 29,
+      "Devin": 35,
+      "Jules": 34
+    }
+  },
+  {
+    "date": "2026-01-07",
+    "count": 1464,
+    "dow": 2,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 763,
+      "Codex": 51,
+      "Copilot": 530,
+      "Cursor": 48,
+      "Devin": 35,
+      "Jules": 37
+    }
+  },
+  {
+    "date": "2026-01-08",
+    "count": 1420,
+    "dow": 3,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 695,
+      "Codex": 48,
+      "Copilot": 580,
+      "Cursor": 50,
+      "Devin": 25,
+      "Jules": 22
+    }
+  },
+  {
+    "date": "2026-01-09",
+    "count": 1378,
+    "dow": 4,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 702,
+      "Codex": 65,
+      "Copilot": 489,
+      "Cursor": 58,
+      "Devin": 32,
+      "Jules": 32
+    }
+  },
+  {
+    "date": "2026-01-10",
+    "count": 1173,
+    "dow": 5,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 630,
+      "Codex": 79,
+      "Copilot": 389,
+      "Cursor": 11,
+      "Devin": 38,
+      "Jules": 26
+    }
+  },
+  {
+    "date": "2026-01-11",
+    "count": 871,
+    "dow": 6,
+    "week": "2026-01-05",
+    "agents": {
+      "Claude Code": 493,
+      "Codex": 33,
+      "Copilot": 287,
+      "Cursor": 21,
+      "Devin": 8,
+      "Jules": 29
+    }
+  },
+  {
+    "date": "2026-01-12",
+    "count": 1548,
+    "dow": 0,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 884,
+      "Codex": 82,
+      "Copilot": 474,
+      "Cursor": 35,
+      "Devin": 52,
+      "Jules": 21
+    }
+  },
+  {
+    "date": "2026-01-13",
+    "count": 1597,
+    "dow": 1,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 828,
+      "Codex": 84,
+      "Copilot": 523,
+      "Cursor": 64,
+      "Devin": 48,
+      "Jules": 50
+    }
+  },
+  {
+    "date": "2026-01-14",
+    "count": 1597,
+    "dow": 2,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 795,
+      "Codex": 89,
+      "Copilot": 558,
+      "Cursor": 49,
+      "Devin": 59,
+      "Jules": 47
+    }
+  },
+  {
+    "date": "2026-01-15",
+    "count": 1720,
+    "dow": 3,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 950,
+      "Codex": 71,
+      "Copilot": 556,
+      "Cursor": 45,
+      "Devin": 61,
+      "Jules": 37
+    }
+  },
+  {
+    "date": "2026-01-16",
+    "count": 1704,
+    "dow": 4,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 868,
+      "Codex": 78,
+      "Copilot": 589,
+      "Cursor": 83,
+      "Devin": 52,
+      "Jules": 34
+    }
+  },
+  {
+    "date": "2026-01-17",
+    "count": 1094,
+    "dow": 5,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 596,
+      "Codex": 54,
+      "Copilot": 360,
+      "Cursor": 30,
+      "Devin": 23,
+      "Jules": 31
+    }
+  },
+  {
+    "date": "2026-01-18",
+    "count": 981,
+    "dow": 6,
+    "week": "2026-01-12",
+    "agents": {
+      "Claude Code": 541,
+      "Codex": 67,
+      "Copilot": 286,
+      "Cursor": 33,
+      "Devin": 32,
+      "Jules": 22
+    }
+  },
+  {
+    "date": "2026-01-19",
+    "count": 1605,
+    "dow": 0,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 960,
+      "Codex": 53,
+      "Copilot": 454,
+      "Cursor": 65,
+      "Devin": 43,
+      "Jules": 30
+    }
+  },
+  {
+    "date": "2026-01-20",
+    "count": 1764,
+    "dow": 1,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 1015,
+      "Codex": 75,
+      "Copilot": 518,
+      "Cursor": 68,
+      "Devin": 54,
+      "Jules": 34
+    }
+  },
+  {
+    "date": "2026-01-21",
+    "count": 1704,
+    "dow": 2,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 960,
+      "Codex": 57,
+      "Copilot": 539,
+      "Cursor": 64,
+      "Devin": 42,
+      "Jules": 42
+    }
+  },
+  {
+    "date": "2026-01-22",
+    "count": 1690,
+    "dow": 3,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 888,
+      "Codex": 62,
+      "Copilot": 600,
+      "Cursor": 50,
+      "Devin": 57,
+      "Jules": 33
+    }
+  },
+  {
+    "date": "2026-01-23",
+    "count": 1687,
+    "dow": 4,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 919,
+      "Codex": 53,
+      "Copilot": 580,
+      "Cursor": 57,
+      "Devin": 49,
+      "Jules": 29
+    }
+  },
+  {
+    "date": "2026-01-24",
+    "count": 1262,
+    "dow": 5,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 766,
+      "Codex": 33,
+      "Copilot": 357,
+      "Cursor": 65,
+      "Devin": 10,
+      "Jules": 31
+    }
+  },
+  {
+    "date": "2026-01-25",
+    "count": 1135,
+    "dow": 6,
+    "week": "2026-01-19",
+    "agents": {
+      "Claude Code": 743,
+      "Codex": 42,
+      "Copilot": 262,
+      "Cursor": 37,
+      "Devin": 21,
+      "Jules": 30
+    }
+  },
+  {
+    "date": "2026-01-26",
+    "count": 1690,
+    "dow": 0,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 972,
+      "Codex": 56,
+      "Copilot": 488,
+      "Cursor": 81,
+      "Devin": 66,
+      "Jules": 27
+    }
+  },
+  {
+    "date": "2026-01-27",
+    "count": 1840,
+    "dow": 1,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 1119,
+      "Codex": 75,
+      "Copilot": 525,
+      "Cursor": 70,
+      "Devin": 51,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-01-28",
+    "count": 1807,
+    "dow": 2,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 1000,
+      "Codex": 50,
+      "Copilot": 639,
+      "Cursor": 48,
+      "Devin": 70,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-01-29",
+    "count": 1978,
+    "dow": 3,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 1133,
+      "Codex": 55,
+      "Copilot": 651,
+      "Cursor": 82,
+      "Devin": 57,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-01-30",
+    "count": 1790,
+    "dow": 4,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 956,
+      "Codex": 40,
+      "Copilot": 670,
+      "Cursor": 84,
+      "Devin": 40,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-01-31",
+    "count": 1182,
+    "dow": 5,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 725,
+      "Codex": 39,
+      "Copilot": 360,
+      "Cursor": 40,
+      "Devin": 18,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-01",
+    "count": 1318,
+    "dow": 6,
+    "week": "2026-01-26",
+    "agents": {
+      "Claude Code": 785,
+      "Codex": 31,
+      "Copilot": 464,
+      "Cursor": 20,
+      "Devin": 18,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-02",
+    "count": 1789,
+    "dow": 0,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1109,
+      "Codex": 52,
+      "Copilot": 540,
+      "Cursor": 62,
+      "Devin": 26,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-03",
+    "count": 1953,
+    "dow": 1,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1075,
+      "Codex": 164,
+      "Copilot": 594,
+      "Cursor": 60,
+      "Devin": 60,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-04",
+    "count": 2042,
+    "dow": 2,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1117,
+      "Codex": 146,
+      "Copilot": 664,
+      "Cursor": 61,
+      "Devin": 54,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-05",
+    "count": 2093,
+    "dow": 3,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1189,
+      "Codex": 178,
+      "Copilot": 609,
+      "Cursor": 67,
+      "Devin": 50,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-06",
+    "count": 2266,
+    "dow": 4,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1325,
+      "Codex": 214,
+      "Copilot": 619,
+      "Cursor": 50,
+      "Devin": 58,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-07",
+    "count": 1681,
+    "dow": 5,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 968,
+      "Codex": 160,
+      "Copilot": 487,
+      "Cursor": 41,
+      "Devin": 25,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-08",
+    "count": 1841,
+    "dow": 6,
+    "week": "2026-02-02",
+    "agents": {
+      "Claude Code": 1110,
+      "Codex": 285,
+      "Copilot": 390,
+      "Cursor": 30,
+      "Devin": 26,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-09",
+    "count": 2285,
+    "dow": 0,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1294,
+      "Codex": 270,
+      "Copilot": 572,
+      "Cursor": 88,
+      "Devin": 61,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-10",
+    "count": 2724,
+    "dow": 1,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1416,
+      "Codex": 287,
+      "Copilot": 850,
+      "Cursor": 96,
+      "Devin": 68,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2026-02-11",
+    "count": 2787,
+    "dow": 2,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1553,
+      "Codex": 289,
+      "Copilot": 767,
+      "Cursor": 105,
+      "Devin": 62,
+      "Jules": 11
+    }
+  },
+  {
+    "date": "2026-02-12",
+    "count": 2757,
+    "dow": 3,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1616,
+      "Codex": 327,
+      "Copilot": 690,
+      "Cursor": 75,
+      "Devin": 38,
+      "Jules": 11
+    }
+  },
+  {
+    "date": "2026-02-13",
+    "count": 2615,
+    "dow": 4,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1517,
+      "Codex": 310,
+      "Copilot": 657,
+      "Cursor": 93,
+      "Devin": 34,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-02-14",
+    "count": 1976,
+    "dow": 5,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1179,
+      "Codex": 207,
+      "Copilot": 474,
+      "Cursor": 84,
+      "Devin": 28,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-02-15",
+    "count": 1957,
+    "dow": 6,
+    "week": "2026-02-09",
+    "agents": {
+      "Claude Code": 1192,
+      "Codex": 306,
+      "Copilot": 374,
+      "Cursor": 60,
+      "Devin": 18,
+      "Jules": 7
+    }
+  },
+  {
+    "date": "2026-02-16",
+    "count": 2637,
+    "dow": 0,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1708,
+      "Codex": 293,
+      "Copilot": 525,
+      "Cursor": 83,
+      "Devin": 28,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-17",
+    "count": 2908,
+    "dow": 1,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1779,
+      "Codex": 414,
+      "Copilot": 578,
+      "Cursor": 79,
+      "Devin": 58,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-18",
+    "count": 2655,
+    "dow": 2,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1632,
+      "Codex": 288,
+      "Copilot": 615,
+      "Cursor": 72,
+      "Devin": 48,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-19",
+    "count": 3057,
+    "dow": 3,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1943,
+      "Codex": 339,
+      "Copilot": 643,
+      "Cursor": 72,
+      "Devin": 60,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-20",
+    "count": 2876,
+    "dow": 4,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1693,
+      "Codex": 338,
+      "Copilot": 716,
+      "Cursor": 99,
+      "Devin": 30,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-21",
+    "count": 1950,
+    "dow": 5,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1157,
+      "Codex": 249,
+      "Copilot": 455,
+      "Cursor": 69,
+      "Devin": 20,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-22",
+    "count": 2062,
+    "dow": 6,
+    "week": "2026-02-16",
+    "agents": {
+      "Claude Code": 1311,
+      "Codex": 248,
+      "Copilot": 435,
+      "Cursor": 44,
+      "Devin": 24,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-23",
+    "count": 2700,
+    "dow": 0,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1717,
+      "Codex": 351,
+      "Copilot": 537,
+      "Cursor": 61,
+      "Devin": 34,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-24",
+    "count": 3087,
+    "dow": 1,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1852,
+      "Codex": 362,
+      "Copilot": 736,
+      "Cursor": 84,
+      "Devin": 53,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-25",
+    "count": 3059,
+    "dow": 2,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1769,
+      "Codex": 381,
+      "Copilot": 627,
+      "Cursor": 213,
+      "Devin": 69,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-26",
+    "count": 3035,
+    "dow": 3,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1946,
+      "Codex": 321,
+      "Copilot": 646,
+      "Cursor": 85,
+      "Devin": 37,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-02-27",
+    "count": 3005,
+    "dow": 4,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1900,
+      "Codex": 394,
+      "Copilot": 596,
+      "Cursor": 76,
+      "Devin": 38,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-02-28",
+    "count": 2212,
+    "dow": 5,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1402,
+      "Codex": 285,
+      "Copilot": 447,
+      "Cursor": 54,
+      "Devin": 24,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-01",
+    "count": 2173,
+    "dow": 6,
+    "week": "2026-02-23",
+    "agents": {
+      "Claude Code": 1250,
+      "Codex": 373,
+      "Copilot": 463,
+      "Cursor": 60,
+      "Devin": 27,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-02",
+    "count": 3201,
+    "dow": 0,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1980,
+      "Codex": 361,
+      "Copilot": 708,
+      "Cursor": 107,
+      "Devin": 45,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-03",
+    "count": 3245,
+    "dow": 1,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1948,
+      "Codex": 379,
+      "Copilot": 766,
+      "Cursor": 99,
+      "Devin": 53,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-04",
+    "count": 3216,
+    "dow": 2,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 2041,
+      "Codex": 373,
+      "Copilot": 662,
+      "Cursor": 94,
+      "Devin": 44,
+      "Jules": 2
+    }
+  },
+  {
+    "date": "2026-03-05",
+    "count": 3353,
+    "dow": 3,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1972,
+      "Codex": 583,
+      "Copilot": 668,
+      "Cursor": 96,
+      "Devin": 33,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-03-06",
+    "count": 3267,
+    "dow": 4,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1907,
+      "Codex": 514,
+      "Copilot": 709,
+      "Cursor": 112,
+      "Devin": 24,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-03-07",
+    "count": 2430,
+    "dow": 5,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1379,
+      "Codex": 497,
+      "Copilot": 470,
+      "Cursor": 74,
+      "Devin": 9,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-03-08",
+    "count": 2487,
+    "dow": 6,
+    "week": "2026-03-02",
+    "agents": {
+      "Claude Code": 1608,
+      "Codex": 357,
+      "Copilot": 421,
+      "Cursor": 54,
+      "Devin": 47,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-09",
+    "count": 3509,
+    "dow": 0,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 2228,
+      "Codex": 458,
+      "Copilot": 662,
+      "Cursor": 108,
+      "Devin": 53,
+      "Jules": 0
+    }
+  },
+  {
+    "date": "2026-03-10",
+    "count": 3492,
+    "dow": 1,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 2142,
+      "Codex": 514,
+      "Copilot": 649,
+      "Cursor": 140,
+      "Devin": 46,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-03-11",
+    "count": 3725,
+    "dow": 2,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 2329,
+      "Codex": 558,
+      "Copilot": 696,
+      "Cursor": 120,
+      "Devin": 21,
+      "Jules": 1
+    }
+  },
+  {
+    "date": "2026-03-12",
+    "count": 3503,
+    "dow": 3,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 2105,
+      "Codex": 551,
+      "Copilot": 674,
+      "Cursor": 117,
+      "Devin": 54,
+      "Jules": 2
+    }
+  },
+  {
+    "date": "2026-03-13",
+    "count": 3604,
+    "dow": 4,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 2354,
+      "Codex": 520,
+      "Copilot": 609,
+      "Cursor": 85,
+      "Devin": 30,
+      "Jules": 6
+    }
+  },
+  {
+    "date": "2026-03-14",
+    "count": 2546,
+    "dow": 5,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 1627,
+      "Codex": 400,
+      "Copilot": 460,
+      "Cursor": 44,
+      "Devin": 9,
+      "Jules": 6
+    }
+  },
+  {
+    "date": "2026-03-15",
+    "count": 2510,
+    "dow": 6,
+    "week": "2026-03-09",
+    "agents": {
+      "Claude Code": 1674,
+      "Codex": 332,
+      "Copilot": 422,
+      "Cursor": 68,
+      "Devin": 9,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2026-03-16",
+    "count": 3503,
+    "dow": 0,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 2354,
+      "Codex": 413,
+      "Copilot": 591,
+      "Cursor": 119,
+      "Devin": 22,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-17",
+    "count": 3818,
+    "dow": 1,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 2498,
+      "Codex": 442,
+      "Copilot": 660,
+      "Cursor": 168,
+      "Devin": 46,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-18",
+    "count": 3888,
+    "dow": 2,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 2666,
+      "Codex": 406,
+      "Copilot": 636,
+      "Cursor": 143,
+      "Devin": 34,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-19",
+    "count": 3615,
+    "dow": 3,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 2457,
+      "Codex": 427,
+      "Copilot": 567,
+      "Cursor": 111,
+      "Devin": 49,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-20",
+    "count": 3535,
+    "dow": 4,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 2321,
+      "Codex": 477,
+      "Copilot": 577,
+      "Cursor": 126,
+      "Devin": 29,
+      "Jules": 5
+    }
+  },
+  {
+    "date": "2026-03-21",
+    "count": 2445,
+    "dow": 5,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 1750,
+      "Codex": 323,
+      "Copilot": 325,
+      "Cursor": 33,
+      "Devin": 10,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-22",
+    "count": 2415,
+    "dow": 6,
+    "week": "2026-03-16",
+    "agents": {
+      "Claude Code": 1700,
+      "Codex": 314,
+      "Copilot": 355,
+      "Cursor": 37,
+      "Devin": 7,
+      "Jules": 2
+    }
+  },
+  {
+    "date": "2026-03-23",
+    "count": 3829,
+    "dow": 0,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 2644,
+      "Codex": 409,
+      "Copilot": 664,
+      "Cursor": 85,
+      "Devin": 23,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-24",
+    "count": 3771,
+    "dow": 1,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 2653,
+      "Codex": 401,
+      "Copilot": 614,
+      "Cursor": 61,
+      "Devin": 38,
+      "Jules": 4
+    }
+  },
+  {
+    "date": "2026-03-25",
+    "count": 3817,
+    "dow": 2,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 2812,
+      "Codex": 381,
+      "Copilot": 508,
+      "Cursor": 72,
+      "Devin": 41,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-26",
+    "count": 3473,
+    "dow": 3,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 2530,
+      "Codex": 369,
+      "Copilot": 461,
+      "Cursor": 79,
+      "Devin": 31,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-27",
+    "count": 3221,
+    "dow": 4,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 2321,
+      "Codex": 428,
+      "Copilot": 376,
+      "Cursor": 68,
+      "Devin": 25,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-28",
+    "count": 2314,
+    "dow": 5,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 1688,
+      "Codex": 314,
+      "Copilot": 279,
+      "Cursor": 27,
+      "Devin": 3,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-29",
+    "count": 2238,
+    "dow": 6,
+    "week": "2026-03-23",
+    "agents": {
+      "Claude Code": 1577,
+      "Codex": 369,
+      "Copilot": 229,
+      "Cursor": 50,
+      "Devin": 10,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-30",
+    "count": 3496,
+    "dow": 0,
+    "week": "2026-03-30",
+    "agents": {
+      "Claude Code": 2495,
+      "Codex": 479,
+      "Copilot": 387,
+      "Cursor": 95,
+      "Devin": 37,
+      "Jules": 3
+    }
+  },
+  {
+    "date": "2026-03-31",
+    "count": 3491,
+    "dow": 1,
+    "week": "2026-03-30",
+    "agents": {
+      "Claude Code": 2426,
+      "Codex": 462,
+      "Copilot": 487,
+      "Cursor": 81,
+      "Devin": 31,
+      "Jules": 4
     }
   }
 ]

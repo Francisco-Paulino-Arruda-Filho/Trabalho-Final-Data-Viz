@@ -1,0 +1,4742 @@
+{
+  "audit": {
+    "total_prs": 7685281,
+    "missing_repo_id": 44547,
+    "unique_repos": 957209
+  },
+  "checkpoints": [
+    {
+      "scope": "Todos",
+      "repos": 957209,
+      "prs": 7640734,
+      "top_0_1_pct": 13.01,
+      "top_1_pct": 35.92,
+      "top_5_pct": 60.9,
+      "top_10_pct": 72.28,
+      "top_20_pct": 82.66,
+      "gini": 0.7732
+    },
+    {
+      "scope": "Codex",
+      "repos": 354337,
+      "prs": 3819774,
+      "top_0_1_pct": 12.67,
+      "top_1_pct": 36.7,
+      "top_5_pct": 62.8,
+      "top_10_pct": 74.39,
+      "top_20_pct": 84.69,
+      "gini": 0.7991
+    },
+    {
+      "scope": "Copilot",
+      "repos": 346224,
+      "prs": 1570178,
+      "top_0_1_pct": 11.25,
+      "top_1_pct": 30.61,
+      "top_5_pct": 53.06,
+      "top_10_pct": 64.2,
+      "top_20_pct": 75.34,
+      "gini": 0.6849
+    },
+    {
+      "scope": "Claude Code",
+      "repos": 173325,
+      "prs": 1560658,
+      "top_0_1_pct": 9.38,
+      "top_1_pct": 29.48,
+      "top_5_pct": 55.47,
+      "top_10_pct": 68.53,
+      "top_20_pct": 81.11,
+      "gini": 0.7592
+    },
+    {
+      "scope": "Cursor",
+      "repos": 81786,
+      "prs": 316942,
+      "top_0_1_pct": 16.98,
+      "top_1_pct": 33.61,
+      "top_5_pct": 52.45,
+      "top_10_pct": 61.84,
+      "top_20_pct": 72.3,
+      "gini": 0.6555
+    },
+    {
+      "scope": "Jules",
+      "repos": 41105,
+      "prs": 296111,
+      "top_0_1_pct": 12.37,
+      "top_1_pct": 34.06,
+      "top_5_pct": 59.8,
+      "top_10_pct": 72.31,
+      "top_20_pct": 82.76,
+      "gini": 0.7669
+    },
+    {
+      "scope": "Devin",
+      "repos": 10259,
+      "prs": 77071,
+      "top_0_1_pct": 11.27,
+      "top_1_pct": 33.15,
+      "top_5_pct": 57.1,
+      "top_10_pct": 68.6,
+      "top_20_pct": 79.74,
+      "gini": 0.747
+    }
+  ],
+  "curves": [
+    {
+      "scope": "Claude Code",
+      "bucket": 1,
+      "pct_repos": 1.0,
+      "pct_prs": 29.473
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 2,
+      "pct_repos": 2.0,
+      "pct_prs": 39.555
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 3,
+      "pct_repos": 3.0,
+      "pct_prs": 46.279
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 4,
+      "pct_repos": 4.0,
+      "pct_prs": 51.377
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 5,
+      "pct_repos": 5.0,
+      "pct_prs": 55.466
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 6,
+      "pct_repos": 6.0,
+      "pct_prs": 58.862
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 7,
+      "pct_repos": 7.0,
+      "pct_prs": 61.76
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 8,
+      "pct_repos": 8.0,
+      "pct_prs": 64.289
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 9,
+      "pct_repos": 9.0,
+      "pct_prs": 66.525
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 10,
+      "pct_repos": 10.0,
+      "pct_prs": 68.525
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 11,
+      "pct_repos": 11.0,
+      "pct_prs": 70.332
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 12,
+      "pct_repos": 12.0,
+      "pct_prs": 71.959
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 13,
+      "pct_repos": 13.0,
+      "pct_prs": 73.446
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 14,
+      "pct_repos": 14.0,
+      "pct_prs": 74.806
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 15,
+      "pct_repos": 15.0,
+      "pct_prs": 76.061
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 16,
+      "pct_repos": 16.0,
+      "pct_prs": 77.221
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 17,
+      "pct_repos": 17.0,
+      "pct_prs": 78.304
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 18,
+      "pct_repos": 18.0,
+      "pct_prs": 79.303
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 19,
+      "pct_repos": 19.0,
+      "pct_prs": 80.225
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 81.114
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 81.908
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 22,
+      "pct_repos": 22.0,
+      "pct_prs": 82.686
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 23,
+      "pct_repos": 23.0,
+      "pct_prs": 83.403
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 24,
+      "pct_repos": 24.0,
+      "pct_prs": 84.07
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 25,
+      "pct_repos": 25.0,
+      "pct_prs": 84.736
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 26,
+      "pct_repos": 26.0,
+      "pct_prs": 85.332
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 27,
+      "pct_repos": 27.0,
+      "pct_prs": 85.887
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 28,
+      "pct_repos": 28.0,
+      "pct_prs": 86.443
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 29,
+      "pct_repos": 29.0,
+      "pct_prs": 86.998
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 30,
+      "pct_repos": 30.0,
+      "pct_prs": 87.455
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 31,
+      "pct_repos": 31.0,
+      "pct_prs": 87.9
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 32,
+      "pct_repos": 32.0,
+      "pct_prs": 88.344
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 33,
+      "pct_repos": 33.0,
+      "pct_prs": 88.788
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 34,
+      "pct_repos": 34.0,
+      "pct_prs": 89.232
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 35,
+      "pct_repos": 35.0,
+      "pct_prs": 89.601
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 36,
+      "pct_repos": 36.0,
+      "pct_prs": 89.934
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 37,
+      "pct_repos": 37.0,
+      "pct_prs": 90.267
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 38,
+      "pct_repos": 38.0,
+      "pct_prs": 90.6
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 39,
+      "pct_repos": 39.0,
+      "pct_prs": 90.933
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 91.267
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 91.6
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 91.933
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 43,
+      "pct_repos": 43.0,
+      "pct_prs": 92.17
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 44,
+      "pct_repos": 44.0,
+      "pct_prs": 92.392
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 45,
+      "pct_repos": 45.0,
+      "pct_prs": 92.614
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 46,
+      "pct_repos": 46.0,
+      "pct_prs": 92.836
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 47,
+      "pct_repos": 47.0,
+      "pct_prs": 93.059
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 48,
+      "pct_repos": 48.0,
+      "pct_prs": 93.281
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 49,
+      "pct_repos": 49.0,
+      "pct_prs": 93.503
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 50,
+      "pct_repos": 50.0,
+      "pct_prs": 93.725
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 51,
+      "pct_repos": 51.0,
+      "pct_prs": 93.947
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 52,
+      "pct_repos": 52.0,
+      "pct_prs": 94.169
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 53,
+      "pct_repos": 53.0,
+      "pct_prs": 94.391
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 54,
+      "pct_repos": 54.0,
+      "pct_prs": 94.613
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 55,
+      "pct_repos": 55.0,
+      "pct_prs": 94.835
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 95.058
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 57,
+      "pct_repos": 57.0,
+      "pct_prs": 95.224
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 58,
+      "pct_repos": 58.0,
+      "pct_prs": 95.335
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 59,
+      "pct_repos": 59.0,
+      "pct_prs": 95.447
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 60,
+      "pct_repos": 60.0,
+      "pct_prs": 95.558
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 61,
+      "pct_repos": 61.0,
+      "pct_prs": 95.669
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 95.78
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 95.891
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 96.002
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 65,
+      "pct_repos": 65.0,
+      "pct_prs": 96.113
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 66,
+      "pct_repos": 66.0,
+      "pct_prs": 96.224
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 67,
+      "pct_repos": 67.0,
+      "pct_prs": 96.335
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 68,
+      "pct_repos": 68.0,
+      "pct_prs": 96.446
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 69,
+      "pct_repos": 69.0,
+      "pct_prs": 96.557
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 70,
+      "pct_repos": 70.0,
+      "pct_prs": 96.668
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 71,
+      "pct_repos": 71.0,
+      "pct_prs": 96.779
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 72,
+      "pct_repos": 72.0,
+      "pct_prs": 96.89
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 73,
+      "pct_repos": 73.0,
+      "pct_prs": 97.001
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 74,
+      "pct_repos": 74.0,
+      "pct_prs": 97.112
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 75,
+      "pct_repos": 75.0,
+      "pct_prs": 97.223
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 76,
+      "pct_repos": 76.0,
+      "pct_prs": 97.335
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 77,
+      "pct_repos": 77.0,
+      "pct_prs": 97.446
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 97.557
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 79,
+      "pct_repos": 79.0,
+      "pct_prs": 97.668
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 80,
+      "pct_repos": 80.0,
+      "pct_prs": 97.779
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 81,
+      "pct_repos": 81.0,
+      "pct_prs": 97.89
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 82,
+      "pct_repos": 82.0,
+      "pct_prs": 98.001
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 98.112
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 98.223
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 85,
+      "pct_repos": 85.0,
+      "pct_prs": 98.334
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 86,
+      "pct_repos": 86.0,
+      "pct_prs": 98.445
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 87,
+      "pct_repos": 87.0,
+      "pct_prs": 98.556
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 88,
+      "pct_repos": 88.0,
+      "pct_prs": 98.667
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 89,
+      "pct_repos": 89.0,
+      "pct_prs": 98.778
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 90,
+      "pct_repos": 90.0,
+      "pct_prs": 98.889
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 91,
+      "pct_repos": 91.0,
+      "pct_prs": 99.0
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 92,
+      "pct_repos": 92.0,
+      "pct_prs": 99.112
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 93,
+      "pct_repos": 93.0,
+      "pct_prs": 99.223
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 94,
+      "pct_repos": 94.0,
+      "pct_prs": 99.334
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 95,
+      "pct_repos": 95.0,
+      "pct_prs": 99.445
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 96,
+      "pct_repos": 96.0,
+      "pct_prs": 99.556
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 97,
+      "pct_repos": 97.0,
+      "pct_prs": 99.667
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 98,
+      "pct_repos": 98.0,
+      "pct_prs": 99.778
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 99,
+      "pct_repos": 99.0,
+      "pct_prs": 99.889
+    },
+    {
+      "scope": "Claude Code",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 1,
+      "pct_repos": 1.0,
+      "pct_prs": 30.604
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 2,
+      "pct_repos": 2.0,
+      "pct_prs": 39.488
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 3,
+      "pct_repos": 3.0,
+      "pct_prs": 45.285
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 4,
+      "pct_repos": 4.0,
+      "pct_prs": 49.614
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 5,
+      "pct_repos": 5.0,
+      "pct_prs": 53.063
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 6,
+      "pct_repos": 6.0,
+      "pct_prs": 55.943
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 7,
+      "pct_repos": 7.0,
+      "pct_prs": 58.431
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 8,
+      "pct_repos": 8.0,
+      "pct_prs": 60.575
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 9,
+      "pct_repos": 9.0,
+      "pct_prs": 62.483
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 10,
+      "pct_repos": 10.0,
+      "pct_prs": 64.196
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 11,
+      "pct_repos": 11.0,
+      "pct_prs": 65.739
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 12,
+      "pct_repos": 12.0,
+      "pct_prs": 67.12
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 13,
+      "pct_repos": 13.0,
+      "pct_prs": 68.443
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 14,
+      "pct_repos": 14.0,
+      "pct_prs": 69.598
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 15,
+      "pct_repos": 15.0,
+      "pct_prs": 70.7
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 16,
+      "pct_repos": 16.0,
+      "pct_prs": 71.803
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 17,
+      "pct_repos": 17.0,
+      "pct_prs": 72.693
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 18,
+      "pct_repos": 18.0,
+      "pct_prs": 73.575
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 19,
+      "pct_repos": 19.0,
+      "pct_prs": 74.457
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 75.339
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 76.099
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 22,
+      "pct_repos": 22.0,
+      "pct_prs": 76.761
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 23,
+      "pct_repos": 23.0,
+      "pct_prs": 77.422
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 24,
+      "pct_repos": 24.0,
+      "pct_prs": 78.084
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 25,
+      "pct_repos": 25.0,
+      "pct_prs": 78.745
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 26,
+      "pct_repos": 26.0,
+      "pct_prs": 79.407
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 27,
+      "pct_repos": 27.0,
+      "pct_prs": 80.068
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 28,
+      "pct_repos": 28.0,
+      "pct_prs": 80.651
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 29,
+      "pct_repos": 29.0,
+      "pct_prs": 81.092
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 30,
+      "pct_repos": 30.0,
+      "pct_prs": 81.533
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 31,
+      "pct_repos": 31.0,
+      "pct_prs": 81.974
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 32,
+      "pct_repos": 32.0,
+      "pct_prs": 82.415
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 33,
+      "pct_repos": 33.0,
+      "pct_prs": 82.856
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 34,
+      "pct_repos": 34.0,
+      "pct_prs": 83.297
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 35,
+      "pct_repos": 35.0,
+      "pct_prs": 83.738
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 36,
+      "pct_repos": 36.0,
+      "pct_prs": 84.179
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 37,
+      "pct_repos": 37.0,
+      "pct_prs": 84.62
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 38,
+      "pct_repos": 38.0,
+      "pct_prs": 85.061
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 39,
+      "pct_repos": 39.0,
+      "pct_prs": 85.502
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 85.943
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 86.384
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 86.825
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 43,
+      "pct_repos": 43.0,
+      "pct_prs": 87.266
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 44,
+      "pct_repos": 44.0,
+      "pct_prs": 87.652
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 45,
+      "pct_repos": 45.0,
+      "pct_prs": 87.872
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 46,
+      "pct_repos": 46.0,
+      "pct_prs": 88.093
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 47,
+      "pct_repos": 47.0,
+      "pct_prs": 88.313
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 48,
+      "pct_repos": 48.0,
+      "pct_prs": 88.534
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 49,
+      "pct_repos": 49.0,
+      "pct_prs": 88.754
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 50,
+      "pct_repos": 50.0,
+      "pct_prs": 88.975
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 51,
+      "pct_repos": 51.0,
+      "pct_prs": 89.195
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 52,
+      "pct_repos": 52.0,
+      "pct_prs": 89.416
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 53,
+      "pct_repos": 53.0,
+      "pct_prs": 89.636
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 54,
+      "pct_repos": 54.0,
+      "pct_prs": 89.857
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 55,
+      "pct_repos": 55.0,
+      "pct_prs": 90.077
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 90.298
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 57,
+      "pct_repos": 57.0,
+      "pct_prs": 90.518
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 58,
+      "pct_repos": 58.0,
+      "pct_prs": 90.739
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 59,
+      "pct_repos": 59.0,
+      "pct_prs": 90.959
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 60,
+      "pct_repos": 60.0,
+      "pct_prs": 91.18
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 61,
+      "pct_repos": 61.0,
+      "pct_prs": 91.4
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 91.621
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 91.841
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 92.062
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 65,
+      "pct_repos": 65.0,
+      "pct_prs": 92.282
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 66,
+      "pct_repos": 66.0,
+      "pct_prs": 92.503
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 67,
+      "pct_repos": 67.0,
+      "pct_prs": 92.724
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 68,
+      "pct_repos": 68.0,
+      "pct_prs": 92.944
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 69,
+      "pct_repos": 69.0,
+      "pct_prs": 93.164
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 70,
+      "pct_repos": 70.0,
+      "pct_prs": 93.385
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 71,
+      "pct_repos": 71.0,
+      "pct_prs": 93.606
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 72,
+      "pct_repos": 72.0,
+      "pct_prs": 93.826
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 73,
+      "pct_repos": 73.0,
+      "pct_prs": 94.046
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 74,
+      "pct_repos": 74.0,
+      "pct_prs": 94.267
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 75,
+      "pct_repos": 75.0,
+      "pct_prs": 94.488
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 76,
+      "pct_repos": 76.0,
+      "pct_prs": 94.708
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 77,
+      "pct_repos": 77.0,
+      "pct_prs": 94.928
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 95.149
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 79,
+      "pct_repos": 79.0,
+      "pct_prs": 95.369
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 80,
+      "pct_repos": 80.0,
+      "pct_prs": 95.59
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 81,
+      "pct_repos": 81.0,
+      "pct_prs": 95.81
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 82,
+      "pct_repos": 82.0,
+      "pct_prs": 96.031
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 96.251
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 96.472
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 85,
+      "pct_repos": 85.0,
+      "pct_prs": 96.692
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 86,
+      "pct_repos": 86.0,
+      "pct_prs": 96.913
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 87,
+      "pct_repos": 87.0,
+      "pct_prs": 97.133
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 88,
+      "pct_repos": 88.0,
+      "pct_prs": 97.354
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 89,
+      "pct_repos": 89.0,
+      "pct_prs": 97.574
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 90,
+      "pct_repos": 90.0,
+      "pct_prs": 97.795
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 91,
+      "pct_repos": 91.0,
+      "pct_prs": 98.015
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 92,
+      "pct_repos": 92.0,
+      "pct_prs": 98.236
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 93,
+      "pct_repos": 93.0,
+      "pct_prs": 98.456
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 94,
+      "pct_repos": 94.0,
+      "pct_prs": 98.677
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 95,
+      "pct_repos": 95.0,
+      "pct_prs": 98.897
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 96,
+      "pct_repos": 96.0,
+      "pct_prs": 99.118
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 97,
+      "pct_repos": 97.0,
+      "pct_prs": 99.338
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 98,
+      "pct_repos": 98.0,
+      "pct_prs": 99.559
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 99,
+      "pct_repos": 99.0,
+      "pct_prs": 99.779
+    },
+    {
+      "scope": "Copilot",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 1,
+      "pct_repos": 0.999,
+      "pct_prs": 33.596
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 2,
+      "pct_repos": 1.999,
+      "pct_prs": 41.173
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 3,
+      "pct_repos": 2.999,
+      "pct_prs": 45.985
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 4,
+      "pct_repos": 3.999,
+      "pct_prs": 49.582
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 5,
+      "pct_repos": 5.0,
+      "pct_prs": 52.443
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 6,
+      "pct_repos": 6.0,
+      "pct_prs": 54.859
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 7,
+      "pct_repos": 7.0,
+      "pct_prs": 56.926
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 8,
+      "pct_repos": 7.999,
+      "pct_prs": 58.73
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 9,
+      "pct_repos": 8.999,
+      "pct_prs": 60.313
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 10,
+      "pct_repos": 9.999,
+      "pct_prs": 61.838
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 11,
+      "pct_repos": 10.999,
+      "pct_prs": 63.129
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 12,
+      "pct_repos": 12.0,
+      "pct_prs": 64.419
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 13,
+      "pct_repos": 13.0,
+      "pct_prs": 65.692
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 14,
+      "pct_repos": 14.0,
+      "pct_prs": 66.724
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 15,
+      "pct_repos": 14.999,
+      "pct_prs": 67.755
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 16,
+      "pct_repos": 15.999,
+      "pct_prs": 68.788
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 17,
+      "pct_repos": 16.999,
+      "pct_prs": 69.82
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 18,
+      "pct_repos": 17.999,
+      "pct_prs": 70.754
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 19,
+      "pct_repos": 19.0,
+      "pct_prs": 71.529
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 72.303
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 73.077
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 22,
+      "pct_repos": 21.999,
+      "pct_prs": 73.85
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 23,
+      "pct_repos": 22.999,
+      "pct_prs": 74.625
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 24,
+      "pct_repos": 23.999,
+      "pct_prs": 75.399
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 25,
+      "pct_repos": 24.999,
+      "pct_prs": 76.173
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 26,
+      "pct_repos": 26.0,
+      "pct_prs": 76.744
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 27,
+      "pct_repos": 27.0,
+      "pct_prs": 77.261
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 28,
+      "pct_repos": 28.0,
+      "pct_prs": 77.777
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 29,
+      "pct_repos": 28.999,
+      "pct_prs": 78.292
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 30,
+      "pct_repos": 29.999,
+      "pct_prs": 78.808
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 31,
+      "pct_repos": 30.999,
+      "pct_prs": 79.325
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 32,
+      "pct_repos": 31.999,
+      "pct_prs": 79.841
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 33,
+      "pct_repos": 33.0,
+      "pct_prs": 80.357
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 34,
+      "pct_repos": 34.0,
+      "pct_prs": 80.873
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 35,
+      "pct_repos": 35.0,
+      "pct_prs": 81.389
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 36,
+      "pct_repos": 35.999,
+      "pct_prs": 81.905
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 37,
+      "pct_repos": 36.999,
+      "pct_prs": 82.421
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 38,
+      "pct_repos": 37.999,
+      "pct_prs": 82.937
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 39,
+      "pct_repos": 38.999,
+      "pct_prs": 83.453
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 83.97
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 84.486
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 85.002
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 43,
+      "pct_repos": 42.999,
+      "pct_prs": 85.291
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 44,
+      "pct_repos": 43.999,
+      "pct_prs": 85.549
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 45,
+      "pct_repos": 44.999,
+      "pct_prs": 85.807
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 46,
+      "pct_repos": 45.999,
+      "pct_prs": 86.065
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 47,
+      "pct_repos": 46.999,
+      "pct_prs": 86.323
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 48,
+      "pct_repos": 48.0,
+      "pct_prs": 86.581
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 49,
+      "pct_repos": 49.0,
+      "pct_prs": 86.84
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 50,
+      "pct_repos": 50.0,
+      "pct_prs": 87.098
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 51,
+      "pct_repos": 50.999,
+      "pct_prs": 87.355
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 52,
+      "pct_repos": 51.999,
+      "pct_prs": 87.614
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 53,
+      "pct_repos": 52.999,
+      "pct_prs": 87.872
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 54,
+      "pct_repos": 53.999,
+      "pct_prs": 88.13
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 55,
+      "pct_repos": 55.0,
+      "pct_prs": 88.388
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 88.646
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 57,
+      "pct_repos": 57.0,
+      "pct_prs": 88.904
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 58,
+      "pct_repos": 57.999,
+      "pct_prs": 89.162
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 59,
+      "pct_repos": 58.999,
+      "pct_prs": 89.42
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 60,
+      "pct_repos": 59.999,
+      "pct_prs": 89.678
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 61,
+      "pct_repos": 60.999,
+      "pct_prs": 89.936
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 90.194
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 90.452
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 90.71
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 65,
+      "pct_repos": 64.999,
+      "pct_prs": 90.968
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 66,
+      "pct_repos": 65.999,
+      "pct_prs": 91.226
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 67,
+      "pct_repos": 66.999,
+      "pct_prs": 91.484
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 68,
+      "pct_repos": 67.999,
+      "pct_prs": 91.742
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 69,
+      "pct_repos": 69.0,
+      "pct_prs": 92.0
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 70,
+      "pct_repos": 70.0,
+      "pct_prs": 92.259
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 71,
+      "pct_repos": 71.0,
+      "pct_prs": 92.517
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 72,
+      "pct_repos": 71.999,
+      "pct_prs": 92.774
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 73,
+      "pct_repos": 72.999,
+      "pct_prs": 93.032
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 74,
+      "pct_repos": 73.999,
+      "pct_prs": 93.291
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 75,
+      "pct_repos": 74.999,
+      "pct_prs": 93.549
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 76,
+      "pct_repos": 76.0,
+      "pct_prs": 93.807
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 77,
+      "pct_repos": 77.0,
+      "pct_prs": 94.065
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 94.323
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 79,
+      "pct_repos": 78.999,
+      "pct_prs": 94.581
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 80,
+      "pct_repos": 79.999,
+      "pct_prs": 94.839
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 81,
+      "pct_repos": 80.999,
+      "pct_prs": 95.097
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 82,
+      "pct_repos": 81.999,
+      "pct_prs": 95.355
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 95.613
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 95.871
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 85,
+      "pct_repos": 85.0,
+      "pct_prs": 96.129
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 86,
+      "pct_repos": 85.999,
+      "pct_prs": 96.387
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 87,
+      "pct_repos": 86.999,
+      "pct_prs": 96.645
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 88,
+      "pct_repos": 87.999,
+      "pct_prs": 96.903
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 89,
+      "pct_repos": 88.999,
+      "pct_prs": 97.161
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 90,
+      "pct_repos": 90.0,
+      "pct_prs": 97.419
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 91,
+      "pct_repos": 91.0,
+      "pct_prs": 97.677
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 92,
+      "pct_repos": 92.0,
+      "pct_prs": 97.936
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 93,
+      "pct_repos": 92.999,
+      "pct_prs": 98.193
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 94,
+      "pct_repos": 93.999,
+      "pct_prs": 98.451
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 95,
+      "pct_repos": 94.999,
+      "pct_prs": 98.71
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 96,
+      "pct_repos": 95.999,
+      "pct_prs": 98.968
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 97,
+      "pct_repos": 96.999,
+      "pct_prs": 99.226
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 98,
+      "pct_repos": 98.0,
+      "pct_prs": 99.484
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 99,
+      "pct_repos": 99.0,
+      "pct_prs": 99.742
+    },
+    {
+      "scope": "Cursor",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Devin",
+      "bucket": 1,
+      "pct_repos": 0.994,
+      "pct_prs": 33.029
+    },
+    {
+      "scope": "Devin",
+      "bucket": 2,
+      "pct_repos": 1.998,
+      "pct_prs": 42.65
+    },
+    {
+      "scope": "Devin",
+      "bucket": 3,
+      "pct_repos": 2.992,
+      "pct_prs": 48.82
+    },
+    {
+      "scope": "Devin",
+      "bucket": 4,
+      "pct_repos": 3.996,
+      "pct_prs": 53.478
+    },
+    {
+      "scope": "Devin",
+      "bucket": 5,
+      "pct_repos": 4.991,
+      "pct_prs": 57.069
+    },
+    {
+      "scope": "Devin",
+      "bucket": 6,
+      "pct_repos": 5.995,
+      "pct_prs": 60.122
+    },
+    {
+      "scope": "Devin",
+      "bucket": 7,
+      "pct_repos": 6.999,
+      "pct_prs": 62.707
+    },
+    {
+      "scope": "Devin",
+      "bucket": 8,
+      "pct_repos": 7.993,
+      "pct_prs": 64.906
+    },
+    {
+      "scope": "Devin",
+      "bucket": 9,
+      "pct_repos": 8.997,
+      "pct_prs": 66.853
+    },
+    {
+      "scope": "Devin",
+      "bucket": 10,
+      "pct_repos": 9.991,
+      "pct_prs": 68.587
+    },
+    {
+      "scope": "Devin",
+      "bucket": 11,
+      "pct_repos": 10.995,
+      "pct_prs": 70.161
+    },
+    {
+      "scope": "Devin",
+      "bucket": 12,
+      "pct_repos": 11.999,
+      "pct_prs": 71.602
+    },
+    {
+      "scope": "Devin",
+      "bucket": 13,
+      "pct_repos": 12.993,
+      "pct_prs": 72.906
+    },
+    {
+      "scope": "Devin",
+      "bucket": 14,
+      "pct_repos": 13.997,
+      "pct_prs": 74.108
+    },
+    {
+      "scope": "Devin",
+      "bucket": 15,
+      "pct_repos": 14.992,
+      "pct_prs": 75.194
+    },
+    {
+      "scope": "Devin",
+      "bucket": 16,
+      "pct_repos": 15.996,
+      "pct_prs": 76.252
+    },
+    {
+      "scope": "Devin",
+      "bucket": 17,
+      "pct_repos": 17.0,
+      "pct_prs": 77.187
+    },
+    {
+      "scope": "Devin",
+      "bucket": 18,
+      "pct_repos": 17.994,
+      "pct_prs": 78.114
+    },
+    {
+      "scope": "Devin",
+      "bucket": 19,
+      "pct_repos": 18.998,
+      "pct_prs": 78.938
+    },
+    {
+      "scope": "Devin",
+      "bucket": 20,
+      "pct_repos": 19.992,
+      "pct_prs": 79.732
+    },
+    {
+      "scope": "Devin",
+      "bucket": 21,
+      "pct_repos": 20.996,
+      "pct_prs": 80.534
+    },
+    {
+      "scope": "Devin",
+      "bucket": 22,
+      "pct_repos": 21.99,
+      "pct_prs": 81.243
+    },
+    {
+      "scope": "Devin",
+      "bucket": 23,
+      "pct_repos": 22.994,
+      "pct_prs": 81.911
+    },
+    {
+      "scope": "Devin",
+      "bucket": 24,
+      "pct_repos": 23.998,
+      "pct_prs": 82.58
+    },
+    {
+      "scope": "Devin",
+      "bucket": 25,
+      "pct_repos": 24.993,
+      "pct_prs": 83.241
+    },
+    {
+      "scope": "Devin",
+      "bucket": 26,
+      "pct_repos": 25.997,
+      "pct_prs": 83.798
+    },
+    {
+      "scope": "Devin",
+      "bucket": 27,
+      "pct_repos": 26.991,
+      "pct_prs": 84.327
+    },
+    {
+      "scope": "Devin",
+      "bucket": 28,
+      "pct_repos": 27.995,
+      "pct_prs": 84.862
+    },
+    {
+      "scope": "Devin",
+      "bucket": 29,
+      "pct_repos": 28.999,
+      "pct_prs": 85.397
+    },
+    {
+      "scope": "Devin",
+      "bucket": 30,
+      "pct_repos": 29.993,
+      "pct_prs": 85.926
+    },
+    {
+      "scope": "Devin",
+      "bucket": 31,
+      "pct_repos": 30.997,
+      "pct_prs": 86.413
+    },
+    {
+      "scope": "Devin",
+      "bucket": 32,
+      "pct_repos": 31.991,
+      "pct_prs": 86.81
+    },
+    {
+      "scope": "Devin",
+      "bucket": 33,
+      "pct_repos": 32.995,
+      "pct_prs": 87.21
+    },
+    {
+      "scope": "Devin",
+      "bucket": 34,
+      "pct_repos": 33.999,
+      "pct_prs": 87.611
+    },
+    {
+      "scope": "Devin",
+      "bucket": 35,
+      "pct_repos": 34.994,
+      "pct_prs": 88.008
+    },
+    {
+      "scope": "Devin",
+      "bucket": 36,
+      "pct_repos": 35.998,
+      "pct_prs": 88.409
+    },
+    {
+      "scope": "Devin",
+      "bucket": 37,
+      "pct_repos": 36.992,
+      "pct_prs": 88.806
+    },
+    {
+      "scope": "Devin",
+      "bucket": 38,
+      "pct_repos": 37.996,
+      "pct_prs": 89.207
+    },
+    {
+      "scope": "Devin",
+      "bucket": 39,
+      "pct_repos": 39.0,
+      "pct_prs": 89.608
+    },
+    {
+      "scope": "Devin",
+      "bucket": 40,
+      "pct_repos": 39.994,
+      "pct_prs": 89.929
+    },
+    {
+      "scope": "Devin",
+      "bucket": 41,
+      "pct_repos": 40.998,
+      "pct_prs": 90.196
+    },
+    {
+      "scope": "Devin",
+      "bucket": 42,
+      "pct_repos": 41.992,
+      "pct_prs": 90.461
+    },
+    {
+      "scope": "Devin",
+      "bucket": 43,
+      "pct_repos": 42.996,
+      "pct_prs": 90.728
+    },
+    {
+      "scope": "Devin",
+      "bucket": 44,
+      "pct_repos": 43.991,
+      "pct_prs": 90.993
+    },
+    {
+      "scope": "Devin",
+      "bucket": 45,
+      "pct_repos": 44.995,
+      "pct_prs": 91.26
+    },
+    {
+      "scope": "Devin",
+      "bucket": 46,
+      "pct_repos": 45.999,
+      "pct_prs": 91.527
+    },
+    {
+      "scope": "Devin",
+      "bucket": 47,
+      "pct_repos": 46.993,
+      "pct_prs": 91.792
+    },
+    {
+      "scope": "Devin",
+      "bucket": 48,
+      "pct_repos": 47.997,
+      "pct_prs": 92.059
+    },
+    {
+      "scope": "Devin",
+      "bucket": 49,
+      "pct_repos": 48.991,
+      "pct_prs": 92.324
+    },
+    {
+      "scope": "Devin",
+      "bucket": 50,
+      "pct_repos": 49.995,
+      "pct_prs": 92.591
+    },
+    {
+      "scope": "Devin",
+      "bucket": 51,
+      "pct_repos": 50.999,
+      "pct_prs": 92.859
+    },
+    {
+      "scope": "Devin",
+      "bucket": 52,
+      "pct_repos": 51.993,
+      "pct_prs": 93.123
+    },
+    {
+      "scope": "Devin",
+      "bucket": 53,
+      "pct_repos": 52.997,
+      "pct_prs": 93.391
+    },
+    {
+      "scope": "Devin",
+      "bucket": 54,
+      "pct_repos": 53.992,
+      "pct_prs": 93.655
+    },
+    {
+      "scope": "Devin",
+      "bucket": 55,
+      "pct_repos": 54.996,
+      "pct_prs": 93.922
+    },
+    {
+      "scope": "Devin",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 94.143
+    },
+    {
+      "scope": "Devin",
+      "bucket": 57,
+      "pct_repos": 56.994,
+      "pct_prs": 94.275
+    },
+    {
+      "scope": "Devin",
+      "bucket": 58,
+      "pct_repos": 57.998,
+      "pct_prs": 94.409
+    },
+    {
+      "scope": "Devin",
+      "bucket": 59,
+      "pct_repos": 58.992,
+      "pct_prs": 94.541
+    },
+    {
+      "scope": "Devin",
+      "bucket": 60,
+      "pct_repos": 59.996,
+      "pct_prs": 94.675
+    },
+    {
+      "scope": "Devin",
+      "bucket": 61,
+      "pct_repos": 60.99,
+      "pct_prs": 94.807
+    },
+    {
+      "scope": "Devin",
+      "bucket": 62,
+      "pct_repos": 61.994,
+      "pct_prs": 94.941
+    },
+    {
+      "scope": "Devin",
+      "bucket": 63,
+      "pct_repos": 62.998,
+      "pct_prs": 95.075
+    },
+    {
+      "scope": "Devin",
+      "bucket": 64,
+      "pct_repos": 63.993,
+      "pct_prs": 95.207
+    },
+    {
+      "scope": "Devin",
+      "bucket": 65,
+      "pct_repos": 64.997,
+      "pct_prs": 95.341
+    },
+    {
+      "scope": "Devin",
+      "bucket": 66,
+      "pct_repos": 65.991,
+      "pct_prs": 95.473
+    },
+    {
+      "scope": "Devin",
+      "bucket": 67,
+      "pct_repos": 66.995,
+      "pct_prs": 95.607
+    },
+    {
+      "scope": "Devin",
+      "bucket": 68,
+      "pct_repos": 67.999,
+      "pct_prs": 95.74
+    },
+    {
+      "scope": "Devin",
+      "bucket": 69,
+      "pct_repos": 68.993,
+      "pct_prs": 95.873
+    },
+    {
+      "scope": "Devin",
+      "bucket": 70,
+      "pct_repos": 69.997,
+      "pct_prs": 96.006
+    },
+    {
+      "scope": "Devin",
+      "bucket": 71,
+      "pct_repos": 70.991,
+      "pct_prs": 96.139
+    },
+    {
+      "scope": "Devin",
+      "bucket": 72,
+      "pct_repos": 71.995,
+      "pct_prs": 96.272
+    },
+    {
+      "scope": "Devin",
+      "bucket": 73,
+      "pct_repos": 72.999,
+      "pct_prs": 96.406
+    },
+    {
+      "scope": "Devin",
+      "bucket": 74,
+      "pct_repos": 73.994,
+      "pct_prs": 96.538
+    },
+    {
+      "scope": "Devin",
+      "bucket": 75,
+      "pct_repos": 74.998,
+      "pct_prs": 96.672
+    },
+    {
+      "scope": "Devin",
+      "bucket": 76,
+      "pct_repos": 75.992,
+      "pct_prs": 96.804
+    },
+    {
+      "scope": "Devin",
+      "bucket": 77,
+      "pct_repos": 76.996,
+      "pct_prs": 96.938
+    },
+    {
+      "scope": "Devin",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 97.072
+    },
+    {
+      "scope": "Devin",
+      "bucket": 79,
+      "pct_repos": 78.994,
+      "pct_prs": 97.204
+    },
+    {
+      "scope": "Devin",
+      "bucket": 80,
+      "pct_repos": 79.998,
+      "pct_prs": 97.338
+    },
+    {
+      "scope": "Devin",
+      "bucket": 81,
+      "pct_repos": 80.992,
+      "pct_prs": 97.47
+    },
+    {
+      "scope": "Devin",
+      "bucket": 82,
+      "pct_repos": 81.996,
+      "pct_prs": 97.604
+    },
+    {
+      "scope": "Devin",
+      "bucket": 83,
+      "pct_repos": 82.991,
+      "pct_prs": 97.736
+    },
+    {
+      "scope": "Devin",
+      "bucket": 84,
+      "pct_repos": 83.995,
+      "pct_prs": 97.869
+    },
+    {
+      "scope": "Devin",
+      "bucket": 85,
+      "pct_repos": 84.999,
+      "pct_prs": 98.003
+    },
+    {
+      "scope": "Devin",
+      "bucket": 86,
+      "pct_repos": 85.993,
+      "pct_prs": 98.135
+    },
+    {
+      "scope": "Devin",
+      "bucket": 87,
+      "pct_repos": 86.997,
+      "pct_prs": 98.269
+    },
+    {
+      "scope": "Devin",
+      "bucket": 88,
+      "pct_repos": 87.991,
+      "pct_prs": 98.401
+    },
+    {
+      "scope": "Devin",
+      "bucket": 89,
+      "pct_repos": 88.995,
+      "pct_prs": 98.535
+    },
+    {
+      "scope": "Devin",
+      "bucket": 90,
+      "pct_repos": 89.999,
+      "pct_prs": 98.669
+    },
+    {
+      "scope": "Devin",
+      "bucket": 91,
+      "pct_repos": 90.993,
+      "pct_prs": 98.801
+    },
+    {
+      "scope": "Devin",
+      "bucket": 92,
+      "pct_repos": 91.997,
+      "pct_prs": 98.935
+    },
+    {
+      "scope": "Devin",
+      "bucket": 93,
+      "pct_repos": 92.992,
+      "pct_prs": 99.067
+    },
+    {
+      "scope": "Devin",
+      "bucket": 94,
+      "pct_repos": 93.996,
+      "pct_prs": 99.201
+    },
+    {
+      "scope": "Devin",
+      "bucket": 95,
+      "pct_repos": 95.0,
+      "pct_prs": 99.334
+    },
+    {
+      "scope": "Devin",
+      "bucket": 96,
+      "pct_repos": 95.994,
+      "pct_prs": 99.467
+    },
+    {
+      "scope": "Devin",
+      "bucket": 97,
+      "pct_repos": 96.998,
+      "pct_prs": 99.6
+    },
+    {
+      "scope": "Devin",
+      "bucket": 98,
+      "pct_repos": 97.992,
+      "pct_prs": 99.733
+    },
+    {
+      "scope": "Devin",
+      "bucket": 99,
+      "pct_repos": 98.996,
+      "pct_prs": 99.866
+    },
+    {
+      "scope": "Devin",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Jules",
+      "bucket": 1,
+      "pct_repos": 1.0,
+      "pct_prs": 34.026
+    },
+    {
+      "scope": "Jules",
+      "bucket": 2,
+      "pct_repos": 2.0,
+      "pct_prs": 44.184
+    },
+    {
+      "scope": "Jules",
+      "bucket": 3,
+      "pct_repos": 3.0,
+      "pct_prs": 50.744
+    },
+    {
+      "scope": "Jules",
+      "bucket": 4,
+      "pct_repos": 4.0,
+      "pct_prs": 55.757
+    },
+    {
+      "scope": "Jules",
+      "bucket": 5,
+      "pct_repos": 4.999,
+      "pct_prs": 59.796
+    },
+    {
+      "scope": "Jules",
+      "bucket": 6,
+      "pct_repos": 5.999,
+      "pct_prs": 63.145
+    },
+    {
+      "scope": "Jules",
+      "bucket": 7,
+      "pct_repos": 6.999,
+      "pct_prs": 65.966
+    },
+    {
+      "scope": "Jules",
+      "bucket": 8,
+      "pct_repos": 7.999,
+      "pct_prs": 68.387
+    },
+    {
+      "scope": "Jules",
+      "bucket": 9,
+      "pct_repos": 8.999,
+      "pct_prs": 70.483
+    },
+    {
+      "scope": "Jules",
+      "bucket": 10,
+      "pct_repos": 9.999,
+      "pct_prs": 72.306
+    },
+    {
+      "scope": "Jules",
+      "bucket": 11,
+      "pct_repos": 10.999,
+      "pct_prs": 73.899
+    },
+    {
+      "scope": "Jules",
+      "bucket": 12,
+      "pct_repos": 11.999,
+      "pct_prs": 75.313
+    },
+    {
+      "scope": "Jules",
+      "bucket": 13,
+      "pct_repos": 12.998,
+      "pct_prs": 76.57
+    },
+    {
+      "scope": "Jules",
+      "bucket": 14,
+      "pct_repos": 13.998,
+      "pct_prs": 77.698
+    },
+    {
+      "scope": "Jules",
+      "bucket": 15,
+      "pct_repos": 14.998,
+      "pct_prs": 78.723
+    },
+    {
+      "scope": "Jules",
+      "bucket": 16,
+      "pct_repos": 15.998,
+      "pct_prs": 79.694
+    },
+    {
+      "scope": "Jules",
+      "bucket": 17,
+      "pct_repos": 16.998,
+      "pct_prs": 80.527
+    },
+    {
+      "scope": "Jules",
+      "bucket": 18,
+      "pct_repos": 17.998,
+      "pct_prs": 81.36
+    },
+    {
+      "scope": "Jules",
+      "bucket": 19,
+      "pct_repos": 18.998,
+      "pct_prs": 82.063
+    },
+    {
+      "scope": "Jules",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 82.759
+    },
+    {
+      "scope": "Jules",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 83.422
+    },
+    {
+      "scope": "Jules",
+      "bucket": 22,
+      "pct_repos": 22.0,
+      "pct_prs": 83.977
+    },
+    {
+      "scope": "Jules",
+      "bucket": 23,
+      "pct_repos": 23.0,
+      "pct_prs": 84.532
+    },
+    {
+      "scope": "Jules",
+      "bucket": 24,
+      "pct_repos": 24.0,
+      "pct_prs": 85.087
+    },
+    {
+      "scope": "Jules",
+      "bucket": 25,
+      "pct_repos": 24.999,
+      "pct_prs": 85.622
+    },
+    {
+      "scope": "Jules",
+      "bucket": 26,
+      "pct_repos": 25.999,
+      "pct_prs": 86.039
+    },
+    {
+      "scope": "Jules",
+      "bucket": 27,
+      "pct_repos": 26.999,
+      "pct_prs": 86.455
+    },
+    {
+      "scope": "Jules",
+      "bucket": 28,
+      "pct_repos": 27.999,
+      "pct_prs": 86.871
+    },
+    {
+      "scope": "Jules",
+      "bucket": 29,
+      "pct_repos": 28.999,
+      "pct_prs": 87.288
+    },
+    {
+      "scope": "Jules",
+      "bucket": 30,
+      "pct_repos": 29.999,
+      "pct_prs": 87.704
+    },
+    {
+      "scope": "Jules",
+      "bucket": 31,
+      "pct_repos": 30.999,
+      "pct_prs": 88.121
+    },
+    {
+      "scope": "Jules",
+      "bucket": 32,
+      "pct_repos": 31.999,
+      "pct_prs": 88.509
+    },
+    {
+      "scope": "Jules",
+      "bucket": 33,
+      "pct_repos": 32.998,
+      "pct_prs": 88.786
+    },
+    {
+      "scope": "Jules",
+      "bucket": 34,
+      "pct_repos": 33.998,
+      "pct_prs": 89.064
+    },
+    {
+      "scope": "Jules",
+      "bucket": 35,
+      "pct_repos": 34.998,
+      "pct_prs": 89.341
+    },
+    {
+      "scope": "Jules",
+      "bucket": 36,
+      "pct_repos": 35.998,
+      "pct_prs": 89.619
+    },
+    {
+      "scope": "Jules",
+      "bucket": 37,
+      "pct_repos": 36.998,
+      "pct_prs": 89.897
+    },
+    {
+      "scope": "Jules",
+      "bucket": 38,
+      "pct_repos": 37.998,
+      "pct_prs": 90.174
+    },
+    {
+      "scope": "Jules",
+      "bucket": 39,
+      "pct_repos": 38.998,
+      "pct_prs": 90.452
+    },
+    {
+      "scope": "Jules",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 90.73
+    },
+    {
+      "scope": "Jules",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 91.008
+    },
+    {
+      "scope": "Jules",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 91.285
+    },
+    {
+      "scope": "Jules",
+      "bucket": 43,
+      "pct_repos": 43.0,
+      "pct_prs": 91.563
+    },
+    {
+      "scope": "Jules",
+      "bucket": 44,
+      "pct_repos": 44.0,
+      "pct_prs": 91.841
+    },
+    {
+      "scope": "Jules",
+      "bucket": 45,
+      "pct_repos": 44.999,
+      "pct_prs": 92.118
+    },
+    {
+      "scope": "Jules",
+      "bucket": 46,
+      "pct_repos": 45.999,
+      "pct_prs": 92.396
+    },
+    {
+      "scope": "Jules",
+      "bucket": 47,
+      "pct_repos": 46.999,
+      "pct_prs": 92.643
+    },
+    {
+      "scope": "Jules",
+      "bucket": 48,
+      "pct_repos": 47.999,
+      "pct_prs": 92.781
+    },
+    {
+      "scope": "Jules",
+      "bucket": 49,
+      "pct_repos": 48.999,
+      "pct_prs": 92.92
+    },
+    {
+      "scope": "Jules",
+      "bucket": 50,
+      "pct_repos": 49.999,
+      "pct_prs": 93.059
+    },
+    {
+      "scope": "Jules",
+      "bucket": 51,
+      "pct_repos": 50.999,
+      "pct_prs": 93.198
+    },
+    {
+      "scope": "Jules",
+      "bucket": 52,
+      "pct_repos": 51.999,
+      "pct_prs": 93.337
+    },
+    {
+      "scope": "Jules",
+      "bucket": 53,
+      "pct_repos": 52.998,
+      "pct_prs": 93.475
+    },
+    {
+      "scope": "Jules",
+      "bucket": 54,
+      "pct_repos": 53.998,
+      "pct_prs": 93.614
+    },
+    {
+      "scope": "Jules",
+      "bucket": 55,
+      "pct_repos": 54.998,
+      "pct_prs": 93.753
+    },
+    {
+      "scope": "Jules",
+      "bucket": 56,
+      "pct_repos": 55.998,
+      "pct_prs": 93.892
+    },
+    {
+      "scope": "Jules",
+      "bucket": 57,
+      "pct_repos": 56.998,
+      "pct_prs": 94.031
+    },
+    {
+      "scope": "Jules",
+      "bucket": 58,
+      "pct_repos": 57.998,
+      "pct_prs": 94.169
+    },
+    {
+      "scope": "Jules",
+      "bucket": 59,
+      "pct_repos": 58.998,
+      "pct_prs": 94.308
+    },
+    {
+      "scope": "Jules",
+      "bucket": 60,
+      "pct_repos": 60.0,
+      "pct_prs": 94.447
+    },
+    {
+      "scope": "Jules",
+      "bucket": 61,
+      "pct_repos": 61.0,
+      "pct_prs": 94.586
+    },
+    {
+      "scope": "Jules",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 94.725
+    },
+    {
+      "scope": "Jules",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 94.864
+    },
+    {
+      "scope": "Jules",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 95.003
+    },
+    {
+      "scope": "Jules",
+      "bucket": 65,
+      "pct_repos": 64.999,
+      "pct_prs": 95.141
+    },
+    {
+      "scope": "Jules",
+      "bucket": 66,
+      "pct_repos": 65.999,
+      "pct_prs": 95.28
+    },
+    {
+      "scope": "Jules",
+      "bucket": 67,
+      "pct_repos": 66.999,
+      "pct_prs": 95.419
+    },
+    {
+      "scope": "Jules",
+      "bucket": 68,
+      "pct_repos": 67.999,
+      "pct_prs": 95.558
+    },
+    {
+      "scope": "Jules",
+      "bucket": 69,
+      "pct_repos": 68.999,
+      "pct_prs": 95.697
+    },
+    {
+      "scope": "Jules",
+      "bucket": 70,
+      "pct_repos": 69.999,
+      "pct_prs": 95.835
+    },
+    {
+      "scope": "Jules",
+      "bucket": 71,
+      "pct_repos": 70.999,
+      "pct_prs": 95.974
+    },
+    {
+      "scope": "Jules",
+      "bucket": 72,
+      "pct_repos": 71.999,
+      "pct_prs": 96.113
+    },
+    {
+      "scope": "Jules",
+      "bucket": 73,
+      "pct_repos": 72.998,
+      "pct_prs": 96.252
+    },
+    {
+      "scope": "Jules",
+      "bucket": 74,
+      "pct_repos": 73.998,
+      "pct_prs": 96.391
+    },
+    {
+      "scope": "Jules",
+      "bucket": 75,
+      "pct_repos": 74.998,
+      "pct_prs": 96.529
+    },
+    {
+      "scope": "Jules",
+      "bucket": 76,
+      "pct_repos": 75.998,
+      "pct_prs": 96.668
+    },
+    {
+      "scope": "Jules",
+      "bucket": 77,
+      "pct_repos": 76.998,
+      "pct_prs": 96.807
+    },
+    {
+      "scope": "Jules",
+      "bucket": 78,
+      "pct_repos": 77.998,
+      "pct_prs": 96.946
+    },
+    {
+      "scope": "Jules",
+      "bucket": 79,
+      "pct_repos": 78.998,
+      "pct_prs": 97.085
+    },
+    {
+      "scope": "Jules",
+      "bucket": 80,
+      "pct_repos": 80.0,
+      "pct_prs": 97.224
+    },
+    {
+      "scope": "Jules",
+      "bucket": 81,
+      "pct_repos": 81.0,
+      "pct_prs": 97.362
+    },
+    {
+      "scope": "Jules",
+      "bucket": 82,
+      "pct_repos": 82.0,
+      "pct_prs": 97.501
+    },
+    {
+      "scope": "Jules",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 97.64
+    },
+    {
+      "scope": "Jules",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 97.779
+    },
+    {
+      "scope": "Jules",
+      "bucket": 85,
+      "pct_repos": 84.999,
+      "pct_prs": 97.918
+    },
+    {
+      "scope": "Jules",
+      "bucket": 86,
+      "pct_repos": 85.999,
+      "pct_prs": 98.056
+    },
+    {
+      "scope": "Jules",
+      "bucket": 87,
+      "pct_repos": 86.999,
+      "pct_prs": 98.195
+    },
+    {
+      "scope": "Jules",
+      "bucket": 88,
+      "pct_repos": 87.999,
+      "pct_prs": 98.334
+    },
+    {
+      "scope": "Jules",
+      "bucket": 89,
+      "pct_repos": 88.999,
+      "pct_prs": 98.473
+    },
+    {
+      "scope": "Jules",
+      "bucket": 90,
+      "pct_repos": 89.999,
+      "pct_prs": 98.612
+    },
+    {
+      "scope": "Jules",
+      "bucket": 91,
+      "pct_repos": 90.999,
+      "pct_prs": 98.75
+    },
+    {
+      "scope": "Jules",
+      "bucket": 92,
+      "pct_repos": 91.999,
+      "pct_prs": 98.889
+    },
+    {
+      "scope": "Jules",
+      "bucket": 93,
+      "pct_repos": 92.998,
+      "pct_prs": 99.028
+    },
+    {
+      "scope": "Jules",
+      "bucket": 94,
+      "pct_repos": 93.998,
+      "pct_prs": 99.167
+    },
+    {
+      "scope": "Jules",
+      "bucket": 95,
+      "pct_repos": 94.998,
+      "pct_prs": 99.306
+    },
+    {
+      "scope": "Jules",
+      "bucket": 96,
+      "pct_repos": 95.998,
+      "pct_prs": 99.444
+    },
+    {
+      "scope": "Jules",
+      "bucket": 97,
+      "pct_repos": 96.998,
+      "pct_prs": 99.583
+    },
+    {
+      "scope": "Jules",
+      "bucket": 98,
+      "pct_repos": 97.998,
+      "pct_prs": 99.722
+    },
+    {
+      "scope": "Jules",
+      "bucket": 99,
+      "pct_repos": 98.998,
+      "pct_prs": 99.861
+    },
+    {
+      "scope": "Jules",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Codex",
+      "bucket": 1,
+      "pct_repos": 1.0,
+      "pct_prs": 36.698
+    },
+    {
+      "scope": "Codex",
+      "bucket": 2,
+      "pct_repos": 2.0,
+      "pct_prs": 47.33
+    },
+    {
+      "scope": "Codex",
+      "bucket": 3,
+      "pct_repos": 3.0,
+      "pct_prs": 54.037
+    },
+    {
+      "scope": "Codex",
+      "bucket": 4,
+      "pct_repos": 4.0,
+      "pct_prs": 58.948
+    },
+    {
+      "scope": "Codex",
+      "bucket": 5,
+      "pct_repos": 5.0,
+      "pct_prs": 62.797
+    },
+    {
+      "scope": "Codex",
+      "bucket": 6,
+      "pct_repos": 6.0,
+      "pct_prs": 65.919
+    },
+    {
+      "scope": "Codex",
+      "bucket": 7,
+      "pct_repos": 7.0,
+      "pct_prs": 68.52
+    },
+    {
+      "scope": "Codex",
+      "bucket": 8,
+      "pct_repos": 8.0,
+      "pct_prs": 70.747
+    },
+    {
+      "scope": "Codex",
+      "bucket": 9,
+      "pct_repos": 9.0,
+      "pct_prs": 72.684
+    },
+    {
+      "scope": "Codex",
+      "bucket": 10,
+      "pct_repos": 10.0,
+      "pct_prs": 74.389
+    },
+    {
+      "scope": "Codex",
+      "bucket": 11,
+      "pct_repos": 11.0,
+      "pct_prs": 75.913
+    },
+    {
+      "scope": "Codex",
+      "bucket": 12,
+      "pct_repos": 12.0,
+      "pct_prs": 77.267
+    },
+    {
+      "scope": "Codex",
+      "bucket": 13,
+      "pct_repos": 13.0,
+      "pct_prs": 78.502
+    },
+    {
+      "scope": "Codex",
+      "bucket": 14,
+      "pct_repos": 14.0,
+      "pct_prs": 79.626
+    },
+    {
+      "scope": "Codex",
+      "bucket": 15,
+      "pct_repos": 15.0,
+      "pct_prs": 80.647
+    },
+    {
+      "scope": "Codex",
+      "bucket": 16,
+      "pct_repos": 16.0,
+      "pct_prs": 81.582
+    },
+    {
+      "scope": "Codex",
+      "bucket": 17,
+      "pct_repos": 17.0,
+      "pct_prs": 82.443
+    },
+    {
+      "scope": "Codex",
+      "bucket": 18,
+      "pct_repos": 18.0,
+      "pct_prs": 83.254
+    },
+    {
+      "scope": "Codex",
+      "bucket": 19,
+      "pct_repos": 19.0,
+      "pct_prs": 83.996
+    },
+    {
+      "scope": "Codex",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 84.693
+    },
+    {
+      "scope": "Codex",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 85.342
+    },
+    {
+      "scope": "Codex",
+      "bucket": 22,
+      "pct_repos": 22.0,
+      "pct_prs": 85.961
+    },
+    {
+      "scope": "Codex",
+      "bucket": 23,
+      "pct_repos": 23.0,
+      "pct_prs": 86.518
+    },
+    {
+      "scope": "Codex",
+      "bucket": 24,
+      "pct_repos": 24.0,
+      "pct_prs": 87.074
+    },
+    {
+      "scope": "Codex",
+      "bucket": 25,
+      "pct_repos": 25.0,
+      "pct_prs": 87.58
+    },
+    {
+      "scope": "Codex",
+      "bucket": 26,
+      "pct_repos": 26.0,
+      "pct_prs": 88.044
+    },
+    {
+      "scope": "Codex",
+      "bucket": 27,
+      "pct_repos": 27.0,
+      "pct_prs": 88.507
+    },
+    {
+      "scope": "Codex",
+      "bucket": 28,
+      "pct_repos": 28.0,
+      "pct_prs": 88.971
+    },
+    {
+      "scope": "Codex",
+      "bucket": 29,
+      "pct_repos": 29.0,
+      "pct_prs": 89.359
+    },
+    {
+      "scope": "Codex",
+      "bucket": 30,
+      "pct_repos": 30.0,
+      "pct_prs": 89.73
+    },
+    {
+      "scope": "Codex",
+      "bucket": 31,
+      "pct_repos": 31.0,
+      "pct_prs": 90.101
+    },
+    {
+      "scope": "Codex",
+      "bucket": 32,
+      "pct_repos": 32.0,
+      "pct_prs": 90.472
+    },
+    {
+      "scope": "Codex",
+      "bucket": 33,
+      "pct_repos": 33.0,
+      "pct_prs": 90.843
+    },
+    {
+      "scope": "Codex",
+      "bucket": 34,
+      "pct_repos": 34.0,
+      "pct_prs": 91.158
+    },
+    {
+      "scope": "Codex",
+      "bucket": 35,
+      "pct_repos": 35.0,
+      "pct_prs": 91.437
+    },
+    {
+      "scope": "Codex",
+      "bucket": 36,
+      "pct_repos": 36.0,
+      "pct_prs": 91.715
+    },
+    {
+      "scope": "Codex",
+      "bucket": 37,
+      "pct_repos": 37.0,
+      "pct_prs": 91.993
+    },
+    {
+      "scope": "Codex",
+      "bucket": 38,
+      "pct_repos": 38.0,
+      "pct_prs": 92.272
+    },
+    {
+      "scope": "Codex",
+      "bucket": 39,
+      "pct_repos": 39.0,
+      "pct_prs": 92.55
+    },
+    {
+      "scope": "Codex",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 92.828
+    },
+    {
+      "scope": "Codex",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 93.106
+    },
+    {
+      "scope": "Codex",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 93.307
+    },
+    {
+      "scope": "Codex",
+      "bucket": 43,
+      "pct_repos": 43.0,
+      "pct_prs": 93.493
+    },
+    {
+      "scope": "Codex",
+      "bucket": 44,
+      "pct_repos": 44.0,
+      "pct_prs": 93.678
+    },
+    {
+      "scope": "Codex",
+      "bucket": 45,
+      "pct_repos": 45.0,
+      "pct_prs": 93.864
+    },
+    {
+      "scope": "Codex",
+      "bucket": 46,
+      "pct_repos": 46.0,
+      "pct_prs": 94.049
+    },
+    {
+      "scope": "Codex",
+      "bucket": 47,
+      "pct_repos": 47.0,
+      "pct_prs": 94.235
+    },
+    {
+      "scope": "Codex",
+      "bucket": 48,
+      "pct_repos": 48.0,
+      "pct_prs": 94.42
+    },
+    {
+      "scope": "Codex",
+      "bucket": 49,
+      "pct_repos": 49.0,
+      "pct_prs": 94.606
+    },
+    {
+      "scope": "Codex",
+      "bucket": 50,
+      "pct_repos": 50.0,
+      "pct_prs": 94.791
+    },
+    {
+      "scope": "Codex",
+      "bucket": 51,
+      "pct_repos": 51.0,
+      "pct_prs": 94.977
+    },
+    {
+      "scope": "Codex",
+      "bucket": 52,
+      "pct_repos": 52.0,
+      "pct_prs": 95.162
+    },
+    {
+      "scope": "Codex",
+      "bucket": 53,
+      "pct_repos": 53.0,
+      "pct_prs": 95.348
+    },
+    {
+      "scope": "Codex",
+      "bucket": 54,
+      "pct_repos": 54.0,
+      "pct_prs": 95.533
+    },
+    {
+      "scope": "Codex",
+      "bucket": 55,
+      "pct_repos": 55.0,
+      "pct_prs": 95.719
+    },
+    {
+      "scope": "Codex",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 95.904
+    },
+    {
+      "scope": "Codex",
+      "bucket": 57,
+      "pct_repos": 57.0,
+      "pct_prs": 96.011
+    },
+    {
+      "scope": "Codex",
+      "bucket": 58,
+      "pct_repos": 58.0,
+      "pct_prs": 96.104
+    },
+    {
+      "scope": "Codex",
+      "bucket": 59,
+      "pct_repos": 59.0,
+      "pct_prs": 96.197
+    },
+    {
+      "scope": "Codex",
+      "bucket": 60,
+      "pct_repos": 60.0,
+      "pct_prs": 96.289
+    },
+    {
+      "scope": "Codex",
+      "bucket": 61,
+      "pct_repos": 61.0,
+      "pct_prs": 96.382
+    },
+    {
+      "scope": "Codex",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 96.475
+    },
+    {
+      "scope": "Codex",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 96.568
+    },
+    {
+      "scope": "Codex",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 96.66
+    },
+    {
+      "scope": "Codex",
+      "bucket": 65,
+      "pct_repos": 65.0,
+      "pct_prs": 96.753
+    },
+    {
+      "scope": "Codex",
+      "bucket": 66,
+      "pct_repos": 66.0,
+      "pct_prs": 96.846
+    },
+    {
+      "scope": "Codex",
+      "bucket": 67,
+      "pct_repos": 67.0,
+      "pct_prs": 96.939
+    },
+    {
+      "scope": "Codex",
+      "bucket": 68,
+      "pct_repos": 68.0,
+      "pct_prs": 97.032
+    },
+    {
+      "scope": "Codex",
+      "bucket": 69,
+      "pct_repos": 69.0,
+      "pct_prs": 97.124
+    },
+    {
+      "scope": "Codex",
+      "bucket": 70,
+      "pct_repos": 70.0,
+      "pct_prs": 97.217
+    },
+    {
+      "scope": "Codex",
+      "bucket": 71,
+      "pct_repos": 71.0,
+      "pct_prs": 97.31
+    },
+    {
+      "scope": "Codex",
+      "bucket": 72,
+      "pct_repos": 72.0,
+      "pct_prs": 97.403
+    },
+    {
+      "scope": "Codex",
+      "bucket": 73,
+      "pct_repos": 73.0,
+      "pct_prs": 97.495
+    },
+    {
+      "scope": "Codex",
+      "bucket": 74,
+      "pct_repos": 74.0,
+      "pct_prs": 97.588
+    },
+    {
+      "scope": "Codex",
+      "bucket": 75,
+      "pct_repos": 75.0,
+      "pct_prs": 97.681
+    },
+    {
+      "scope": "Codex",
+      "bucket": 76,
+      "pct_repos": 76.0,
+      "pct_prs": 97.774
+    },
+    {
+      "scope": "Codex",
+      "bucket": 77,
+      "pct_repos": 77.0,
+      "pct_prs": 97.866
+    },
+    {
+      "scope": "Codex",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 97.959
+    },
+    {
+      "scope": "Codex",
+      "bucket": 79,
+      "pct_repos": 79.0,
+      "pct_prs": 98.052
+    },
+    {
+      "scope": "Codex",
+      "bucket": 80,
+      "pct_repos": 80.0,
+      "pct_prs": 98.145
+    },
+    {
+      "scope": "Codex",
+      "bucket": 81,
+      "pct_repos": 81.0,
+      "pct_prs": 98.237
+    },
+    {
+      "scope": "Codex",
+      "bucket": 82,
+      "pct_repos": 82.0,
+      "pct_prs": 98.33
+    },
+    {
+      "scope": "Codex",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 98.423
+    },
+    {
+      "scope": "Codex",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 98.516
+    },
+    {
+      "scope": "Codex",
+      "bucket": 85,
+      "pct_repos": 85.0,
+      "pct_prs": 98.609
+    },
+    {
+      "scope": "Codex",
+      "bucket": 86,
+      "pct_repos": 86.0,
+      "pct_prs": 98.701
+    },
+    {
+      "scope": "Codex",
+      "bucket": 87,
+      "pct_repos": 87.0,
+      "pct_prs": 98.794
+    },
+    {
+      "scope": "Codex",
+      "bucket": 88,
+      "pct_repos": 88.0,
+      "pct_prs": 98.887
+    },
+    {
+      "scope": "Codex",
+      "bucket": 89,
+      "pct_repos": 89.0,
+      "pct_prs": 98.98
+    },
+    {
+      "scope": "Codex",
+      "bucket": 90,
+      "pct_repos": 90.0,
+      "pct_prs": 99.072
+    },
+    {
+      "scope": "Codex",
+      "bucket": 91,
+      "pct_repos": 91.0,
+      "pct_prs": 99.165
+    },
+    {
+      "scope": "Codex",
+      "bucket": 92,
+      "pct_repos": 92.0,
+      "pct_prs": 99.258
+    },
+    {
+      "scope": "Codex",
+      "bucket": 93,
+      "pct_repos": 93.0,
+      "pct_prs": 99.351
+    },
+    {
+      "scope": "Codex",
+      "bucket": 94,
+      "pct_repos": 94.0,
+      "pct_prs": 99.443
+    },
+    {
+      "scope": "Codex",
+      "bucket": 95,
+      "pct_repos": 95.0,
+      "pct_prs": 99.536
+    },
+    {
+      "scope": "Codex",
+      "bucket": 96,
+      "pct_repos": 96.0,
+      "pct_prs": 99.629
+    },
+    {
+      "scope": "Codex",
+      "bucket": 97,
+      "pct_repos": 97.0,
+      "pct_prs": 99.722
+    },
+    {
+      "scope": "Codex",
+      "bucket": 98,
+      "pct_repos": 98.0,
+      "pct_prs": 99.814
+    },
+    {
+      "scope": "Codex",
+      "bucket": 99,
+      "pct_repos": 99.0,
+      "pct_prs": 99.907
+    },
+    {
+      "scope": "Codex",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    },
+    {
+      "scope": "Todos",
+      "bucket": 1,
+      "pct_repos": 1.0,
+      "pct_prs": 35.915
+    },
+    {
+      "scope": "Todos",
+      "bucket": 2,
+      "pct_repos": 2.0,
+      "pct_prs": 46.007
+    },
+    {
+      "scope": "Todos",
+      "bucket": 3,
+      "pct_repos": 3.0,
+      "pct_prs": 52.46
+    },
+    {
+      "scope": "Todos",
+      "bucket": 4,
+      "pct_repos": 4.0,
+      "pct_prs": 57.196
+    },
+    {
+      "scope": "Todos",
+      "bucket": 5,
+      "pct_repos": 5.0,
+      "pct_prs": 60.904
+    },
+    {
+      "scope": "Todos",
+      "bucket": 6,
+      "pct_repos": 6.0,
+      "pct_prs": 63.929
+    },
+    {
+      "scope": "Todos",
+      "bucket": 7,
+      "pct_repos": 7.0,
+      "pct_prs": 66.481
+    },
+    {
+      "scope": "Todos",
+      "bucket": 8,
+      "pct_repos": 8.0,
+      "pct_prs": 68.677
+    },
+    {
+      "scope": "Todos",
+      "bucket": 9,
+      "pct_repos": 9.0,
+      "pct_prs": 70.592
+    },
+    {
+      "scope": "Todos",
+      "bucket": 10,
+      "pct_repos": 10.0,
+      "pct_prs": 72.283
+    },
+    {
+      "scope": "Todos",
+      "bucket": 11,
+      "pct_repos": 11.0,
+      "pct_prs": 73.798
+    },
+    {
+      "scope": "Todos",
+      "bucket": 12,
+      "pct_repos": 12.0,
+      "pct_prs": 75.154
+    },
+    {
+      "scope": "Todos",
+      "bucket": 13,
+      "pct_repos": 13.0,
+      "pct_prs": 76.386
+    },
+    {
+      "scope": "Todos",
+      "bucket": 14,
+      "pct_repos": 14.0,
+      "pct_prs": 77.514
+    },
+    {
+      "scope": "Todos",
+      "bucket": 15,
+      "pct_repos": 15.0,
+      "pct_prs": 78.525
+    },
+    {
+      "scope": "Todos",
+      "bucket": 16,
+      "pct_repos": 16.0,
+      "pct_prs": 79.475
+    },
+    {
+      "scope": "Todos",
+      "bucket": 17,
+      "pct_repos": 17.0,
+      "pct_prs": 80.352
+    },
+    {
+      "scope": "Todos",
+      "bucket": 18,
+      "pct_repos": 18.0,
+      "pct_prs": 81.164
+    },
+    {
+      "scope": "Todos",
+      "bucket": 19,
+      "pct_repos": 19.0,
+      "pct_prs": 81.915
+    },
+    {
+      "scope": "Todos",
+      "bucket": 20,
+      "pct_repos": 20.0,
+      "pct_prs": 82.659
+    },
+    {
+      "scope": "Todos",
+      "bucket": 21,
+      "pct_repos": 21.0,
+      "pct_prs": 83.285
+    },
+    {
+      "scope": "Todos",
+      "bucket": 22,
+      "pct_repos": 22.0,
+      "pct_prs": 83.911
+    },
+    {
+      "scope": "Todos",
+      "bucket": 23,
+      "pct_repos": 23.0,
+      "pct_prs": 84.538
+    },
+    {
+      "scope": "Todos",
+      "bucket": 24,
+      "pct_repos": 24.0,
+      "pct_prs": 85.074
+    },
+    {
+      "scope": "Todos",
+      "bucket": 25,
+      "pct_repos": 25.0,
+      "pct_prs": 85.576
+    },
+    {
+      "scope": "Todos",
+      "bucket": 26,
+      "pct_repos": 26.0,
+      "pct_prs": 86.077
+    },
+    {
+      "scope": "Todos",
+      "bucket": 27,
+      "pct_repos": 27.0,
+      "pct_prs": 86.578
+    },
+    {
+      "scope": "Todos",
+      "bucket": 28,
+      "pct_repos": 28.0,
+      "pct_prs": 87.079
+    },
+    {
+      "scope": "Todos",
+      "bucket": 29,
+      "pct_repos": 29.0,
+      "pct_prs": 87.477
+    },
+    {
+      "scope": "Todos",
+      "bucket": 30,
+      "pct_repos": 30.0,
+      "pct_prs": 87.853
+    },
+    {
+      "scope": "Todos",
+      "bucket": 31,
+      "pct_repos": 31.0,
+      "pct_prs": 88.229
+    },
+    {
+      "scope": "Todos",
+      "bucket": 32,
+      "pct_repos": 32.0,
+      "pct_prs": 88.605
+    },
+    {
+      "scope": "Todos",
+      "bucket": 33,
+      "pct_repos": 33.0,
+      "pct_prs": 88.981
+    },
+    {
+      "scope": "Todos",
+      "bucket": 34,
+      "pct_repos": 34.0,
+      "pct_prs": 89.357
+    },
+    {
+      "scope": "Todos",
+      "bucket": 35,
+      "pct_repos": 35.0,
+      "pct_prs": 89.732
+    },
+    {
+      "scope": "Todos",
+      "bucket": 36,
+      "pct_repos": 36.0,
+      "pct_prs": 90.079
+    },
+    {
+      "scope": "Todos",
+      "bucket": 37,
+      "pct_repos": 37.0,
+      "pct_prs": 90.33
+    },
+    {
+      "scope": "Todos",
+      "bucket": 38,
+      "pct_repos": 38.0,
+      "pct_prs": 90.58
+    },
+    {
+      "scope": "Todos",
+      "bucket": 39,
+      "pct_repos": 39.0,
+      "pct_prs": 90.831
+    },
+    {
+      "scope": "Todos",
+      "bucket": 40,
+      "pct_repos": 40.0,
+      "pct_prs": 91.081
+    },
+    {
+      "scope": "Todos",
+      "bucket": 41,
+      "pct_repos": 41.0,
+      "pct_prs": 91.332
+    },
+    {
+      "scope": "Todos",
+      "bucket": 42,
+      "pct_repos": 42.0,
+      "pct_prs": 91.582
+    },
+    {
+      "scope": "Todos",
+      "bucket": 43,
+      "pct_repos": 43.0,
+      "pct_prs": 91.833
+    },
+    {
+      "scope": "Todos",
+      "bucket": 44,
+      "pct_repos": 44.0,
+      "pct_prs": 92.083
+    },
+    {
+      "scope": "Todos",
+      "bucket": 45,
+      "pct_repos": 45.0,
+      "pct_prs": 92.334
+    },
+    {
+      "scope": "Todos",
+      "bucket": 46,
+      "pct_repos": 46.0,
+      "pct_prs": 92.585
+    },
+    {
+      "scope": "Todos",
+      "bucket": 47,
+      "pct_repos": 47.0,
+      "pct_prs": 92.835
+    },
+    {
+      "scope": "Todos",
+      "bucket": 48,
+      "pct_repos": 48.0,
+      "pct_prs": 93.086
+    },
+    {
+      "scope": "Todos",
+      "bucket": 49,
+      "pct_repos": 49.0,
+      "pct_prs": 93.336
+    },
+    {
+      "scope": "Todos",
+      "bucket": 50,
+      "pct_repos": 50.0,
+      "pct_prs": 93.587
+    },
+    {
+      "scope": "Todos",
+      "bucket": 51,
+      "pct_repos": 51.0,
+      "pct_prs": 93.837
+    },
+    {
+      "scope": "Todos",
+      "bucket": 52,
+      "pct_repos": 52.0,
+      "pct_prs": 93.987
+    },
+    {
+      "scope": "Todos",
+      "bucket": 53,
+      "pct_repos": 53.0,
+      "pct_prs": 94.112
+    },
+    {
+      "scope": "Todos",
+      "bucket": 54,
+      "pct_repos": 54.0,
+      "pct_prs": 94.237
+    },
+    {
+      "scope": "Todos",
+      "bucket": 55,
+      "pct_repos": 55.0,
+      "pct_prs": 94.363
+    },
+    {
+      "scope": "Todos",
+      "bucket": 56,
+      "pct_repos": 56.0,
+      "pct_prs": 94.488
+    },
+    {
+      "scope": "Todos",
+      "bucket": 57,
+      "pct_repos": 57.0,
+      "pct_prs": 94.613
+    },
+    {
+      "scope": "Todos",
+      "bucket": 58,
+      "pct_repos": 58.0,
+      "pct_prs": 94.738
+    },
+    {
+      "scope": "Todos",
+      "bucket": 59,
+      "pct_repos": 59.0,
+      "pct_prs": 94.864
+    },
+    {
+      "scope": "Todos",
+      "bucket": 60,
+      "pct_repos": 60.0,
+      "pct_prs": 94.989
+    },
+    {
+      "scope": "Todos",
+      "bucket": 61,
+      "pct_repos": 61.0,
+      "pct_prs": 95.114
+    },
+    {
+      "scope": "Todos",
+      "bucket": 62,
+      "pct_repos": 62.0,
+      "pct_prs": 95.239
+    },
+    {
+      "scope": "Todos",
+      "bucket": 63,
+      "pct_repos": 63.0,
+      "pct_prs": 95.365
+    },
+    {
+      "scope": "Todos",
+      "bucket": 64,
+      "pct_repos": 64.0,
+      "pct_prs": 95.49
+    },
+    {
+      "scope": "Todos",
+      "bucket": 65,
+      "pct_repos": 65.0,
+      "pct_prs": 95.615
+    },
+    {
+      "scope": "Todos",
+      "bucket": 66,
+      "pct_repos": 66.0,
+      "pct_prs": 95.741
+    },
+    {
+      "scope": "Todos",
+      "bucket": 67,
+      "pct_repos": 67.0,
+      "pct_prs": 95.866
+    },
+    {
+      "scope": "Todos",
+      "bucket": 68,
+      "pct_repos": 68.0,
+      "pct_prs": 95.991
+    },
+    {
+      "scope": "Todos",
+      "bucket": 69,
+      "pct_repos": 69.0,
+      "pct_prs": 96.116
+    },
+    {
+      "scope": "Todos",
+      "bucket": 70,
+      "pct_repos": 70.0,
+      "pct_prs": 96.242
+    },
+    {
+      "scope": "Todos",
+      "bucket": 71,
+      "pct_repos": 71.0,
+      "pct_prs": 96.367
+    },
+    {
+      "scope": "Todos",
+      "bucket": 72,
+      "pct_repos": 72.0,
+      "pct_prs": 96.492
+    },
+    {
+      "scope": "Todos",
+      "bucket": 73,
+      "pct_repos": 73.0,
+      "pct_prs": 96.618
+    },
+    {
+      "scope": "Todos",
+      "bucket": 74,
+      "pct_repos": 74.0,
+      "pct_prs": 96.743
+    },
+    {
+      "scope": "Todos",
+      "bucket": 75,
+      "pct_repos": 75.0,
+      "pct_prs": 96.868
+    },
+    {
+      "scope": "Todos",
+      "bucket": 76,
+      "pct_repos": 76.0,
+      "pct_prs": 96.993
+    },
+    {
+      "scope": "Todos",
+      "bucket": 77,
+      "pct_repos": 77.0,
+      "pct_prs": 97.119
+    },
+    {
+      "scope": "Todos",
+      "bucket": 78,
+      "pct_repos": 78.0,
+      "pct_prs": 97.244
+    },
+    {
+      "scope": "Todos",
+      "bucket": 79,
+      "pct_repos": 79.0,
+      "pct_prs": 97.369
+    },
+    {
+      "scope": "Todos",
+      "bucket": 80,
+      "pct_repos": 80.0,
+      "pct_prs": 97.494
+    },
+    {
+      "scope": "Todos",
+      "bucket": 81,
+      "pct_repos": 81.0,
+      "pct_prs": 97.62
+    },
+    {
+      "scope": "Todos",
+      "bucket": 82,
+      "pct_repos": 82.0,
+      "pct_prs": 97.745
+    },
+    {
+      "scope": "Todos",
+      "bucket": 83,
+      "pct_repos": 83.0,
+      "pct_prs": 97.87
+    },
+    {
+      "scope": "Todos",
+      "bucket": 84,
+      "pct_repos": 84.0,
+      "pct_prs": 97.996
+    },
+    {
+      "scope": "Todos",
+      "bucket": 85,
+      "pct_repos": 85.0,
+      "pct_prs": 98.121
+    },
+    {
+      "scope": "Todos",
+      "bucket": 86,
+      "pct_repos": 86.0,
+      "pct_prs": 98.246
+    },
+    {
+      "scope": "Todos",
+      "bucket": 87,
+      "pct_repos": 87.0,
+      "pct_prs": 98.371
+    },
+    {
+      "scope": "Todos",
+      "bucket": 88,
+      "pct_repos": 88.0,
+      "pct_prs": 98.497
+    },
+    {
+      "scope": "Todos",
+      "bucket": 89,
+      "pct_repos": 89.0,
+      "pct_prs": 98.622
+    },
+    {
+      "scope": "Todos",
+      "bucket": 90,
+      "pct_repos": 90.0,
+      "pct_prs": 98.747
+    },
+    {
+      "scope": "Todos",
+      "bucket": 91,
+      "pct_repos": 91.0,
+      "pct_prs": 98.873
+    },
+    {
+      "scope": "Todos",
+      "bucket": 92,
+      "pct_repos": 92.0,
+      "pct_prs": 98.998
+    },
+    {
+      "scope": "Todos",
+      "bucket": 93,
+      "pct_repos": 93.0,
+      "pct_prs": 99.123
+    },
+    {
+      "scope": "Todos",
+      "bucket": 94,
+      "pct_repos": 94.0,
+      "pct_prs": 99.248
+    },
+    {
+      "scope": "Todos",
+      "bucket": 95,
+      "pct_repos": 95.0,
+      "pct_prs": 99.374
+    },
+    {
+      "scope": "Todos",
+      "bucket": 96,
+      "pct_repos": 96.0,
+      "pct_prs": 99.499
+    },
+    {
+      "scope": "Todos",
+      "bucket": 97,
+      "pct_repos": 97.0,
+      "pct_prs": 99.624
+    },
+    {
+      "scope": "Todos",
+      "bucket": 98,
+      "pct_repos": 98.0,
+      "pct_prs": 99.749
+    },
+    {
+      "scope": "Todos",
+      "bucket": 99,
+      "pct_repos": 99.0,
+      "pct_prs": 99.875
+    },
+    {
+      "scope": "Todos",
+      "bucket": 100,
+      "pct_repos": 100.0,
+      "pct_prs": 100.0
+    }
+  ],
+  "top_repos_universe": [
+    {
+      "full_name": "Zion-support/zion.app",
+      "stars": 0.0,
+      "language": "TypeScript",
+      "total_prs": 23212,
+      "n_agents": 2,
+      "dominant_agent": "Cursor",
+      "dominant_share": 90.6
+    },
+    {
+      "full_name": "mochilang/mochi",
+      "stars": 325.0,
+      "language": "Scheme",
+      "total_prs": 13461,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "Alex-Unnippillil/kali-linux-portfolio",
+      "stars": 8.0,
+      "language": "TypeScript",
+      "total_prs": 10612,
+      "n_agents": 3,
+      "dominant_agent": "Codex",
+      "dominant_share": 99.9
+    },
+    {
+      "full_name": "github/gh-aw",
+      "stars": 4281.0,
+      "language": "Go",
+      "total_prs": 8790,
+      "n_agents": 4,
+      "dominant_agent": "Copilot",
+      "dominant_share": 96.8
+    },
+    {
+      "full_name": "SimulatorLife/GMLoop",
+      "stars": 2.0,
+      "language": "TypeScript",
+      "total_prs": 7862,
+      "n_agents": 2,
+      "dominant_agent": "Codex",
+      "dominant_share": 73.1
+    },
+    {
+      "full_name": "BrianCLong/summit",
+      "stars": 6.0,
+      "language": "JavaScript",
+      "total_prs": 7535,
+      "n_agents": 4,
+      "dominant_agent": "Codex",
+      "dominant_share": 73.5
+    },
+    {
+      "full_name": "TonPlaygramBot/TonPlaygramWebApp",
+      "stars": 0.0,
+      "language": "JavaScript",
+      "total_prs": 6345,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "openclaw/openclaw",
+      "stars": 354247.0,
+      "language": "TypeScript",
+      "total_prs": 5284,
+      "n_agents": 4,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 60.4
+    },
+    {
+      "full_name": "joeloverbeck/living-narrative-engine",
+      "stars": 2.0,
+      "language": "JavaScript",
+      "total_prs": 5038,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "CyanAutomation/judokon",
+      "stars": 0.0,
+      "language": "JavaScript",
+      "total_prs": 4801,
+      "n_agents": 2,
+      "dominant_agent": "Codex",
+      "dominant_share": 99.7
+    },
+    {
+      "full_name": "coldworld22/Skillbridge",
+      "stars": 0.0,
+      "language": "JavaScript",
+      "total_prs": 4405,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "print3git/MVP-website",
+      "stars": 0.0,
+      "language": "JavaScript",
+      "total_prs": 4219,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "vellum-ai/vellum-assistant",
+      "stars": 37.0,
+      "language": "TypeScript",
+      "total_prs": 4214,
+      "n_agents": 3,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 79.5
+    },
+    {
+      "full_name": "nvdigitalsolutions/mcp-ai-wpoos",
+      "stars": 5.0,
+      "language": "PHP",
+      "total_prs": 4183,
+      "n_agents": 2,
+      "dominant_agent": "Copilot",
+      "dominant_share": 87.3
+    },
+    {
+      "full_name": "rjwalters/lean-genius",
+      "stars": 4.0,
+      "language": "Lean",
+      "total_prs": 4170,
+      "n_agents": 1,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "MontrealAI/AGI-Alpha-Agent-v0",
+      "stars": 283.0,
+      "language": "Python",
+      "total_prs": 4102,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "dvaitam/codeforces",
+      "stars": 1.0,
+      "language": "Go",
+      "total_prs": 4070,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "averinaleks/bot",
+      "stars": 0.0,
+      "language": "Python",
+      "total_prs": 4069,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "StockSharp/AlgoTrading",
+      "stars": 53.0,
+      "language": "C#",
+      "total_prs": 4022,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "EnollaTomazic/Planner",
+      "stars": 0.0,
+      "language": "TypeScript",
+      "total_prs": 3900,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "vm0-ai/vm0",
+      "stars": 1058.0,
+      "language": "TypeScript",
+      "total_prs": 3861,
+      "n_agents": 1,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "MontrealAI/AGIJobsv0",
+      "stars": 64.0,
+      "language": "TypeScript",
+      "total_prs": 3718,
+      "n_agents": 2,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "democratizedspace/dspace",
+      "stars": 3.0,
+      "language": "TypeScript",
+      "total_prs": 3679,
+      "n_agents": 2,
+      "dominant_agent": "Codex",
+      "dominant_share": 98.9
+    },
+    {
+      "full_name": "remyroche/Ares",
+      "stars": 0.0,
+      "language": "Python",
+      "total_prs": 3384,
+      "n_agents": 3,
+      "dominant_agent": "Cursor",
+      "dominant_share": 73.0
+    },
+    {
+      "full_name": "kikora/math_visuals",
+      "stars": 1.0,
+      "language": "JavaScript",
+      "total_prs": 3342,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    }
+  ],
+  "top_repos_curated": [
+    {
+      "full_name": "mochilang/mochi",
+      "stars": 325,
+      "language": "Scheme",
+      "total_prs": 13461,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "github/gh-aw",
+      "stars": 4281,
+      "language": "Go",
+      "total_prs": 8775,
+      "n_agents": 4,
+      "dominant_agent": "Copilot",
+      "dominant_share": 96.9
+    },
+    {
+      "full_name": "openclaw/openclaw",
+      "stars": 354247,
+      "language": "TypeScript",
+      "total_prs": 5248,
+      "n_agents": 3,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 60.4
+    },
+    {
+      "full_name": "MontrealAI/AGI-Alpha-Agent-v0",
+      "stars": 283,
+      "language": "Python",
+      "total_prs": 4102,
+      "n_agents": 1,
+      "dominant_agent": "Codex",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "vm0-ai/vm0",
+      "stars": 1058,
+      "language": "TypeScript",
+      "total_prs": 3861,
+      "n_agents": 1,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "oven-sh/bun",
+      "stars": 88977,
+      "language": "Zig",
+      "total_prs": 1750,
+      "n_agents": 5,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 92.5
+    },
+    {
+      "full_name": "microsoft/vscode",
+      "stars": 183687,
+      "language": "TypeScript",
+      "total_prs": 1649,
+      "n_agents": 3,
+      "dominant_agent": "Copilot",
+      "dominant_share": 99.0
+    },
+    {
+      "full_name": "nexi-lab/nexus",
+      "stars": 340,
+      "language": "Python",
+      "total_prs": 1524,
+      "n_agents": 2,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 99.9
+    },
+    {
+      "full_name": "gastownhall/gastown",
+      "stars": 13816,
+      "language": "Go",
+      "total_prs": 1457,
+      "n_agents": 2,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 97.7
+    },
+    {
+      "full_name": "mlflow/mlflow",
+      "stars": 25276,
+      "language": "Python",
+      "total_prs": 1417,
+      "n_agents": 3,
+      "dominant_agent": "Copilot",
+      "dominant_share": 73.3
+    },
+    {
+      "full_name": "airbytehq/airbyte",
+      "stars": 21054,
+      "language": "Python",
+      "total_prs": 1410,
+      "n_agents": 4,
+      "dominant_agent": "Devin",
+      "dominant_share": 96.0
+    },
+    {
+      "full_name": "Yeraze/meshmonitor",
+      "stars": 415,
+      "language": "HTML",
+      "total_prs": 1358,
+      "n_agents": 1,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "fastrepl/char",
+      "stars": 8147,
+      "language": "Rust",
+      "total_prs": 1313,
+      "n_agents": 3,
+      "dominant_agent": "Devin",
+      "dominant_share": 99.2
+    },
+    {
+      "full_name": "nodetool-ai/nodetool",
+      "stars": 311,
+      "language": "TypeScript",
+      "total_prs": 1289,
+      "n_agents": 4,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 48.9
+    },
+    {
+      "full_name": "PrefectHQ/prefect",
+      "stars": 22126,
+      "language": "Python",
+      "total_prs": 1259,
+      "n_agents": 4,
+      "dominant_agent": "Devin",
+      "dominant_share": 64.1
+    },
+    {
+      "full_name": "adcontextprotocol/adcp",
+      "stars": 200,
+      "language": "TypeScript",
+      "total_prs": 1244,
+      "n_agents": 1,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 100.0
+    },
+    {
+      "full_name": "microsoft/aspire",
+      "stars": 5781,
+      "language": "C#",
+      "total_prs": 1153,
+      "n_agents": 2,
+      "dominant_agent": "Copilot",
+      "dominant_share": 99.6
+    },
+    {
+      "full_name": "liam-hq/liam",
+      "stars": 4759,
+      "language": "TypeScript",
+      "total_prs": 1003,
+      "n_agents": 3,
+      "dominant_agent": "Devin",
+      "dominant_share": 65.7
+    },
+    {
+      "full_name": "ryokun6/ryos",
+      "stars": 1134,
+      "language": "TypeScript",
+      "total_prs": 975,
+      "n_agents": 3,
+      "dominant_agent": "Cursor",
+      "dominant_share": 88.9
+    },
+    {
+      "full_name": "dotnet/runtime",
+      "stars": 17769,
+      "language": "C#",
+      "total_prs": 946,
+      "n_agents": 2,
+      "dominant_agent": "Copilot",
+      "dominant_share": 99.9
+    },
+    {
+      "full_name": "bytebase/bytebase",
+      "stars": 13895,
+      "language": "Go",
+      "total_prs": 904,
+      "n_agents": 4,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 99.0
+    },
+    {
+      "full_name": "gsd-build/gsd-2",
+      "stars": 5274,
+      "language": "TypeScript",
+      "total_prs": 873,
+      "n_agents": 3,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 94.6
+    },
+    {
+      "full_name": "max-sixty/worktrunk",
+      "stars": 4314,
+      "language": "Rust",
+      "total_prs": 848,
+      "n_agents": 2,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 98.2
+    },
+    {
+      "full_name": "milady-ai/milady",
+      "stars": 430,
+      "language": "TypeScript",
+      "total_prs": 792,
+      "n_agents": 3,
+      "dominant_agent": "Claude Code",
+      "dominant_share": 52.9
+    },
+    {
+      "full_name": "fern-api/fern",
+      "stars": 3577,
+      "language": "TypeScript",
+      "total_prs": 792,
+      "n_agents": 2,
+      "dominant_agent": "Devin",
+      "dominant_share": 91.2
+    }
+  ]
+}

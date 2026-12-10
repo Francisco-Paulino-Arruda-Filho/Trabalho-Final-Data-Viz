@@ -76,6 +76,13 @@ export default defineConfig([
 
 Instale as dependências com `bun install` e o Chromium com `bun run visual:install` (em Linux, o Playwright pode exigir dependências de sistema). Execute `bun run visual -- --help` para listar as opções. Sem `--url`, o comando inicia e encerra o Vite automaticamente em uma porta local livre.
 
+Pelo Makefile, as mesmas opções vão em `ARGS`. `make visual` sobe o próprio Vite; `make visual-dev` reaproveita o servidor do `make dev` (mais rápido para editar e capturar em sequência) e falha com aviso se ele não estiver no ar. `make visual-help` lista as opções.
+
+```sh
+make visual ARGS="--preset mobile --output visual-results/celular.png"
+make visual-dev ARGS="--compare-a 'Claude Code' --compare-b Codex --viewport-only"
+```
+
 ```sh
 # Página inteira em três tamanhos, com e sem comparação e filtro de dominantes
 bun run visual:matrix

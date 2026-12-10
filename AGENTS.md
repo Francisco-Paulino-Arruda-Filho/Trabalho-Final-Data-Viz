@@ -17,7 +17,7 @@ runs format-check + lint + test + build (non-mutating).
 | Lint               | `bun run lint`                                                   |
 | Tests              | `bun run test` (watch: `bun run test:watch`)                     |
 | Type-check + build | `bun run build`                                                  |
-| Visual captures    | see `specs/visual-inspection.md` (`bun run visual -- --help`)    |
+| Visual captures    | `make visual` / `make visual-dev` (see `make visual-help`)       |
 
 ## Structure
 

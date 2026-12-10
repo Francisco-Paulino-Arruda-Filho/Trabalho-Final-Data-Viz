@@ -2,127 +2,127 @@
   {
     "agent": "Claude Code",
     "outcome": "closed",
-    "count": 406,
-    "total_agent": 1942,
-    "percentage": 20.90628218331617
+    "count": 33250,
+    "total_agent": 172597,
+    "percentage": 19.264529510941674
   },
   {
     "agent": "Claude Code",
     "outcome": "merged",
-    "count": 1271,
-    "total_agent": 1942,
-    "percentage": 65.44799176107105
+    "count": 123837,
+    "total_agent": 172597,
+    "percentage": 71.7492192795935
   },
   {
     "agent": "Claude Code",
     "outcome": "open",
-    "count": 265,
-    "total_agent": 1942,
-    "percentage": 13.64572605561277
-  },
-  {
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 4907,
-    "total_agent": 35521,
-    "percentage": 13.814363334365588
-  },
-  {
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 29435,
-    "total_agent": 35521,
-    "percentage": 82.86647335379071
-  },
-  {
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 1179,
-    "total_agent": 35521,
-    "percentage": 3.319163311843698
+    "count": 15510,
+    "total_agent": 172597,
+    "percentage": 8.986251209464823
   },
   {
     "agent": "Copilot",
     "outcome": "closed",
-    "count": 7803,
-    "total_agent": 23496,
-    "percentage": 33.209908069458635
+    "count": 31114,
+    "total_agent": 98384,
+    "percentage": 31.6250609855261
   },
   {
     "agent": "Copilot",
     "outcome": "merged",
-    "count": 11935,
-    "total_agent": 23496,
-    "percentage": 50.79588014981273
+    "count": 59614,
+    "total_agent": 98384,
+    "percentage": 60.59318588388356
   },
   {
     "agent": "Copilot",
     "outcome": "open",
-    "count": 3758,
-    "total_agent": 23496,
-    "percentage": 15.994211780728634
+    "count": 7656,
+    "total_agent": 98384,
+    "percentage": 7.78175313059034
   },
   {
     "agent": "Cursor",
     "outcome": "closed",
-    "count": 1445,
-    "total_agent": 4059,
-    "percentage": 35.59990145355999
+    "count": 4210,
+    "total_agent": 12908,
+    "percentage": 32.61543229005268
   },
   {
     "agent": "Cursor",
     "outcome": "merged",
-    "count": 2127,
-    "total_agent": 4059,
-    "percentage": 52.40206947524021
+    "count": 7475,
+    "total_agent": 12908,
+    "percentage": 57.90982336535482
   },
   {
     "agent": "Cursor",
     "outcome": "open",
-    "count": 487,
-    "total_agent": 4059,
-    "percentage": 11.998029071199804
+    "count": 1223,
+    "total_agent": 12908,
+    "percentage": 9.474744344592501
   },
   {
     "agent": "Devin",
     "outcome": "closed",
-    "count": 2604,
-    "total_agent": 6172,
-    "percentage": 42.19053791315619
+    "count": 4058,
+    "total_agent": 11219,
+    "percentage": 36.17078170959979
   },
   {
     "agent": "Devin",
     "outcome": "merged",
-    "count": 3400,
-    "total_agent": 6172,
-    "percentage": 55.08749189889826
+    "count": 6592,
+    "total_agent": 11219,
+    "percentage": 58.75746501470719
   },
   {
     "agent": "Devin",
     "outcome": "open",
-    "count": 168,
-    "total_agent": 6172,
-    "percentage": 2.7219701879455602
+    "count": 569,
+    "total_agent": 11219,
+    "percentage": 5.071753275693021
   },
   {
     "agent": "Jules",
     "outcome": "closed",
-    "count": 129,
-    "total_agent": 487,
-    "percentage": 26.488706365503077
+    "count": 1162,
+    "total_agent": 3457,
+    "percentage": 33.61295921319063
   },
   {
     "agent": "Jules",
     "outcome": "merged",
-    "count": 283,
-    "total_agent": 487,
-    "percentage": 58.110882956878854
+    "count": 2074,
+    "total_agent": 3457,
+    "percentage": 59.99421463696847
   },
   {
     "agent": "Jules",
     "outcome": "open",
-    "count": 75,
-    "total_agent": 487,
-    "percentage": 15.400410677618071
+    "count": 221,
+    "total_agent": 3457,
+    "percentage": 6.392826149840903
+  },
+  {
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 11835,
+    "total_agent": 62731,
+    "percentage": 18.86627026510019
+  },
+  {
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 47185,
+    "total_agent": 62731,
+    "percentage": 75.21799429309273
+  },
+  {
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 3711,
+    "total_agent": 62731,
+    "percentage": 5.915735441807081
   }
 ]

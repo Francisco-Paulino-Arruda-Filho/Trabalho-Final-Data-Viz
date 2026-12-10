@@ -12,12 +12,12 @@
 export const AGENTS = ["Claude Code", "Codex", "Copilot", "Cursor", "Devin", "Jules"] as const
 
 export const AGENT_COLORS: Record<string, string> = {
-  "Claude Code": "#E69F00",
+  "Claude Code": "#8C6D00",
   Codex: "#0072B2",
   Copilot: "#D55E00",
-  Cursor: "#CC79A7",
-  Devin: "#009E73",
-  Jules: "#56B4E9",
+  Cursor: "#009E73",
+  Devin: "#6B5B95",
+  Jules: "#CC79A7",
 }
 
 // Escala oficial utilizada pelo Vega-Lite

@@ -3,1848 +3,1944 @@
     "language": "C",
     "agent": "Claude Code",
     "outcome": "closed",
-    "count": 1,
-    "total": 708,
-    "percentage": 0.14124293785310735
+    "count": 336,
+    "total": 4529,
+    "percentage": 7.418856259659969
   },
   {
     "language": "C",
     "agent": "Claude Code",
     "outcome": "merged",
-    "count": 4,
-    "total": 708,
-    "percentage": 0.5649717514124294
+    "count": 1645,
+    "total": 4529,
+    "percentage": 36.321483771251934
   },
   {
     "language": "C",
     "agent": "Claude Code",
     "outcome": "open",
-    "count": 5,
-    "total": 708,
-    "percentage": 0.7062146892655368
-  },
-  {
-    "language": "C",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 68,
-    "total": 708,
-    "percentage": 9.6045197740113
-  },
-  {
-    "language": "C",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 207,
-    "total": 708,
-    "percentage": 29.23728813559322
-  },
-  {
-    "language": "C",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 19,
-    "total": 708,
-    "percentage": 2.6836158192090394
-  },
-  {
-    "language": "C",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 99,
-    "total": 708,
-    "percentage": 13.983050847457626
-  },
-  {
-    "language": "C",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 132,
-    "total": 708,
-    "percentage": 18.64406779661017
-  },
-  {
-    "language": "C",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 63,
-    "total": 708,
-    "percentage": 8.898305084745763
-  },
-  {
-    "language": "C",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 29,
-    "total": 708,
-    "percentage": 4.096045197740112
-  },
-  {
-    "language": "C",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 29,
-    "total": 708,
-    "percentage": 4.096045197740112
-  },
-  {
-    "language": "C",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 2,
-    "total": 708,
-    "percentage": 0.2824858757062147
-  },
-  {
-    "language": "C",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 37,
-    "total": 708,
-    "percentage": 5.2259887005649714
-  },
-  {
-    "language": "C",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 11,
-    "total": 708,
-    "percentage": 1.5536723163841808
-  },
-  {
-    "language": "C",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 1,
-    "total": 708,
-    "percentage": 0.14124293785310735
-  },
-  {
-    "language": "C",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 1,
-    "total": 708,
-    "percentage": 0.14124293785310735
-  },
-  {
-    "language": "C#",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 12,
-    "total": 5838,
-    "percentage": 0.20554984583761562
-  },
-  {
-    "language": "C#",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 371,
-    "total": 5838,
-    "percentage": 6.3549160671462825
-  },
-  {
-    "language": "C#",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 1109,
-    "total": 5838,
-    "percentage": 18.99623158615964
-  },
-  {
-    "language": "C#",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 19,
-    "total": 5838,
-    "percentage": 0.32545392257622474
-  },
-  {
-    "language": "C#",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 1193,
-    "total": 5838,
-    "percentage": 20.435080507022953
-  },
-  {
-    "language": "C#",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 2429,
-    "total": 5838,
-    "percentage": 41.60671462829736
-  },
-  {
-    "language": "C#",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 671,
-    "total": 5838,
-    "percentage": 11.493662213086674
-  },
-  {
-    "language": "C#",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 9,
-    "total": 5838,
-    "percentage": 0.1541623843782117
-  },
-  {
-    "language": "C#",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 11,
-    "total": 5838,
-    "percentage": 0.1884206920178143
-  },
-  {
-    "language": "C#",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 3,
-    "total": 5838,
-    "percentage": 0.051387461459403906
-  },
-  {
-    "language": "C#",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 1,
-    "total": 5838,
-    "percentage": 0.0171291538198013
-  },
-  {
-    "language": "C#",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 9,
-    "total": 5838,
-    "percentage": 0.1541623843782117
-  },
-  {
-    "language": "C#",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 1,
-    "total": 5838,
-    "percentage": 0.0171291538198013
-  },
-  {
-    "language": "C++",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 3,
-    "total": 1610,
-    "percentage": 0.18633540372670807
-  },
-  {
-    "language": "C++",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 6,
-    "total": 1610,
-    "percentage": 0.37267080745341613
-  },
-  {
-    "language": "C++",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 8,
-    "total": 1610,
-    "percentage": 0.4968944099378882
-  },
-  {
-    "language": "C++",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 84,
-    "total": 1610,
-    "percentage": 5.217391304347826
-  },
-  {
-    "language": "C++",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 334,
-    "total": 1610,
-    "percentage": 20.74534161490683
-  },
-  {
-    "language": "C++",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 21,
-    "total": 1610,
-    "percentage": 1.3043478260869565
-  },
-  {
-    "language": "C++",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 362,
-    "total": 1610,
-    "percentage": 22.48447204968944
-  },
-  {
-    "language": "C++",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 434,
-    "total": 1610,
-    "percentage": 26.956521739130434
-  },
-  {
-    "language": "C++",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 213,
-    "total": 1610,
-    "percentage": 13.229813664596273
-  },
-  {
-    "language": "C++",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 105,
-    "total": 1610,
-    "percentage": 6.521739130434782
-  },
-  {
-    "language": "C++",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 29,
-    "total": 1610,
-    "percentage": 1.8012422360248446
-  },
-  {
-    "language": "C++",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 4,
-    "total": 1610,
-    "percentage": 0.2484472049689441
-  },
-  {
-    "language": "C++",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 2,
-    "total": 1610,
-    "percentage": 0.12422360248447205
-  },
-  {
-    "language": "C++",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 2,
-    "total": 1610,
-    "percentage": 0.12422360248447205
-  },
-  {
-    "language": "C++",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 2,
-    "total": 1610,
-    "percentage": 0.12422360248447205
-  },
-  {
-    "language": "C++",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 1,
-    "total": 1610,
-    "percentage": 0.062111801242236024
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 1,
-    "total": 581,
-    "percentage": 0.17211703958691912
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 1,
-    "total": 581,
-    "percentage": 0.17211703958691912
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 4,
-    "total": 581,
-    "percentage": 0.6884681583476765
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 2,
-    "total": 581,
-    "percentage": 0.34423407917383825
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 36,
-    "total": 581,
-    "percentage": 6.196213425129088
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 3,
-    "total": 581,
-    "percentage": 0.5163511187607573
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 84,
-    "total": 581,
-    "percentage": 14.457831325301203
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 394,
-    "total": 581,
-    "percentage": 67.81411359724613
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 44,
-    "total": 581,
-    "percentage": 7.573149741824441
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 2,
-    "total": 581,
-    "percentage": 0.34423407917383825
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 1,
-    "total": 581,
-    "percentage": 0.17211703958691912
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 3,
-    "total": 581,
-    "percentage": 0.5163511187607573
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 3,
-    "total": 581,
-    "percentage": 0.5163511187607573
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 2,
-    "total": 581,
-    "percentage": 0.34423407917383825
-  },
-  {
-    "language": "Desconhecida",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 1,
-    "total": 581,
-    "percentage": 0.17211703958691912
-  },
-  {
-    "language": "Go",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 39,
-    "total": 4492,
-    "percentage": 0.8682101513802316
-  },
-  {
-    "language": "Go",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 175,
-    "total": 4492,
-    "percentage": 3.8958147818343725
-  },
-  {
-    "language": "Go",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 47,
-    "total": 4492,
-    "percentage": 1.0463045414069456
-  },
-  {
-    "language": "Go",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 187,
-    "total": 4492,
-    "percentage": 4.162956366874444
-  },
-  {
-    "language": "Go",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 864,
-    "total": 4492,
-    "percentage": 19.23419412288513
-  },
-  {
-    "language": "Go",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 56,
-    "total": 4492,
-    "percentage": 1.2466607301869992
-  },
-  {
-    "language": "Go",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 881,
-    "total": 4492,
-    "percentage": 19.6126447016919
-  },
-  {
-    "language": "Go",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 1564,
-    "total": 4492,
-    "percentage": 34.81745325022262
-  },
-  {
-    "language": "Go",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 283,
-    "total": 4492,
-    "percentage": 6.300089047195014
-  },
-  {
-    "language": "Go",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 82,
-    "total": 4492,
-    "percentage": 1.8254674977738201
-  },
-  {
-    "language": "Go",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 106,
-    "total": 4492,
-    "percentage": 2.3597506678539624
-  },
-  {
-    "language": "Go",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 31,
-    "total": 4492,
-    "percentage": 0.6901157613535174
-  },
-  {
-    "language": "Go",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 65,
-    "total": 4492,
-    "percentage": 1.4470169189670525
-  },
-  {
-    "language": "Go",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 58,
-    "total": 4492,
-    "percentage": 1.2911843276936776
-  },
-  {
-    "language": "Go",
-    "agent": "Devin",
-    "outcome": "open",
-    "count": 19,
-    "total": 4492,
-    "percentage": 0.42297417631344614
-  },
-  {
-    "language": "Go",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 6,
-    "total": 4492,
-    "percentage": 0.13357079252003562
-  },
-  {
-    "language": "Go",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 21,
-    "total": 4492,
-    "percentage": 0.4674977738201247
-  },
-  {
-    "language": "Go",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 8,
-    "total": 4492,
-    "percentage": 0.17809439002671415
-  },
-  {
-    "language": "Java",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 14,
-    "total": 2871,
-    "percentage": 0.48763497039359105
-  },
-  {
-    "language": "Java",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 18,
-    "total": 2871,
-    "percentage": 0.6269592476489028
-  },
-  {
-    "language": "Java",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 5,
-    "total": 2871,
-    "percentage": 0.17415534656913967
-  },
-  {
-    "language": "Java",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 173,
-    "total": 2871,
-    "percentage": 6.0257749912922325
-  },
-  {
-    "language": "Java",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 1564,
-    "total": 2871,
-    "percentage": 54.4757924068269
-  },
-  {
-    "language": "Java",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 44,
-    "total": 2871,
-    "percentage": 1.532567049808429
-  },
-  {
-    "language": "Java",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 334,
-    "total": 2871,
-    "percentage": 11.63357715081853
-  },
-  {
-    "language": "Java",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 442,
-    "total": 2871,
-    "percentage": 15.395332636711947
-  },
-  {
-    "language": "Java",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 153,
-    "total": 2871,
-    "percentage": 5.329153605015674
-  },
-  {
-    "language": "Java",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 40,
-    "total": 2871,
-    "percentage": 1.3932427725531173
-  },
-  {
-    "language": "Java",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 54,
-    "total": 2871,
-    "percentage": 1.8808777429467085
-  },
-  {
-    "language": "Java",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 10,
-    "total": 2871,
-    "percentage": 0.34831069313827934
-  },
-  {
-    "language": "Java",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 5,
-    "total": 2871,
-    "percentage": 0.17415534656913967
-  },
-  {
-    "language": "Java",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 5,
-    "total": 2871,
-    "percentage": 0.17415534656913967
-  },
-  {
-    "language": "Java",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 1,
-    "total": 2871,
-    "percentage": 0.034831069313827935
-  },
-  {
-    "language": "Java",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 7,
-    "total": 2871,
-    "percentage": 0.24381748519679552
-  },
-  {
-    "language": "Java",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 2,
-    "total": 2871,
-    "percentage": 0.06966213862765587
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 37,
-    "total": 2257,
-    "percentage": 1.639344262295082
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 64,
-    "total": 2257,
-    "percentage": 2.8356225077536554
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 15,
-    "total": 2257,
-    "percentage": 0.664599025254763
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 161,
-    "total": 2257,
-    "percentage": 7.1333628710677885
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 678,
-    "total": 2257,
-    "percentage": 30.039875941515287
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 47,
-    "total": 2257,
-    "percentage": 2.0824102791315906
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 240,
-    "total": 2257,
-    "percentage": 10.633584404076208
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 435,
-    "total": 2257,
-    "percentage": 19.273371732388124
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 142,
-    "total": 2257,
-    "percentage": 6.2915374390784224
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 37,
-    "total": 2257,
-    "percentage": 1.639344262295082
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 38,
-    "total": 2257,
-    "percentage": 1.6836508639787326
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 11,
-    "total": 2257,
-    "percentage": 0.48737261852015945
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 125,
-    "total": 2257,
-    "percentage": 5.5383252104563585
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 173,
-    "total": 2257,
-    "percentage": 7.6650420912716
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Devin",
-    "outcome": "open",
-    "count": 11,
-    "total": 2257,
-    "percentage": 0.48737261852015945
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 10,
-    "total": 2257,
-    "percentage": 0.4430660168365086
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 26,
-    "total": 2257,
-    "percentage": 1.1519716437749226
-  },
-  {
-    "language": "JavaScript",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 7,
-    "total": 2257,
-    "percentage": 0.31014621178555607
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 4,
-    "total": 1123,
-    "percentage": 0.3561887800534283
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 12,
-    "total": 1123,
-    "percentage": 1.068566340160285
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 49,
-    "total": 1123,
-    "percentage": 4.363312555654497
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 555,
-    "total": 1123,
-    "percentage": 49.42119323241318
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 18,
-    "total": 1123,
-    "percentage": 1.6028495102404272
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 119,
-    "total": 1123,
-    "percentage": 10.596616206589493
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 167,
-    "total": 1123,
-    "percentage": 14.870881567230631
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 50,
-    "total": 1123,
-    "percentage": 4.452359750667854
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 41,
-    "total": 1123,
-    "percentage": 3.6509349955476402
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 11,
-    "total": 1123,
-    "percentage": 0.9795191451469278
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 5,
-    "total": 1123,
-    "percentage": 0.44523597506678536
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 14,
-    "total": 1123,
-    "percentage": 1.2466607301869992
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 62,
-    "total": 1123,
-    "percentage": 5.520926090828139
-  },
-  {
-    "language": "Kotlin",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 16,
-    "total": 1123,
-    "percentage": 1.4247551202137132
-  },
-  {
-    "language": "Outras",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 65,
-    "total": 19843,
-    "percentage": 0.32757143577080083
-  },
-  {
-    "language": "Outras",
-    "agent": "Claude Code",
-    "outcome": "merged",
     "count": 191,
-    "total": 19843,
-    "percentage": 0.9625560651111222
+    "total": 4529,
+    "percentage": 4.217266504747185
   },
   {
-    "language": "Outras",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 54,
-    "total": 19843,
-    "percentage": 0.27213626971728067
-  },
-  {
-    "language": "Outras",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 1878,
-    "total": 19843,
-    "percentage": 9.464294713500983
-  },
-  {
-    "language": "Outras",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 13920,
-    "total": 19843,
-    "percentage": 70.15068286045457
-  },
-  {
-    "language": "Outras",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 404,
-    "total": 19843,
-    "percentage": 2.035982462329285
-  },
-  {
-    "language": "Outras",
+    "language": "C",
     "agent": "Copilot",
     "outcome": "closed",
-    "count": 930,
-    "total": 19843,
-    "percentage": 4.686791311797611
+    "count": 499,
+    "total": 4529,
+    "percentage": 11.017884742768823
   },
   {
-    "language": "Outras",
+    "language": "C",
     "agent": "Copilot",
     "outcome": "merged",
-    "count": 1193,
-    "total": 19843,
-    "percentage": 6.012195736531774
+    "count": 885,
+    "total": 4529,
+    "percentage": 19.540737469640096
   },
   {
-    "language": "Outras",
+    "language": "C",
     "agent": "Copilot",
     "outcome": "open",
-    "count": 502,
-    "total": 19843,
-    "percentage": 2.529859396260646
+    "count": 167,
+    "total": 4529,
+    "percentage": 3.6873482004857583
   },
   {
-    "language": "Outras",
+    "language": "C",
     "agent": "Cursor",
     "outcome": "closed",
-    "count": 148,
-    "total": 19843,
-    "percentage": 0.7458549614473617
+    "count": 42,
+    "total": 4529,
+    "percentage": 0.9273570324574961
   },
   {
-    "language": "Outras",
+    "language": "C",
     "agent": "Cursor",
     "outcome": "merged",
-    "count": 350,
-    "total": 19843,
-    "percentage": 1.7638461926120044
+    "count": 63,
+    "total": 4529,
+    "percentage": 1.3910355486862442
   },
   {
-    "language": "Outras",
+    "language": "C",
     "agent": "Cursor",
-    "outcome": "open",
-    "count": 55,
-    "total": 19843,
-    "percentage": 0.2771758302676007
-  },
-  {
-    "language": "Outras",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 25,
-    "total": 19843,
-    "percentage": 0.1259890137580003
-  },
-  {
-    "language": "Outras",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 46,
-    "total": 19843,
-    "percentage": 0.23181978531472053
-  },
-  {
-    "language": "Outras",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 26,
-    "total": 19843,
-    "percentage": 0.1310285743083203
-  },
-  {
-    "language": "Outras",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 49,
-    "total": 19843,
-    "percentage": 0.2469384669656806
-  },
-  {
-    "language": "Outras",
-    "agent": "Jules",
     "outcome": "open",
     "count": 7,
-    "total": 19843,
-    "percentage": 0.035276923852240086
+    "total": 4529,
+    "percentage": 0.1545595054095827
   },
   {
-    "language": "PHP",
-    "agent": "Claude Code",
+    "language": "C",
+    "agent": "Devin",
     "outcome": "closed",
-    "count": 2,
-    "total": 784,
-    "percentage": 0.25510204081632654
+    "count": 34,
+    "total": 4529,
+    "percentage": 0.7507175977036874
   },
   {
-    "language": "PHP",
-    "agent": "Claude Code",
+    "language": "C",
+    "agent": "Devin",
     "outcome": "merged",
-    "count": 38,
-    "total": 784,
-    "percentage": 4.846938775510204
+    "count": 12,
+    "total": 4529,
+    "percentage": 0.2649591521307132
   },
   {
-    "language": "PHP",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 1,
-    "total": 784,
-    "percentage": 0.12755102040816327
-  },
-  {
-    "language": "PHP",
-    "agent": "Codex",
+    "language": "C",
+    "agent": "Jules",
     "outcome": "closed",
-    "count": 56,
-    "total": 784,
-    "percentage": 7.142857142857142
-  },
-  {
-    "language": "PHP",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 252,
-    "total": 784,
-    "percentage": 32.142857142857146
-  },
-  {
-    "language": "PHP",
-    "agent": "Codex",
-    "outcome": "open",
     "count": 14,
-    "total": 784,
-    "percentage": 1.7857142857142856
+    "total": 4529,
+    "percentage": 0.3091190108191654
   },
   {
-    "language": "PHP",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 113,
-    "total": 784,
-    "percentage": 14.41326530612245
-  },
-  {
-    "language": "PHP",
-    "agent": "Copilot",
+    "language": "C",
+    "agent": "Jules",
     "outcome": "merged",
-    "count": 186,
-    "total": 784,
-    "percentage": 23.72448979591837
+    "count": 16,
+    "total": 4529,
+    "percentage": 0.35327886950761755
   },
   {
-    "language": "PHP",
-    "agent": "Copilot",
+    "language": "C",
+    "agent": "Jules",
     "outcome": "open",
-    "count": 55,
-    "total": 784,
-    "percentage": 7.015306122448979
-  },
-  {
-    "language": "PHP",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 26,
-    "total": 784,
-    "percentage": 3.316326530612245
-  },
-  {
-    "language": "PHP",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 18,
-    "total": 784,
-    "percentage": 2.295918367346939
-  },
-  {
-    "language": "PHP",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 7,
-    "total": 784,
-    "percentage": 0.8928571428571428
-  },
-  {
-    "language": "PHP",
-    "agent": "Devin",
-    "outcome": "closed",
     "count": 3,
-    "total": 784,
-    "percentage": 0.3826530612244898
+    "total": 4529,
+    "percentage": 0.0662397880326783
   },
   {
-    "language": "PHP",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 5,
-    "total": 784,
-    "percentage": 0.6377551020408163
-  },
-  {
-    "language": "PHP",
-    "agent": "Jules",
+    "language": "C",
+    "agent": "Codex",
     "outcome": "closed",
-    "count": 4,
-    "total": 784,
-    "percentage": 0.5102040816326531
+    "count": 123,
+    "total": 4529,
+    "percentage": 2.7158313093398103
   },
   {
-    "language": "PHP",
-    "agent": "Jules",
+    "language": "C",
+    "agent": "Codex",
     "outcome": "merged",
-    "count": 3,
-    "total": 784,
-    "percentage": 0.3826530612244898
+    "count": 440,
+    "total": 4529,
+    "percentage": 9.715168911459484
   },
   {
-    "language": "PHP",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 1,
-    "total": 784,
-    "percentage": 0.12755102040816327
-  },
-  {
-    "language": "Python",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 96,
-    "total": 13256,
-    "percentage": 0.724200362100181
-  },
-  {
-    "language": "Python",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 254,
-    "total": 13256,
-    "percentage": 1.9161134580567292
-  },
-  {
-    "language": "Python",
-    "agent": "Claude Code",
+    "language": "C",
+    "agent": "Codex",
     "outcome": "open",
     "count": 52,
-    "total": 13256,
-    "percentage": 0.3922751961375981
+    "total": 4529,
+    "percentage": 1.1481563258997571
   },
   {
-    "language": "Python",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 847,
-    "total": 13256,
-    "percentage": 6.389559444779723
-  },
-  {
-    "language": "Python",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 6836,
-    "total": 13256,
-    "percentage": 51.56910078455039
-  },
-  {
-    "language": "Python",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 288,
-    "total": 13256,
-    "percentage": 2.172601086300543
-  },
-  {
-    "language": "Python",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 770,
-    "total": 13256,
-    "percentage": 5.808690404345202
-  },
-  {
-    "language": "Python",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 1497,
-    "total": 13256,
-    "percentage": 11.292999396499697
-  },
-  {
-    "language": "Python",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 428,
-    "total": 13256,
-    "percentage": 3.2287266143633073
-  },
-  {
-    "language": "Python",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 337,
-    "total": 13256,
-    "percentage": 2.5422450211225107
-  },
-  {
-    "language": "Python",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 339,
-    "total": 13256,
-    "percentage": 2.5573325286662643
-  },
-  {
-    "language": "Python",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 114,
-    "total": 13256,
-    "percentage": 0.8599879299939651
-  },
-  {
-    "language": "Python",
-    "agent": "Devin",
-    "outcome": "closed",
-    "count": 811,
-    "total": 13256,
-    "percentage": 6.117984308992154
-  },
-  {
-    "language": "Python",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 487,
-    "total": 13256,
-    "percentage": 3.6738080869040437
-  },
-  {
-    "language": "Python",
-    "agent": "Devin",
-    "outcome": "open",
-    "count": 48,
-    "total": 13256,
-    "percentage": 0.3621001810500905
-  },
-  {
-    "language": "Python",
-    "agent": "Jules",
-    "outcome": "closed",
-    "count": 16,
-    "total": 13256,
-    "percentage": 0.12070006035003018
-  },
-  {
-    "language": "Python",
-    "agent": "Jules",
-    "outcome": "merged",
-    "count": 29,
-    "total": 13256,
-    "percentage": 0.2187688593844297
-  },
-  {
-    "language": "Python",
-    "agent": "Jules",
-    "outcome": "open",
-    "count": 7,
-    "total": 13256,
-    "percentage": 0.0528062764031382
-  },
-  {
-    "language": "Ruby",
+    "language": "C#",
     "agent": "Claude Code",
     "outcome": "closed",
-    "count": 11,
-    "total": 1362,
-    "percentage": 0.8076358296622614
+    "count": 275,
+    "total": 20243,
+    "percentage": 1.3584942943239637
   },
   {
-    "language": "Ruby",
+    "language": "C#",
     "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 2754,
+    "total": 20243,
+    "percentage": 13.604702860247986
+  },
+  {
+    "language": "C#",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 131,
+    "total": 20243,
+    "percentage": 0.6471372820234155
+  },
+  {
+    "language": "C#",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 4116,
+    "total": 20243,
+    "percentage": 20.332954601590675
+  },
+  {
+    "language": "C#",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 9342,
+    "total": 20243,
+    "percentage": 46.149286172998075
+  },
+  {
+    "language": "C#",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 1127,
+    "total": 20243,
+    "percentage": 5.567356617102208
+  },
+  {
+    "language": "C#",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 17,
+    "total": 20243,
+    "percentage": 0.0839796472854814
+  },
+  {
+    "language": "C#",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 39,
+    "total": 20243,
+    "percentage": 0.1926591908313985
+  },
+  {
+    "language": "C#",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 1,
+    "total": 20243,
+    "percentage": 0.004939979252087141
+  },
+  {
+    "language": "C#",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 6,
+    "total": 20243,
+    "percentage": 0.029639875512522847
+  },
+  {
+    "language": "C#",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 15,
+    "total": 20243,
+    "percentage": 0.07409968878130711
+  },
+  {
+    "language": "C#",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 40,
+    "total": 20243,
+    "percentage": 0.19759917008348565
+  },
+  {
+    "language": "C#",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 63,
+    "total": 20243,
+    "percentage": 0.3112186928814899
+  },
+  {
+    "language": "C#",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 503,
+    "total": 20243,
+    "percentage": 2.484809563799832
+  },
+  {
+    "language": "C#",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 1773,
+    "total": 20243,
+    "percentage": 8.758583213950502
+  },
+  {
+    "language": "C#",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 41,
+    "total": 20243,
+    "percentage": 0.2025391493355728
+  },
+  {
+    "language": "C++",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 812,
+    "total": 10784,
+    "percentage": 7.529673590504451
+  },
+  {
+    "language": "C++",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 2927,
+    "total": 10784,
+    "percentage": 27.14206231454006
+  },
+  {
+    "language": "C++",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 536,
+    "total": 10784,
+    "percentage": 4.970326409495549
+  },
+  {
+    "language": "C++",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 1934,
+    "total": 10784,
+    "percentage": 17.933976261127597
+  },
+  {
+    "language": "C++",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 2686,
+    "total": 10784,
+    "percentage": 24.90727002967359
+  },
+  {
+    "language": "C++",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 528,
+    "total": 10784,
+    "percentage": 4.896142433234421
+  },
+  {
+    "language": "C++",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 147,
+    "total": 10784,
+    "percentage": 1.3631305637982196
+  },
+  {
+    "language": "C++",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 51,
+    "total": 10784,
+    "percentage": 0.4729228486646884
+  },
+  {
+    "language": "C++",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 10,
+    "total": 10784,
+    "percentage": 0.09272997032640949
+  },
+  {
+    "language": "C++",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 2,
+    "total": 10784,
+    "percentage": 0.018545994065281898
+  },
+  {
+    "language": "C++",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 2,
+    "total": 10784,
+    "percentage": 0.018545994065281898
+  },
+  {
+    "language": "C++",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 71,
+    "total": 10784,
+    "percentage": 0.6583827893175074
+  },
+  {
+    "language": "C++",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 47,
+    "total": 10784,
+    "percentage": 0.4358308605341246
+  },
+  {
+    "language": "C++",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 35,
+    "total": 10784,
+    "percentage": 0.3245548961424332
+  },
+  {
+    "language": "C++",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 230,
+    "total": 10784,
+    "percentage": 2.1327893175074184
+  },
+  {
+    "language": "C++",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 690,
+    "total": 10784,
+    "percentage": 6.398367952522255
+  },
+  {
+    "language": "C++",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 76,
+    "total": 10784,
+    "percentage": 0.7047477744807121
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 251,
+    "total": 2546,
+    "percentage": 9.8586017282011
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 504,
+    "total": 2546,
+    "percentage": 19.795758051846033
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 274,
+    "total": 2546,
+    "percentage": 10.761979575805185
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 191,
+    "total": 2546,
+    "percentage": 7.501963864886096
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 967,
+    "total": 2546,
+    "percentage": 37.98114689709348
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 59,
+    "total": 2546,
+    "percentage": 2.3173605655930873
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 13,
+    "total": 2546,
+    "percentage": 0.5106048703849175
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Cursor",
     "outcome": "merged",
     "count": 32,
-    "total": 1362,
-    "percentage": 2.3494860499265786
+    "total": 2546,
+    "percentage": 1.2568735271013354
   },
   {
-    "language": "Ruby",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 5,
-    "total": 1362,
-    "percentage": 0.36710719530102787
-  },
-  {
-    "language": "Ruby",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 45,
-    "total": 1362,
-    "percentage": 3.303964757709251
-  },
-  {
-    "language": "Ruby",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 205,
-    "total": 1362,
-    "percentage": 15.051395007342144
-  },
-  {
-    "language": "Ruby",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 24,
-    "total": 1362,
-    "percentage": 1.762114537444934
-  },
-  {
-    "language": "Ruby",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 106,
-    "total": 1362,
-    "percentage": 7.782672540381791
-  },
-  {
-    "language": "Ruby",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 181,
-    "total": 1362,
-    "percentage": 13.28928046989721
-  },
-  {
-    "language": "Ruby",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 117,
-    "total": 1362,
-    "percentage": 8.590308370044053
-  },
-  {
-    "language": "Ruby",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 7,
-    "total": 1362,
-    "percentage": 0.5139500734214391
-  },
-  {
-    "language": "Ruby",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 9,
-    "total": 1362,
-    "percentage": 0.6607929515418502
-  },
-  {
-    "language": "Ruby",
+    "language": "Desconhecida",
     "agent": "Cursor",
     "outcome": "open",
-    "count": 7,
-    "total": 1362,
-    "percentage": 0.5139500734214391
+    "count": 8,
+    "total": 2546,
+    "percentage": 0.31421838177533384
   },
   {
-    "language": "Ruby",
+    "language": "Desconhecida",
     "agent": "Devin",
     "outcome": "closed",
-    "count": 124,
-    "total": 1362,
-    "percentage": 9.104258443465492
+    "count": 1,
+    "total": 2546,
+    "percentage": 0.03927729772191673
   },
   {
-    "language": "Ruby",
-    "agent": "Devin",
-    "outcome": "merged",
-    "count": 443,
-    "total": 1362,
-    "percentage": 32.52569750367107
-  },
-  {
-    "language": "Ruby",
+    "language": "Desconhecida",
     "agent": "Jules",
     "outcome": "closed",
-    "count": 3,
-    "total": 1362,
-    "percentage": 0.22026431718061676
+    "count": 1,
+    "total": 2546,
+    "percentage": 0.03927729772191673
   },
   {
-    "language": "Ruby",
+    "language": "Desconhecida",
     "agent": "Jules",
     "outcome": "merged",
-    "count": 30,
-    "total": 1362,
-    "percentage": 2.2026431718061676
+    "count": 14,
+    "total": 2546,
+    "percentage": 0.5498821681068342
   },
   {
-    "language": "Ruby",
+    "language": "Desconhecida",
     "agent": "Jules",
     "outcome": "open",
-    "count": 13,
-    "total": 1362,
-    "percentage": 0.9544787077826725
+    "count": 2,
+    "total": 2546,
+    "percentage": 0.07855459544383346
   },
   {
-    "language": "Rust",
-    "agent": "Claude Code",
-    "outcome": "closed",
-    "count": 31,
-    "total": 3220,
-    "percentage": 0.9627329192546583
-  },
-  {
-    "language": "Rust",
-    "agent": "Claude Code",
-    "outcome": "merged",
-    "count": 117,
-    "total": 3220,
-    "percentage": 3.633540372670808
-  },
-  {
-    "language": "Rust",
-    "agent": "Claude Code",
-    "outcome": "open",
-    "count": 21,
-    "total": 3220,
-    "percentage": 0.6521739130434783
-  },
-  {
-    "language": "Rust",
+    "language": "Desconhecida",
     "agent": "Codex",
-    "outcome": "closed",
-    "count": 273,
-    "total": 3220,
-    "percentage": 8.478260869565217
-  },
-  {
-    "language": "Rust",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 859,
-    "total": 3220,
-    "percentage": 26.67701863354037
-  },
-  {
-    "language": "Rust",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 67,
-    "total": 3220,
-    "percentage": 2.080745341614907
-  },
-  {
-    "language": "Rust",
-    "agent": "Copilot",
-    "outcome": "closed",
-    "count": 486,
-    "total": 3220,
-    "percentage": 15.093167701863356
-  },
-  {
-    "language": "Rust",
-    "agent": "Copilot",
-    "outcome": "merged",
-    "count": 701,
-    "total": 3220,
-    "percentage": 21.770186335403725
-  },
-  {
-    "language": "Rust",
-    "agent": "Copilot",
-    "outcome": "open",
-    "count": 119,
-    "total": 3220,
-    "percentage": 3.6956521739130435
-  },
-  {
-    "language": "Rust",
-    "agent": "Cursor",
-    "outcome": "closed",
-    "count": 110,
-    "total": 3220,
-    "percentage": 3.4161490683229814
-  },
-  {
-    "language": "Rust",
-    "agent": "Cursor",
-    "outcome": "merged",
-    "count": 151,
-    "total": 3220,
-    "percentage": 4.6894409937888195
-  },
-  {
-    "language": "Rust",
-    "agent": "Cursor",
-    "outcome": "open",
-    "count": 34,
-    "total": 3220,
-    "percentage": 1.0559006211180124
-  },
-  {
-    "language": "Rust",
-    "agent": "Devin",
     "outcome": "closed",
     "count": 62,
-    "total": 3220,
-    "percentage": 1.9254658385093166
+    "total": 2546,
+    "percentage": 2.4351924587588374
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 103,
+    "total": 2546,
+    "percentage": 4.045561665357424
+  },
+  {
+    "language": "Desconhecida",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 64,
+    "total": 2546,
+    "percentage": 2.5137470542026707
+  },
+  {
+    "language": "Go",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 3642,
+    "total": 38834,
+    "percentage": 9.378379770304372
+  },
+  {
+    "language": "Go",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 12590,
+    "total": 38834,
+    "percentage": 32.420044291085134
+  },
+  {
+    "language": "Go",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 1360,
+    "total": 38834,
+    "percentage": 3.502085801102127
+  },
+  {
+    "language": "Go",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 4724,
+    "total": 38834,
+    "percentage": 12.1645980326518
+  },
+  {
+    "language": "Go",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 11025,
+    "total": 38834,
+    "percentage": 28.39007055672864
+  },
+  {
+    "language": "Go",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 646,
+    "total": 38834,
+    "percentage": 1.6634907555235103
+  },
+  {
+    "language": "Go",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 378,
+    "total": 38834,
+    "percentage": 0.9733738476592676
+  },
+  {
+    "language": "Go",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 698,
+    "total": 38834,
+    "percentage": 1.7973940361538858
+  },
+  {
+    "language": "Go",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 98,
+    "total": 38834,
+    "percentage": 0.2523561827264768
+  },
+  {
+    "language": "Go",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 93,
+    "total": 38834,
+    "percentage": 0.2394808672812484
+  },
+  {
+    "language": "Go",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 99,
+    "total": 38834,
+    "percentage": 0.25493124581552246
+  },
+  {
+    "language": "Go",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 16,
+    "total": 38834,
+    "percentage": 0.04120100942473091
+  },
+  {
+    "language": "Go",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 160,
+    "total": 38834,
+    "percentage": 0.41201009424730906
+  },
+  {
+    "language": "Go",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 291,
+    "total": 38834,
+    "percentage": 0.7493433589122933
+  },
+  {
+    "language": "Go",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 47,
+    "total": 38834,
+    "percentage": 0.12102796518514704
+  },
+  {
+    "language": "Go",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 637,
+    "total": 38834,
+    "percentage": 1.6403151877220992
+  },
+  {
+    "language": "Go",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 2133,
+    "total": 38834,
+    "percentage": 5.492609568934439
+  },
+  {
+    "language": "Go",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 197,
+    "total": 38834,
+    "percentage": 0.5072874285419993
+  },
+  {
+    "language": "Java",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 511,
+    "total": 10853,
+    "percentage": 4.708375564360085
+  },
+  {
+    "language": "Java",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 2427,
+    "total": 10853,
+    "percentage": 22.362480420160324
+  },
+  {
+    "language": "Java",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 384,
+    "total": 10853,
+    "percentage": 3.5381922049202985
+  },
+  {
+    "language": "Java",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 1410,
+    "total": 10853,
+    "percentage": 12.99179950244172
+  },
+  {
+    "language": "Java",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 2797,
+    "total": 10853,
+    "percentage": 25.771676034276236
+  },
+  {
+    "language": "Java",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 388,
+    "total": 10853,
+    "percentage": 3.5750483737215517
+  },
+  {
+    "language": "Java",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 168,
+    "total": 10853,
+    "percentage": 1.5479590896526305
+  },
+  {
+    "language": "Java",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 95,
+    "total": 10853,
+    "percentage": 0.8753340090297613
+  },
+  {
+    "language": "Java",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 17,
+    "total": 10853,
+    "percentage": 0.15663871740532573
+  },
+  {
+    "language": "Java",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 5,
+    "total": 10853,
+    "percentage": 0.046070211001566386
+  },
+  {
+    "language": "Java",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 5,
+    "total": 10853,
+    "percentage": 0.046070211001566386
+  },
+  {
+    "language": "Java",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 1,
+    "total": 10853,
+    "percentage": 0.009214042200313277
+  },
+  {
+    "language": "Java",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 47,
+    "total": 10853,
+    "percentage": 0.433059983414724
+  },
+  {
+    "language": "Java",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 149,
+    "total": 10853,
+    "percentage": 1.3728922878466783
+  },
+  {
+    "language": "Java",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 1,
+    "total": 10853,
+    "percentage": 0.009214042200313277
+  },
+  {
+    "language": "Java",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 315,
+    "total": 10853,
+    "percentage": 2.9024232930986824
+  },
+  {
+    "language": "Java",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 2051,
+    "total": 10853,
+    "percentage": 18.898000552842532
+  },
+  {
+    "language": "Java",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 82,
+    "total": 10853,
+    "percentage": 0.7555514604256888
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 1235,
+    "total": 12566,
+    "percentage": 9.82810759191469
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 3907,
+    "total": 12566,
+    "percentage": 31.091835110615946
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 637,
+    "total": 12566,
+    "percentage": 5.069234442145472
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 1049,
+    "total": 12566,
+    "percentage": 8.347922966735636
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 2041,
+    "total": 12566,
+    "percentage": 16.242240967690595
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 337,
+    "total": 12566,
+    "percentage": 2.6818398854050614
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 150,
+    "total": 12566,
+    "percentage": 1.1936972783702053
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 269,
+    "total": 12566,
+    "percentage": 2.1406971192105684
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 66,
+    "total": 12566,
+    "percentage": 0.5252268024828903
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 129,
+    "total": 12566,
+    "percentage": 1.0265796593983765
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 170,
+    "total": 12566,
+    "percentage": 1.3528569154862327
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 9,
+    "total": 12566,
+    "percentage": 0.07162183670221232
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 35,
+    "total": 12566,
+    "percentage": 0.2785293649530479
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 104,
+    "total": 12566,
+    "percentage": 0.8276301130033423
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 20,
+    "total": 12566,
+    "percentage": 0.15915963711602737
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 428,
+    "total": 12566,
+    "percentage": 3.406016234282986
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 1857,
+    "total": 12566,
+    "percentage": 14.777972306223141
+  },
+  {
+    "language": "JavaScript",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 123,
+    "total": 12566,
+    "percentage": 0.9788317682635683
+  },
+  {
+    "language": "Outras",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 3679,
+    "total": 53772,
+    "percentage": 6.841850777356245
+  },
+  {
+    "language": "Outras",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 15291,
+    "total": 53772,
+    "percentage": 28.436732872126758
+  },
+  {
+    "language": "Outras",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 2084,
+    "total": 53772,
+    "percentage": 3.87562300081827
+  },
+  {
+    "language": "Outras",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 3526,
+    "total": 53772,
+    "percentage": 6.5573160752808155
+  },
+  {
+    "language": "Outras",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 6748,
+    "total": 53772,
+    "percentage": 12.54928215428104
+  },
+  {
+    "language": "Outras",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 1231,
+    "total": 53772,
+    "percentage": 2.2892955441493714
+  },
+  {
+    "language": "Outras",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 315,
+    "total": 53772,
+    "percentage": 0.585806739567061
+  },
+  {
+    "language": "Outras",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 669,
+    "total": 53772,
+    "percentage": 1.2441419326043295
+  },
+  {
+    "language": "Outras",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 72,
+    "total": 53772,
+    "percentage": 0.13389868332961394
+  },
+  {
+    "language": "Outras",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 118,
+    "total": 53772,
+    "percentage": 0.21944506434575617
+  },
+  {
+    "language": "Outras",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 410,
+    "total": 53772,
+    "percentage": 0.762478613404746
+  },
+  {
+    "language": "Outras",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 14,
+    "total": 53772,
+    "percentage": 0.026035855091869373
+  },
+  {
+    "language": "Outras",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 161,
+    "total": 53772,
+    "percentage": 0.2994123335564978
+  },
+  {
+    "language": "Outras",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 275,
+    "total": 53772,
+    "percentage": 0.5114185821617199
+  },
+  {
+    "language": "Outras",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 33,
+    "total": 53772,
+    "percentage": 0.061370229859406385
+  },
+  {
+    "language": "Outras",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 2431,
+    "total": 53772,
+    "percentage": 4.520940266309603
+  },
+  {
+    "language": "Outras",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 16172,
+    "total": 53772,
+    "percentage": 30.075132038979394
+  },
+  {
+    "language": "Outras",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 543,
+    "total": 53772,
+    "percentage": 1.009819236777505
+  },
+  {
+    "language": "PHP",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 369,
+    "total": 5908,
+    "percentage": 6.245768449559919
+  },
+  {
+    "language": "PHP",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 2288,
+    "total": 5908,
+    "percentage": 38.72714962762356
+  },
+  {
+    "language": "PHP",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 217,
+    "total": 5908,
+    "percentage": 3.6729857819905214
+  },
+  {
+    "language": "PHP",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 578,
+    "total": 5908,
+    "percentage": 9.78334461746784
+  },
+  {
+    "language": "PHP",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 1372,
+    "total": 5908,
+    "percentage": 23.222748815165875
+  },
+  {
+    "language": "PHP",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 172,
+    "total": 5908,
+    "percentage": 2.911306702775897
+  },
+  {
+    "language": "PHP",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 46,
+    "total": 5908,
+    "percentage": 0.7786052809749492
+  },
+  {
+    "language": "PHP",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 51,
+    "total": 5908,
+    "percentage": 0.8632362897765742
+  },
+  {
+    "language": "PHP",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 16,
+    "total": 5908,
+    "percentage": 0.2708192281651997
+  },
+  {
+    "language": "PHP",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 3,
+    "total": 5908,
+    "percentage": 0.05077860528097495
+  },
+  {
+    "language": "PHP",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 11,
+    "total": 5908,
+    "percentage": 0.18618821936357483
+  },
+  {
+    "language": "PHP",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 5,
+    "total": 5908,
+    "percentage": 0.08463100880162491
+  },
+  {
+    "language": "PHP",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 12,
+    "total": 5908,
+    "percentage": 0.2031144211238998
+  },
+  {
+    "language": "PHP",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 1,
+    "total": 5908,
+    "percentage": 0.016926201760324982
+  },
+  {
+    "language": "PHP",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 111,
+    "total": 5908,
+    "percentage": 1.878808395396073
+  },
+  {
+    "language": "PHP",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 631,
+    "total": 5908,
+    "percentage": 10.680433310765064
+  },
+  {
+    "language": "PHP",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 25,
+    "total": 5908,
+    "percentage": 0.4231550440081246
+  },
+  {
+    "language": "Python",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 6454,
+    "total": 63712,
+    "percentage": 10.129959819186338
+  },
+  {
+    "language": "Python",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 21486,
+    "total": 63712,
+    "percentage": 33.723631341034654
+  },
+  {
+    "language": "Python",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 3555,
+    "total": 63712,
+    "percentage": 5.579796584630839
+  },
+  {
+    "language": "Python",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 3366,
+    "total": 63712,
+    "percentage": 5.283149171270718
+  },
+  {
+    "language": "Python",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 7538,
+    "total": 63712,
+    "percentage": 11.83136614766449
+  },
+  {
+    "language": "Python",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 891,
+    "total": 63712,
+    "percentage": 1.3984806629834254
+  },
+  {
+    "language": "Python",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 817,
+    "total": 63712,
+    "percentage": 1.2823329984932195
+  },
+  {
+    "language": "Python",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 1038,
+    "total": 63712,
+    "percentage": 1.6292064289301857
+  },
+  {
+    "language": "Python",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 171,
+    "total": 63712,
+    "percentage": 0.2683952787543948
+  },
+  {
+    "language": "Python",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 1387,
+    "total": 63712,
+    "percentage": 2.1769839276745353
+  },
+  {
+    "language": "Python",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 1888,
+    "total": 63712,
+    "percentage": 2.9633350075339027
+  },
+  {
+    "language": "Python",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 406,
+    "total": 63712,
+    "percentage": 0.6372425916624812
+  },
+  {
+    "language": "Python",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 198,
+    "total": 63712,
+    "percentage": 0.31077348066298344
+  },
+  {
+    "language": "Python",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 352,
+    "total": 63712,
+    "percentage": 0.5524861878453039
+  },
+  {
+    "language": "Python",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 30,
+    "total": 63712,
+    "percentage": 0.04708689100954294
+  },
+  {
+    "language": "Python",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 2121,
+    "total": 63712,
+    "percentage": 3.329043194374686
+  },
+  {
+    "language": "Python",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 10872,
+    "total": 63712,
+    "percentage": 17.064289301858363
+  },
+  {
+    "language": "Python",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 1142,
+    "total": 63712,
+    "percentage": 1.7924409844299347
+  },
+  {
+    "language": "Rust",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 2637,
+    "total": 27410,
+    "percentage": 9.620576431959138
+  },
+  {
+    "language": "Rust",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 12421,
+    "total": 27410,
+    "percentage": 45.31557825611091
+  },
+  {
+    "language": "Rust",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 975,
+    "total": 27410,
+    "percentage": 3.5570959503830717
+  },
+  {
+    "language": "Rust",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 1711,
+    "total": 27410,
+    "percentage": 6.242247354979934
+  },
+  {
+    "language": "Rust",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 2821,
+    "total": 27410,
+    "percentage": 10.291864283108355
+  },
+  {
+    "language": "Rust",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 216,
+    "total": 27410,
+    "percentage": 0.7880335643925575
+  },
+  {
+    "language": "Rust",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 319,
+    "total": 27410,
+    "percentage": 1.163808828894564
+  },
+  {
+    "language": "Rust",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 391,
+    "total": 27410,
+    "percentage": 1.426486683692083
+  },
+  {
+    "language": "Rust",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 70,
+    "total": 27410,
+    "percentage": 0.2553812477198103
+  },
+  {
+    "language": "Rust",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 464,
+    "total": 27410,
+    "percentage": 1.6928128420284567
   },
   {
     "language": "Rust",
     "agent": "Devin",
     "outcome": "merged",
-    "count": 163,
-    "total": 3220,
-    "percentage": 5.062111801242236
+    "count": 1116,
+    "total": 27410,
+    "percentage": 4.071506749361546
   },
   {
     "language": "Rust",
     "agent": "Devin",
     "outcome": "open",
-    "count": 5,
-    "total": 3220,
-    "percentage": 0.15527950310559005
+    "count": 28,
+    "total": 27410,
+    "percentage": 0.10215249908792412
   },
   {
     "language": "Rust",
     "agent": "Jules",
     "outcome": "closed",
-    "count": 12,
-    "total": 3220,
-    "percentage": 0.37267080745341613
+    "count": 222,
+    "total": 27410,
+    "percentage": 0.8099233856256841
   },
   {
     "language": "Rust",
     "agent": "Jules",
     "outcome": "merged",
-    "count": 9,
-    "total": 3220,
-    "percentage": 0.27950310559006214
+    "count": 393,
+    "total": 27410,
+    "percentage": 1.433783290769792
   },
   {
-    "language": "TypeScript",
+    "language": "Rust",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 8,
+    "total": 27410,
+    "percentage": 0.029186428310835462
+  },
+  {
+    "language": "Rust",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 1058,
+    "total": 27410,
+    "percentage": 3.85990514410799
+  },
+  {
+    "language": "Rust",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 2353,
+    "total": 27410,
+    "percentage": 8.58445822692448
+  },
+  {
+    "language": "Rust",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 207,
+    "total": 27410,
+    "percentage": 0.7551988325428676
+  },
+  {
+    "language": "Shell",
     "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 539,
+    "total": 3609,
+    "percentage": 14.934885009697977
+  },
+  {
+    "language": "Shell",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 1409,
+    "total": 3609,
+    "percentage": 39.04128567470213
+  },
+  {
+    "language": "Shell",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 302,
+    "total": 3609,
+    "percentage": 8.367968966472707
+  },
+  {
+    "language": "Shell",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 226,
+    "total": 3609,
+    "percentage": 6.262122471598781
+  },
+  {
+    "language": "Shell",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 459,
+    "total": 3609,
+    "percentage": 12.718204488778055
+  },
+  {
+    "language": "Shell",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 56,
+    "total": 3609,
+    "percentage": 1.5516763646439458
+  },
+  {
+    "language": "Shell",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 10,
+    "total": 3609,
+    "percentage": 0.2770850651149903
+  },
+  {
+    "language": "Shell",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 12,
+    "total": 3609,
+    "percentage": 0.3325020781379884
+  },
+  {
+    "language": "Shell",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 20,
+    "total": 3609,
+    "percentage": 0.5541701302299806
+  },
+  {
+    "language": "Shell",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 1,
+    "total": 3609,
+    "percentage": 0.02770850651149903
+  },
+  {
+    "language": "Shell",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 6,
+    "total": 3609,
+    "percentage": 0.1662510390689942
+  },
+  {
+    "language": "Shell",
+    "agent": "Devin",
+    "outcome": "open",
+    "count": 1,
+    "total": 3609,
+    "percentage": 0.02770850651149903
+  },
+  {
+    "language": "Shell",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 13,
+    "total": 3609,
+    "percentage": 0.3602105846494874
+  },
+  {
+    "language": "Shell",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 57,
+    "total": 3609,
+    "percentage": 1.5793848711554448
+  },
+  {
+    "language": "Shell",
+    "agent": "Jules",
+    "outcome": "open",
+    "count": 2,
+    "total": 3609,
+    "percentage": 0.05541701302299806
+  },
+  {
+    "language": "Shell",
+    "agent": "Codex",
     "outcome": "closed",
     "count": 102,
-    "total": 13732,
-    "percentage": 0.7427905621905039
+    "total": 3609,
+    "percentage": 2.826267664172901
+  },
+  {
+    "language": "Shell",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 359,
+    "total": 3609,
+    "percentage": 9.947353837628151
+  },
+  {
+    "language": "Shell",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 35,
+    "total": 3609,
+    "percentage": 0.9697977279024661
+  },
+  {
+    "language": "Swift",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 504,
+    "total": 4332,
+    "percentage": 11.634349030470915
+  },
+  {
+    "language": "Swift",
+    "agent": "Claude Code",
+    "outcome": "merged",
+    "count": 1953,
+    "total": 4332,
+    "percentage": 45.08310249307479
+  },
+  {
+    "language": "Swift",
+    "agent": "Claude Code",
+    "outcome": "open",
+    "count": 320,
+    "total": 4332,
+    "percentage": 7.386888273314866
+  },
+  {
+    "language": "Swift",
+    "agent": "Copilot",
+    "outcome": "closed",
+    "count": 326,
+    "total": 4332,
+    "percentage": 7.5253924284395195
+  },
+  {
+    "language": "Swift",
+    "agent": "Copilot",
+    "outcome": "merged",
+    "count": 382,
+    "total": 4332,
+    "percentage": 8.818097876269622
+  },
+  {
+    "language": "Swift",
+    "agent": "Copilot",
+    "outcome": "open",
+    "count": 36,
+    "total": 4332,
+    "percentage": 0.8310249307479224
+  },
+  {
+    "language": "Swift",
+    "agent": "Cursor",
+    "outcome": "closed",
+    "count": 54,
+    "total": 4332,
+    "percentage": 1.2465373961218837
+  },
+  {
+    "language": "Swift",
+    "agent": "Cursor",
+    "outcome": "merged",
+    "count": 75,
+    "total": 4332,
+    "percentage": 1.7313019390581716
+  },
+  {
+    "language": "Swift",
+    "agent": "Cursor",
+    "outcome": "open",
+    "count": 6,
+    "total": 4332,
+    "percentage": 0.13850415512465375
+  },
+  {
+    "language": "Swift",
+    "agent": "Devin",
+    "outcome": "closed",
+    "count": 2,
+    "total": 4332,
+    "percentage": 0.046168051708217916
+  },
+  {
+    "language": "Swift",
+    "agent": "Devin",
+    "outcome": "merged",
+    "count": 6,
+    "total": 4332,
+    "percentage": 0.13850415512465375
+  },
+  {
+    "language": "Swift",
+    "agent": "Jules",
+    "outcome": "closed",
+    "count": 1,
+    "total": 4332,
+    "percentage": 0.023084025854108958
+  },
+  {
+    "language": "Swift",
+    "agent": "Jules",
+    "outcome": "merged",
+    "count": 5,
+    "total": 4332,
+    "percentage": 0.11542012927054478
+  },
+  {
+    "language": "Swift",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 166,
+    "total": 4332,
+    "percentage": 3.8319482917820866
+  },
+  {
+    "language": "Swift",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 439,
+    "total": 4332,
+    "percentage": 10.133887349953833
+  },
+  {
+    "language": "Swift",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 57,
+    "total": 4332,
+    "percentage": 1.3157894736842106
+  },
+  {
+    "language": "TypeScript",
+    "agent": "Claude Code",
+    "outcome": "closed",
+    "count": 12006,
+    "total": 102198,
+    "percentage": 11.747783713967005
   },
   {
     "language": "TypeScript",
     "agent": "Claude Code",
     "outcome": "merged",
-    "count": 347,
-    "total": 13732,
-    "percentage": 2.52694436353044
+    "count": 42235,
+    "total": 102198,
+    "percentage": 41.32664044306151
   },
   {
     "language": "TypeScript",
     "agent": "Claude Code",
     "outcome": "open",
-    "count": 48,
-    "total": 13732,
-    "percentage": 0.34954849985435477
-  },
-  {
-    "language": "TypeScript",
-    "agent": "Codex",
-    "outcome": "closed",
-    "count": 713,
-    "total": 13732,
-    "percentage": 5.192251674919896
-  },
-  {
-    "language": "TypeScript",
-    "agent": "Codex",
-    "outcome": "merged",
-    "count": 2016,
-    "total": 13732,
-    "percentage": 14.681036993882902
-  },
-  {
-    "language": "TypeScript",
-    "agent": "Codex",
-    "outcome": "open",
-    "count": 155,
-    "total": 13732,
-    "percentage": 1.1287503641130208
+    "count": 4544,
+    "total": 102198,
+    "percentage": 4.446270964206736
   },
   {
     "language": "TypeScript",
     "agent": "Copilot",
     "outcome": "closed",
-    "count": 2086,
-    "total": 13732,
-    "percentage": 15.190795222837169
+    "count": 7458,
+    "total": 102198,
+    "percentage": 7.297598778841073
   },
   {
     "language": "TypeScript",
     "agent": "Copilot",
     "outcome": "merged",
-    "count": 2180,
-    "total": 13732,
-    "percentage": 15.875327701718614
+    "count": 10551,
+    "total": 102198,
+    "percentage": 10.324076792109434
   },
   {
     "language": "TypeScript",
     "agent": "Copilot",
     "outcome": "open",
-    "count": 918,
-    "total": 13732,
-    "percentage": 6.685115059714536
+    "count": 1802,
+    "total": 102198,
+    "percentage": 1.7632438990978296
   },
   {
     "language": "TypeScript",
     "agent": "Cursor",
     "outcome": "closed",
-    "count": 472,
-    "total": 13732,
-    "percentage": 3.437226915234489
+    "count": 1734,
+    "total": 102198,
+    "percentage": 1.6967063934714965
   },
   {
     "language": "TypeScript",
     "agent": "Cursor",
     "outcome": "merged",
-    "count": 981,
-    "total": 13732,
-    "percentage": 7.143897465773376
+    "count": 3992,
+    "total": 102198,
+    "percentage": 3.9061429773576783
   },
   {
     "language": "TypeScript",
     "agent": "Cursor",
     "outcome": "open",
-    "count": 201,
-    "total": 13732,
-    "percentage": 1.4637343431401106
+    "count": 661,
+    "total": 102198,
+    "percentage": 0.6467836943971507
   },
   {
     "language": "TypeScript",
     "agent": "Devin",
     "outcome": "closed",
-    "count": 1341,
-    "total": 13732,
-    "percentage": 9.765511214681037
+    "count": 1813,
+    "total": 102198,
+    "percentage": 1.774007319125619
   },
   {
     "language": "TypeScript",
     "agent": "Devin",
     "outcome": "merged",
-    "count": 1998,
-    "total": 13732,
-    "percentage": 14.549956306437517
+    "count": 2852,
+    "total": 102198,
+    "percentage": 2.7906612653867984
   },
   {
     "language": "TypeScript",
     "agent": "Devin",
     "outcome": "open",
-    "count": 85,
-    "total": 13732,
-    "percentage": 0.6189921351587533
+    "count": 94,
+    "total": 102198,
+    "percentage": 0.09197831660110765
   },
   {
     "language": "TypeScript",
     "agent": "Jules",
     "outcome": "closed",
-    "count": 34,
-    "total": 13732,
-    "percentage": 0.24759685406350132
+    "count": 194,
+    "total": 102198,
+    "percentage": 0.18982758958100943
   },
   {
     "language": "TypeScript",
     "agent": "Jules",
     "outcome": "merged",
-    "count": 43,
-    "total": 13732,
-    "percentage": 0.3131371977861928
+    "count": 296,
+    "total": 102198,
+    "percentage": 0.28963384802050923
   },
   {
     "language": "TypeScript",
     "agent": "Jules",
     "outcome": "open",
-    "count": 12,
-    "total": 13732,
-    "percentage": 0.08738712496358869
+    "count": 39,
+    "total": 102198,
+    "percentage": 0.03816121646216169
+  },
+  {
+    "language": "TypeScript",
+    "agent": "Codex",
+    "outcome": "closed",
+    "count": 3548,
+    "total": 102198,
+    "percentage": 3.4716922053269146
+  },
+  {
+    "language": "TypeScript",
+    "agent": "Codex",
+    "outcome": "merged",
+    "count": 7312,
+    "total": 102198,
+    "percentage": 7.154738840290417
+  },
+  {
+    "language": "TypeScript",
+    "agent": "Codex",
+    "outcome": "open",
+    "count": 1067,
+    "total": 102198,
+    "percentage": 1.0440517426955518
   }
 ]

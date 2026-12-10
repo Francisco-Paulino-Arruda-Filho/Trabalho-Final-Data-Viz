@@ -1,0 +1,184 @@
+{
+  "coverage_venn": [
+    {
+      "recorte": "Universo total (all_*)",
+      "total_claude": 1567100,
+      "filtro_antigo": 63690,
+      "cob_antigo_pct": 4.06,
+      "filtro_generated": 1533625,
+      "cob_generated_pct": 97.86,
+      "uniao": 1558134,
+      "cob_uniao_pct": 99.43,
+      "so_coauth": 24509,
+      "ambos": 39181,
+      "ganho_liquido": 1494444,
+      "outros": 8966,
+      "fator_ganho": 24.46
+    },
+    {
+      "recorte": "Universo mar–set/2025",
+      "total_claude": 136309,
+      "filtro_antigo": 9985,
+      "cob_antigo_pct": 7.33,
+      "filtro_generated": 135099,
+      "cob_generated_pct": 99.11,
+      "uniao": 135702,
+      "cob_uniao_pct": 99.55,
+      "so_coauth": 603,
+      "ambos": 9382,
+      "ganho_liquido": 125717,
+      "outros": 607,
+      "fator_ganho": 13.59
+    },
+    {
+      "recorte": "Curado (≥100★)",
+      "total_claude": 172597,
+      "filtro_antigo": 8767,
+      "cob_antigo_pct": 5.08,
+      "filtro_generated": 167783,
+      "cob_generated_pct": 97.21,
+      "uniao": 171858,
+      "cob_uniao_pct": 99.57,
+      "so_coauth": 4075,
+      "ambos": 4692,
+      "ganho_liquido": 163091,
+      "outros": 739,
+      "fator_ganho": 19.6
+    }
+  ],
+  "universe_share": {
+    "total_universo": 7685281,
+    "claude_atual": 1567100,
+    "share_atual_pct": 20.39,
+    "claude_antigo": 63690,
+    "share_antigo_pct": 1.03
+  },
+  "monthly_signals": [
+    {
+      "month": "2025-02",
+      "so_coauth": 0,
+      "ambos": 38,
+      "ganho_liquido": 154,
+      "outros": 2,
+      "total": 194
+    },
+    {
+      "month": "2025-03",
+      "so_coauth": 3,
+      "ambos": 160,
+      "ganho_liquido": 938,
+      "outros": 15,
+      "total": 1116
+    },
+    {
+      "month": "2025-04",
+      "so_coauth": 7,
+      "ambos": 26,
+      "ganho_liquido": 1177,
+      "outros": 5,
+      "total": 1215
+    },
+    {
+      "month": "2025-05",
+      "so_coauth": 21,
+      "ambos": 242,
+      "ganho_liquido": 4550,
+      "outros": 10,
+      "total": 4823
+    },
+    {
+      "month": "2025-06",
+      "so_coauth": 52,
+      "ambos": 1018,
+      "ganho_liquido": 21670,
+      "outros": 67,
+      "total": 22807
+    },
+    {
+      "month": "2025-07",
+      "so_coauth": 100,
+      "ambos": 2394,
+      "ganho_liquido": 33237,
+      "outros": 118,
+      "total": 35849
+    },
+    {
+      "month": "2025-08",
+      "so_coauth": 159,
+      "ambos": 3097,
+      "ganho_liquido": 35137,
+      "outros": 183,
+      "total": 38576
+    },
+    {
+      "month": "2025-09",
+      "so_coauth": 261,
+      "ambos": 2445,
+      "ganho_liquido": 29008,
+      "outros": 209,
+      "total": 31923
+    },
+    {
+      "month": "2025-10",
+      "so_coauth": 389,
+      "ambos": 7204,
+      "ganho_liquido": 55863,
+      "outros": 248,
+      "total": 63704
+    },
+    {
+      "month": "2025-11",
+      "so_coauth": 445,
+      "ambos": 8122,
+      "ganho_liquido": 51194,
+      "outros": 424,
+      "total": 60185
+    },
+    {
+      "month": "2025-12",
+      "so_coauth": 384,
+      "ambos": 4783,
+      "ganho_liquido": 92711,
+      "outros": 809,
+      "total": 98687
+    },
+    {
+      "month": "2026-01",
+      "so_coauth": 4037,
+      "ambos": 3241,
+      "ganho_liquido": 173053,
+      "outros": 1180,
+      "total": 181511
+    },
+    {
+      "month": "2026-02",
+      "so_coauth": 6955,
+      "ambos": 2494,
+      "ganho_liquido": 341482,
+      "outros": 1787,
+      "total": 352718
+    },
+    {
+      "month": "2026-03",
+      "so_coauth": 11696,
+      "ambos": 3917,
+      "ganho_liquido": 654270,
+      "outros": 3909,
+      "total": 673792
+    }
+  ],
+  "curated_bias": [
+    {
+      "grupo": "Somente ampliado",
+      "prs": 163830,
+      "merge_rate_pct": 72.07,
+      "med_merge_h": 0.928
+    },
+    {
+      "grupo": "Sinal antigo (Co-Authored-By)",
+      "prs": 8767,
+      "merge_rate_pct": 65.68,
+      "med_merge_h": 3.374
+    }
+  ]
+}

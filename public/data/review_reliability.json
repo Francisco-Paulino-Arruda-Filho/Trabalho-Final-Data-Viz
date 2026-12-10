@@ -1,0 +1,406 @@
+{
+  "states": [
+    {
+      "agent": "Claude Code",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 90332,
+      "pct": 64.43
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 42674,
+      "pct": 30.44
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 5179,
+      "pct": 3.69
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 2008,
+      "pct": 1.43
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 52467,
+      "pct": 45.58
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 50371,
+      "pct": 43.76
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 11039,
+      "pct": 9.59
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 1239,
+      "pct": 1.08
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 3052,
+      "pct": 54.05
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 2327,
+      "pct": 41.21
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 138,
+      "pct": 2.44
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 130,
+      "pct": 2.3
+    },
+    {
+      "agent": "Devin",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 4968,
+      "pct": 50.9
+    },
+    {
+      "agent": "Devin",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 3959,
+      "pct": 40.56
+    },
+    {
+      "agent": "Devin",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 732,
+      "pct": 7.5
+    },
+    {
+      "agent": "Devin",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 101,
+      "pct": 1.03
+    },
+    {
+      "agent": "Jules",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 571,
+      "pct": 45.21
+    },
+    {
+      "agent": "Jules",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 555,
+      "pct": 43.94
+    },
+    {
+      "agent": "Jules",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 101,
+      "pct": 8.0
+    },
+    {
+      "agent": "Jules",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 36,
+      "pct": 2.85
+    },
+    {
+      "agent": "Codex",
+      "user_type": "User",
+      "state": "COMMENTED",
+      "reviews": 12922,
+      "pct": 68.91
+    },
+    {
+      "agent": "Codex",
+      "user_type": "User",
+      "state": "APPROVED",
+      "reviews": 5047,
+      "pct": 26.91
+    },
+    {
+      "agent": "Codex",
+      "user_type": "User",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 544,
+      "pct": 2.9
+    },
+    {
+      "agent": "Codex",
+      "user_type": "User",
+      "state": "DISMISSED",
+      "reviews": 240,
+      "pct": 1.28
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 115730,
+      "pct": 93.6
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "Bot",
+      "state": "APPROVED",
+      "reviews": 3897,
+      "pct": 3.15
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 3283,
+      "pct": 2.66
+    },
+    {
+      "agent": "Claude Code",
+      "user_type": "Bot",
+      "state": "DISMISSED",
+      "reviews": 727,
+      "pct": 0.59
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 84596,
+      "pct": 99.38
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "Bot",
+      "state": "APPROVED",
+      "reviews": 391,
+      "pct": 0.46
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 101,
+      "pct": 0.12
+    },
+    {
+      "agent": "Copilot",
+      "user_type": "Bot",
+      "state": "DISMISSED",
+      "reviews": 32,
+      "pct": 0.04
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 8786,
+      "pct": 97.73
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "Bot",
+      "state": "APPROVED",
+      "reviews": 115,
+      "pct": 1.28
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 70,
+      "pct": 0.78
+    },
+    {
+      "agent": "Cursor",
+      "user_type": "Bot",
+      "state": "DISMISSED",
+      "reviews": 19,
+      "pct": 0.21
+    },
+    {
+      "agent": "Devin",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 5111,
+      "pct": 97.28
+    },
+    {
+      "agent": "Devin",
+      "user_type": "Bot",
+      "state": "APPROVED",
+      "reviews": 85,
+      "pct": 1.62
+    },
+    {
+      "agent": "Devin",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 46,
+      "pct": 0.88
+    },
+    {
+      "agent": "Devin",
+      "user_type": "Bot",
+      "state": "DISMISSED",
+      "reviews": 12,
+      "pct": 0.23
+    },
+    {
+      "agent": "Jules",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 1172,
+      "pct": 99.83
+    },
+    {
+      "agent": "Jules",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 2,
+      "pct": 0.17
+    },
+    {
+      "agent": "Codex",
+      "user_type": "Bot",
+      "state": "COMMENTED",
+      "reviews": 26079,
+      "pct": 97.19
+    },
+    {
+      "agent": "Codex",
+      "user_type": "Bot",
+      "state": "APPROVED",
+      "reviews": 380,
+      "pct": 1.42
+    },
+    {
+      "agent": "Codex",
+      "user_type": "Bot",
+      "state": "CHANGES_REQUESTED",
+      "reviews": 227,
+      "pct": 0.85
+    },
+    {
+      "agent": "Codex",
+      "user_type": "Bot",
+      "state": "DISMISSED",
+      "reviews": 146,
+      "pct": 0.54
+    }
+  ],
+  "reliability": [
+    {
+      "agent": "Codex",
+      "prs": 62731,
+      "merge_rate_all": 75.22,
+      "pct_zero_human_rev": 89.0,
+      "pct_with_human_rev": 11.0,
+      "avg_human_rev": 0.3,
+      "avg_bot_rev": 0.43,
+      "merge_sem_rev": 74.81,
+      "merge_com_rev": 78.51,
+      "pct_cr_entre_revisados": 6.8,
+      "pct_app_entre_revisados": 63.13
+    },
+    {
+      "agent": "Claude Code",
+      "prs": 172597,
+      "merge_rate_all": 71.75,
+      "pct_zero_human_rev": 73.02,
+      "pct_with_human_rev": 26.98,
+      "avg_human_rev": 0.81,
+      "avg_bot_rev": 0.72,
+      "merge_sem_rev": 68.08,
+      "merge_com_rev": 81.69,
+      "pct_cr_entre_revisados": 8.52,
+      "pct_app_entre_revisados": 75.57
+    },
+    {
+      "agent": "Copilot",
+      "prs": 98384,
+      "merge_rate_all": 60.59,
+      "pct_zero_human_rev": 57.54,
+      "pct_with_human_rev": 42.46,
+      "avg_human_rev": 1.17,
+      "avg_bot_rev": 0.87,
+      "merge_sem_rev": 43.0,
+      "merge_com_rev": 84.43,
+      "pct_cr_entre_revisados": 15.31,
+      "pct_app_entre_revisados": 80.37
+    },
+    {
+      "agent": "Jules",
+      "prs": 3457,
+      "merge_rate_all": 59.99,
+      "pct_zero_human_rev": 80.21,
+      "pct_with_human_rev": 19.79,
+      "avg_human_rev": 0.37,
+      "avg_bot_rev": 0.34,
+      "merge_sem_rev": 53.73,
+      "merge_com_rev": 85.38,
+      "pct_cr_entre_revisados": 12.72,
+      "pct_app_entre_revisados": 72.22
+    },
+    {
+      "agent": "Devin",
+      "prs": 11219,
+      "merge_rate_all": 58.76,
+      "pct_zero_human_rev": 59.15,
+      "pct_with_human_rev": 40.85,
+      "avg_human_rev": 0.87,
+      "avg_bot_rev": 0.47,
+      "merge_sem_rev": 38.47,
+      "merge_com_rev": 88.13,
+      "pct_cr_entre_revisados": 11.78,
+      "pct_app_entre_revisados": 87.13
+    },
+    {
+      "agent": "Cursor",
+      "prs": 12908,
+      "merge_rate_all": 57.91,
+      "pct_zero_human_rev": 80.33,
+      "pct_with_human_rev": 19.67,
+      "avg_human_rev": 0.44,
+      "avg_bot_rev": 0.7,
+      "merge_sem_rev": 51.19,
+      "merge_com_rev": 85.35,
+      "pct_cr_entre_revisados": 4.73,
+      "pct_app_entre_revisados": 76.68
+    }
+  ]
+}

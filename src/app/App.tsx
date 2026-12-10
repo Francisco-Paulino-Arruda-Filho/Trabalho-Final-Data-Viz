@@ -35,11 +35,10 @@ import type {
   HourlyActivityRow,
 } from "@/lib/types"
 
-import { fmtInt } from "@/lib/vegaHelpers"
+import { fmtDate, fmtInt } from "@/lib/vegaHelpers"
 
 import "@/styles/App.css"
 import ComparisonBar from "@/components/ComparisonBar"
-import DetectionRatioChart from "@/components/charts/DetectionRatioChart"
 
 // Os arquivos JSON ficam em public/data/
 const BASE = `${import.meta.env.BASE_URL}data/`
@@ -151,7 +150,11 @@ export default function App() {
             why="Linhas permitem comparar tendências temporais entre os agentes. A alternância entre volume, escala logarítmica e participação ajuda a observar agentes com volumes menores."
             reactsTo={["agente", "período"]}
           >
-            <MonthlyChart data={monthly.data!} />
+            <MonthlyChart
+              data={monthly.data!}
+              dateMin={meta.data!.date_min}
+              dateMax={meta.data!.date_max}
+            />
           </ChartCard>
 
           {/* NOVA VISUALIZAÇÃO: DIA DA SEMANA X HORA */}
@@ -320,11 +323,14 @@ export default function App() {
 
         {/* Rodapé */}
         <footer className="page-foot">
-          Fonte: AIDev (Li, Zhang e Hassan, 2026), subconjunto AIDev-pop. Dados de 24/12/2024 a
-          24/10/2025; os meses de borda estão incompletos.
+          Fonte: AIDev (Li, Zhang e Hassan, 2026), subconjunto AIDev-pop (repositórios ≥ 100
+          estrelas). Dados de {fmtDate(meta.data!.date_min)} a {fmtDate(meta.data!.date_max)}; meses
+          de borda incompletos são marcados no gráfico mensal.
           <br />
           As visualizações de atividade temporal utilizam os filtros de período. Os agregados por
           repositório representam o intervalo completo dos dados e não são recalculados por período.
+          A auditoria de cobertura do Claude Code refere-se ao recorte histórico do AIDev v4
+          (mar–set/2025), separado deste snapshot.
         </footer>
       </main>
     </FilterProvider>

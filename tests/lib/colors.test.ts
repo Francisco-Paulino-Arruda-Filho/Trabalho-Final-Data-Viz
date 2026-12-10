@@ -37,6 +37,17 @@ describe("agentes", () => {
       expect(agentColorScale.range[i]).toBe(AGENT_COLORS[d])
     })
   })
+
+  it("DASH-007: AGENT_COLORS segue a paleta oficial unificada com o guia", () => {
+    expect(AGENT_COLORS).toEqual({
+      "Claude Code": "#8C6D00",
+      Codex: "#0072B2",
+      Copilot: "#D55E00",
+      Cursor: "#009E73",
+      Devin: "#6B5B95",
+      Jules: "#CC79A7",
+    })
+  })
 })
 
 describe("desfechos", () => {

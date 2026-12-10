@@ -63,7 +63,7 @@ export interface Repo {
   n_pr: number
   n_merged: number
   n_closed: number
-  median_ttm_h: number
+  median_ttm_h: number | null
   pct_human_review: number // 0..1
   main_agent: string
 }
@@ -89,6 +89,8 @@ export interface NetworkData {
 export interface Meta {
   total_prs: number
   total_repositories: number
+  universe_total_prs?: number
+  universe_total_repositories?: number
   date_min: string
   date_max: string
 }

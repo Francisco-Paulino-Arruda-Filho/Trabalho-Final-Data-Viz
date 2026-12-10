@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "total_prs": 361296,
+    "multi_prs": 31724,
+    "multi_pct": 8.78,
+    "max_agents": 4
+  },
+  "distribution": [
+    {
+      "n_agents": 1,
+      "prs": 329572,
+      "pct": 91.22
+    },
+    {
+      "n_agents": 2,
+      "prs": 29890,
+      "pct": 8.27
+    },
+    {
+      "n_agents": 3,
+      "prs": 1746,
+      "pct": 0.48
+    },
+    {
+      "n_agents": 4,
+      "prs": 88,
+      "pct": 0.02
+    }
+  ],
+  "top_teams": [
+    {
+      "n_agents": 2,
+      "team": "Claude Code + Copilot",
+      "prs": 13572,
+      "pct_multi": 42.78
+    },
+    {
+      "n_agents": 2,
+      "team": "Claude Code + Codex",
+      "prs": 5593,
+      "pct_multi": 17.63
+    },
+    {
+      "n_agents": 2,
+      "team": "Copilot + Codex",
+      "prs": 3858,
+      "pct_multi": 12.16
+    },
+    {
+      "n_agents": 2,
+      "team": "Claude Code + Cursor",
+      "prs": 2449,
+      "pct_multi": 7.72
+    },
+    {
+      "n_agents": 2,
+      "team": "Claude Code + Devin",
+      "prs": 1469,
+      "pct_multi": 4.63
+    },
+    {
+      "n_agents": 2,
+      "team": "Copilot + Cursor",
+      "prs": 891,
+      "pct_multi": 2.81
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Copilot + Cursor",
+      "prs": 698,
+      "pct_multi": 2.2
+    },
+    {
+      "n_agents": 2,
+      "team": "Cursor + Codex",
+      "prs": 619,
+      "pct_multi": 1.95
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Copilot + Codex",
+      "prs": 459,
+      "pct_multi": 1.45
+    },
+    {
+      "n_agents": 2,
+      "team": "Copilot + Devin",
+      "prs": 440,
+      "pct_multi": 1.39
+    },
+    {
+      "n_agents": 2,
+      "team": "Devin + Codex",
+      "prs": 386,
+      "pct_multi": 1.22
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Cursor + Codex",
+      "prs": 239,
+      "pct_multi": 0.75
+    },
+    {
+      "n_agents": 2,
+      "team": "Jules + Codex",
+      "prs": 208,
+      "pct_multi": 0.66
+    },
+    {
+      "n_agents": 2,
+      "team": "Copilot + Jules",
+      "prs": 183,
+      "pct_multi": 0.58
+    },
+    {
+      "n_agents": 2,
+      "team": "Cursor + Devin",
+      "prs": 136,
+      "pct_multi": 0.43
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Devin + Codex",
+      "prs": 106,
+      "pct_multi": 0.33
+    },
+    {
+      "n_agents": 2,
+      "team": "Claude Code + Jules",
+      "prs": 82,
+      "pct_multi": 0.26
+    },
+    {
+      "n_agents": 3,
+      "team": "Copilot + Cursor + Codex",
+      "prs": 76,
+      "pct_multi": 0.24
+    },
+    {
+      "n_agents": 4,
+      "team": "Claude Code + Cursor + Devin + Codex",
+      "prs": 62,
+      "pct_multi": 0.2
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Copilot + Devin",
+      "prs": 59,
+      "pct_multi": 0.19
+    },
+    {
+      "n_agents": 3,
+      "team": "Claude Code + Cursor + Devin",
+      "prs": 58,
+      "pct_multi": 0.18
+    },
+    {
+      "n_agents": 4,
+      "team": "Claude Code + Copilot + Cursor + Codex",
+      "prs": 22,
+      "pct_multi": 0.07
+    },
+    {
+      "n_agents": 3,
+      "team": "Copilot + Devin + Jules",
+      "prs": 17,
+      "pct_multi": 0.05
+    },
+    {
+      "n_agents": 3,
+      "team": "Cursor + Devin + Codex",
+      "prs": 7,
+      "pct_multi": 0.02
+    },
+    {
+      "n_agents": 3,
+      "team": "Copilot + Jules + Codex",
+      "prs": 6,
+      "pct_multi": 0.02
+    }
+  ],
+  "external_ai_bots": [
+    {
+      "bot": "coderabbitai[bot]",
+      "prs": 31002,
+      "pct_curado": 8.58
+    },
+    {
+      "bot": "greptile-apps[bot]",
+      "prs": 10666,
+      "pct_curado": 2.95
+    },
+    {
+      "bot": "gemini-code-assist[bot]",
+      "prs": 8939,
+      "pct_curado": 2.47
+    },
+    {
+      "bot": "cubic-dev-ai[bot]",
+      "prs": 4271,
+      "pct_curado": 1.18
+    }
+  ]
+}

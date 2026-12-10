@@ -14,7 +14,9 @@ BUILD_DIR := dist
 
 # Overridable defaults:
 #   make dev PORT=3000
+#   make visual ARGS="--preset mobile"
 BUN ?= bun
+ARGS ?=
 PORT ?= 5173
 BASE_PATH := /Trabalho-Final-Data-Viz/
 
@@ -97,10 +99,21 @@ test-watch:
 .PHONY: check
 check: format-check lint test build
 
-## visual: capture visual inspection screenshots (see specs/visual-inspection.md)
+## visual: capture a screenshot with its own Vite server; pass options via ARGS="..."
 .PHONY: visual
 visual:
-	$(BUN) run visual
+	$(BUN) run visual -- $(ARGS)
+
+## visual-dev: capture from the running `make dev` server (faster loop; same ARGS)
+.PHONY: visual-dev
+visual-dev:
+	@curl -sf -o /dev/null $(DEV_URL) || { echo "Dev server not reachable at $(DEV_URL). Run 'make dev' first."; exit 1; }
+	$(BUN) run visual -- --url $(DEV_URL) $(ARGS)
+
+## visual-help: list the screenshot options accepted in ARGS
+.PHONY: visual-help
+visual-help:
+	@$(BUN) scripts/visual.ts --help
 
 ## visual-matrix: capture the full visual inspection matrix
 .PHONY: visual-matrix

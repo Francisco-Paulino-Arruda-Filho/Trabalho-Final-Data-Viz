@@ -301,7 +301,7 @@ https://observablehq.com/@d3/disjoint-force-directed-graph
 Árvores: redes hierárquicas
 acíclicas.
 Cada nó-filho possui
-um único nó-pai 
+um único nó-pai
 apontando para ele.
 Exemplos: Estrutura
 hierárquica de uma empresa,
@@ -389,10 +389,10 @@ espaciais explícitas
 Itens são pontos, linhas ou curvas, superfícies 2D ou volumes
 3D
 São tipos de conjuntos
-de dados 
-essencialmente 
-espaciais e não 
-necessariamente 
+de dados
+essencialmente
+espaciais e não
+necessariamente
 possuem atributos
 
 ## Página 37
@@ -425,12 +425,12 @@ Cyclic
 
 ## Página 40
 
-Atributos Categóricos 
+Atributos Categóricos
 (ou Nominais)
 Não possuem ordem
 inerente.
 Exemplos: nomes de frutas,
-títulos de filmes, nomes de 
+títulos de filmes, nomes de
 cidades, etc.
 
 ## Página 41
@@ -444,7 +444,7 @@ grande).
 
 ## Página 42
 
-Atributos Ordenados: 
+Atributos Ordenados:
 Dados Quantitativos
 Dão suporte a comparações
 aritméticas.
