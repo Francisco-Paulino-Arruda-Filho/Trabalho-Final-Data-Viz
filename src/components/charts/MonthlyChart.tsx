@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState, useRef } from "react"
+import { useEffect, useMemo, useRef } from "react"
 
 import VegaChart from "@/components/VegaChart"
 
 import type { MonthlyRow } from "@/lib/types"
 
-import { agentColorScale } from "@/lib/colors"
+import { agentColorScale, HIGHLIGHT_COLOR } from "@/lib/colors"
 
 import { AGENT_FOCUS_PARAMS, agentFromClick, agentOpacity } from "@/lib/vegaHelpers"
 
-import { useFilters } from "@/context/FilterContext"
+import { useFilters, type MonthlyYMode } from "@/context/FilterContext"
 import { setHoveredAgent } from "@/context/hoverStore"
 import { MONTHLY_PARTIAL_NOTE } from "@/lib/chartNotes"
 import { prepareMonthlyRows } from "@/lib/monthlyChartData"
@@ -17,9 +17,7 @@ import { prepareMonthlyRows } from "@/lib/monthlyChartData"
 // 1. MODOS DE VISUALIZAÇÃO
 // ======================================================
 
-type Mode = "volume" | "log" | "share"
-
-const MODES: { id: Mode; label: string }[] = [
+export const MONTHLY_Y_MODES: { id: MonthlyYMode; label: string }[] = [
   { id: "volume", label: "Volume" },
   { id: "log", label: "Volume (log)" },
   { id: "share", label: "Participação (%)" },
@@ -45,11 +43,10 @@ export default function MonthlyChart({
   dateMin?: string
   dateMax?: string
 }) {
-  const { filters, focusAgents, toggleAgent, setRange, resetToken } = useFilters()
+  const { filters, focusAgents, toggleAgent, setRange, resetToken, yMode, setYMode } = useFilters()
 
   const { range } = filters
-
-  const [mode, setMode] = useState<Mode>("volume")
+  const mode = yMode
 
   // ====================================================
   // 4. PREPARAÇÃO DOS DADOS
@@ -184,8 +181,10 @@ export default function MonthlyChart({
 
                 mark: {
                   type: "rect",
-                  color: "#94a3b8",
-                  opacity: 0.2,
+                  color: HIGHLIGHT_COLOR,
+                  opacity: 0.16,
+                  stroke: HIGHLIGHT_COLOR,
+                  strokeWidth: 1,
                 },
 
                 encoding: {
@@ -271,17 +270,40 @@ export default function MonthlyChart({
 
   return (
     <div>
-      <div className="seg" role="group" aria-label="Modo do eixo vertical">
-        {MODES.map((m) => (
-          <button
-            key={m.id}
-            className={mode === m.id ? "on" : ""}
-            aria-pressed={mode === m.id}
-            onClick={() => setMode(m.id)}
-          >
-            {m.label}
-          </button>
-        ))}
+      <div
+        role="group"
+        aria-label="Modo do eixo vertical"
+        style={{
+          display: "inline-flex",
+          marginBottom: "10px",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          borderRadius: "10px",
+          overflow: "hidden",
+        }}
+      >
+        {MONTHLY_Y_MODES.map((m) => {
+          const active = mode === m.id
+          return (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setYMode(m.id)}
+              style={{
+                minHeight: "36px",
+                padding: "4px 14px",
+                border: 0,
+                background: active ? HIGHLIGHT_COLOR : "rgba(255, 255, 255, 0.06)",
+                color: active ? "#1B2340" : "#E8ECF4",
+                fontWeight: active ? 700 : 500,
+                fontSize: "13px",
+                cursor: "pointer",
+              }}
+            >
+              {m.label}
+            </button>
+          )
+        })}
       </div>
 
       <VegaChart
@@ -299,7 +321,9 @@ export default function MonthlyChart({
         }}
         onHover={handleAgentHover}
       />
-      <p className="note">{MONTHLY_PARTIAL_NOTE}</p>
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
+        {MONTHLY_PARTIAL_NOTE}
+      </p>
     </div>
   )
 }

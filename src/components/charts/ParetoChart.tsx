@@ -8,22 +8,27 @@ import { matchRepo, useFilters } from "@/context/FilterContext"
 const TOP_N = 25
 
 export default function ParetoChart({ data }: { data: Repo[] }) {
-  const { filters, toggleAgent, toggleRepo } = useFilters()
-  const { repo } = filters
+  const { focusFilters, toggleAgent, toggleRepo } = useFilters()
+  const { repo } = focusFilters
 
   const { rows, totalRepositories, totalPrs, topShare } = useMemo(() => {
-    const filtered = data.filter((row) => matchRepo(row, filters)).sort((a, b) => b.n_pr - a.n_pr)
+    const filtered = data
+      .filter((row) => matchRepo(row, focusFilters))
+      .sort((a, b) => b.n_pr - a.n_pr)
 
     const totalPrs = filtered.reduce((sum, row) => sum + row.n_pr, 0)
+    const topRows = filtered.slice(0, TOP_N)
+    const rows: Array<Repo & { rank: number; cumulative_share: number }> = []
     let cumulative = 0
-    const rows = filtered.slice(0, TOP_N).map((row, index) => {
+    for (let index = 0; index < topRows.length; index++) {
+      const row = topRows[index]
       cumulative += row.n_pr
-      return {
+      rows.push({
         ...row,
         rank: index + 1,
         cumulative_share: totalPrs > 0 ? cumulative / totalPrs : 0,
-      }
-    })
+      })
+    }
 
     return {
       rows,
@@ -31,7 +36,7 @@ export default function ParetoChart({ data }: { data: Repo[] }) {
       totalPrs,
       topShare: totalPrs > 0 ? cumulative / totalPrs : 0,
     }
-  }, [data, filters])
+  }, [data, focusFilters])
 
   const spec = useMemo(() => {
     const selectedOpacity = repo
@@ -87,9 +92,9 @@ export default function ParetoChart({ data }: { data: Repo[] }) {
         {
           mark: {
             type: "line",
-            color: "#b45309",
+            color: "#F2C14E",
             strokeWidth: 2.5,
-            point: { filled: true, size: 55 },
+            point: { filled: true, size: 55, fill: "#F2C14E" },
           },
           encoding: {
             x: {
@@ -136,10 +141,9 @@ export default function ParetoChart({ data }: { data: Repo[] }) {
           }
         }}
       />
-      <p className="note">
+      <p className="bi-chart-note">
         Exibindo os {rows.length} primeiros de {fmtInt(totalRepositories)} repositórios. Eles
-        concentram
-        {(topShare * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% dos{" "}
+        concentram {(topShare * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% dos{" "}
         {fmtInt(totalPrs)} PRs dos repositórios que atendem aos filtros. O período não altera este
         agregado.
       </p>

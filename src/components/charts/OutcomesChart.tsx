@@ -4,7 +4,14 @@ import VegaChart from "@/components/VegaChart"
 
 import type { OutcomeRow } from "@/lib/types"
 
-import { AGENTS, OUTCOMES, OUTCOME_COLORS, OUTCOME_LABEL_EXPR } from "@/lib/colors"
+import {
+  AGENTS,
+  HIGHLIGHT_COLOR,
+  NAVY_BG,
+  OUTCOMES,
+  OUTCOME_COLORS,
+  OUTCOME_LABEL_EXPR,
+} from "@/lib/colors"
 
 import { AGENT_FOCUS_PARAMS, agentFromClick, agentOpacity } from "@/lib/vegaHelpers"
 import { prepareOutcomeRows } from "@/lib/outcomeChart"
@@ -112,7 +119,7 @@ export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
           mark: {
             type: "bar",
             cursor: "pointer",
-            stroke: "#fff",
+            stroke: NAVY_BG,
             strokeWidth: 1,
           },
 
@@ -212,27 +219,57 @@ export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
 
   return (
     <div>
-      <div className="seg" role="group" aria-label="Escala das barras">
+      <div
+        role="group"
+        aria-label="Escala das barras"
+        style={{
+          display: "inline-flex",
+          marginBottom: "10px",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          borderRadius: "10px",
+          overflow: "hidden",
+        }}
+      >
         <button
-          className={mode === "percent" ? "on" : ""}
+          type="button"
           aria-pressed={mode === "percent"}
           onClick={() => setMode("percent")}
+          style={{
+            minHeight: "36px",
+            padding: "4px 14px",
+            border: 0,
+            background: mode === "percent" ? HIGHLIGHT_COLOR : "rgba(255, 255, 255, 0.06)",
+            color: mode === "percent" ? "#1B2340" : "#E8ECF4",
+            fontWeight: mode === "percent" ? 700 : 500,
+            fontSize: "13px",
+            cursor: "pointer",
+          }}
         >
           Proporção
         </button>
 
         <button
-          className={mode === "count" ? "on" : ""}
+          type="button"
           aria-pressed={mode === "count"}
           onClick={() => setMode("count")}
+          style={{
+            minHeight: "36px",
+            padding: "4px 14px",
+            border: 0,
+            background: mode === "count" ? HIGHLIGHT_COLOR : "rgba(255, 255, 255, 0.06)",
+            color: mode === "count" ? "#1B2340" : "#E8ECF4",
+            fontWeight: mode === "count" ? 700 : 500,
+            fontSize: "13px",
+            cursor: "pointer",
+          }}
         >
           Quantidade
         </button>
       </div>
 
-      <p className="note">
-        Proporções usam todos os PRs do agente como base, incluindo os abertos. A taxa de merge usa
-        apenas PRs resolvidos (integrados + fechados sem merge); PRs abertos ficam fora dessa taxa.
+      <p style={{ margin: "0 0 8px", fontSize: "13px", color: "#C9D1E2" }}>
+        Base: todos os PRs do agente, com abertos. A taxa de merge no tooltip considera apenas PRs
+        resolvidos (integrados ÷ integrados + fechados sem merge).
       </p>
 
       <VegaChart
@@ -249,7 +286,7 @@ export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
         onHover={handleAgentHover}
       />
 
-      <p className="note">
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
         Ordenado pela taxa de merge entre PRs resolvidos:{" "}
         {order
           .map((agent) => `${agent} ${((rates.get(agent) ?? 0) * 100).toFixed(0)}%`)

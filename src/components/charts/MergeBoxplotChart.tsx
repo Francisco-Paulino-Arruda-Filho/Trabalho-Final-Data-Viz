@@ -1,24 +1,20 @@
 import { useMemo } from "react"
 import VegaChart from "@/components/VegaChart"
 import type { MergeTimesData } from "@/lib/types"
-import { AGENTS, agentColorScale } from "@/lib/colors"
-import { agentFromClick } from "@/lib/vegaHelpers"
+import { AGENTS, agentColorScale, HIGHLIGHT_COLOR } from "@/lib/colors"
+import { AGENT_FOCUS_PARAMS, agentFromClick, agentOpacity } from "@/lib/vegaHelpers"
 import { useFilters } from "@/context/FilterContext"
+import { setHoveredAgent } from "@/context/hoverStore"
 
 export default function MergeBoxplotChart({ data }: { data: MergeTimesData }) {
-  const { filters, toggleAgent } = useFilters()
-  const { agents } = filters
-
-  const rows = useMemo(
-    () => data.summary.filter((row) => agents.length === 0 || agents.includes(row.agent)),
-    [data.summary, agents],
-  )
+  const { focusAgents, toggleAgent } = useFilters()
 
   const spec = useMemo(
     () => ({
       width: "container",
-      height: { step: 48 },
-      data: { values: rows },
+      height: { step: 44 },
+      data: { values: data.summary },
+      params: [...AGENT_FOCUS_PARAMS],
       encoding: {
         y: {
           field: "agent",
@@ -26,10 +22,11 @@ export default function MergeBoxplotChart({ data }: { data: MergeTimesData }) {
           sort: [...AGENTS],
           title: null,
         },
+        opacity: agentOpacity(),
       },
       layer: [
         {
-          mark: { type: "rule", color: "#64748b", strokeWidth: 1.5 },
+          mark: { type: "rule", color: "#AEB8CE", strokeWidth: 1.5 },
           encoding: {
             x: {
               field: "min",
@@ -46,7 +43,7 @@ export default function MergeBoxplotChart({ data }: { data: MergeTimesData }) {
           },
         },
         {
-          mark: { type: "bar", size: 24, cursor: "pointer" },
+          mark: { type: "bar", size: 22, cursor: "pointer" },
           encoding: {
             x: {
               field: "q1",
@@ -74,9 +71,9 @@ export default function MergeBoxplotChart({ data }: { data: MergeTimesData }) {
           mark: {
             type: "tick",
             orient: "vertical",
-            color: "#17202a",
-            thickness: 2.5,
-            size: 30,
+            color: HIGHLIGHT_COLOR,
+            thickness: 3,
+            size: 28,
           },
           encoding: {
             x: {
@@ -89,22 +86,23 @@ export default function MergeBoxplotChart({ data }: { data: MergeTimesData }) {
         },
       ],
     }),
-    [rows],
+    [data.summary],
   )
-
-  if (rows.length === 0) return <p className="empty">Nenhum agente atende à seleção atual.</p>
 
   return (
     <div>
       <VegaChart
         spec={spec}
+        signalValues={{ focusAgents }}
+        hoverSignal="hoverAgent"
         onClick={(datum, item) => {
           const agent = agentFromClick(datum, item)
           if (agent) toggleAgent(agent)
         }}
+        onHover={(datum, item) => setHoveredAgent(agentFromClick(datum, item))}
       />
-      <p className="note">
-        Caixa = intervalo entre Q1 e Q3; traço escuro = mediana; linha = mínimo a máximo. É um
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
+        Caixa = intervalo entre Q1 e Q3; traço amarelo = mediana; linha = mínimo a máximo. É um
         resumo tipo boxplot construído com os quantis agregados disponíveis; não apresenta pontos
         individuais de outliers.
       </p>
