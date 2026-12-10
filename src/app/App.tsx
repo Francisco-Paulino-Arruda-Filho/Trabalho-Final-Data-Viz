@@ -39,7 +39,6 @@ import { fmtInt } from "@/lib/vegaHelpers"
 
 import "@/styles/App.css"
 import ComparisonBar from "@/components/ComparisonBar"
-import DetectionRatioChart from "@/components/charts/DetectionRatioChart"
 
 // Os arquivos JSON ficam em public/data/
 const BASE = `${import.meta.env.BASE_URL}data/`
