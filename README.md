@@ -1,103 +1,151 @@
-# React + TypeScript + Vite
+# A fábrica de PRs — Trabalho Final de Visualização de Dados
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard interativo (React + Vega-Lite + D3) que compara pull requests abertos por agentes de código (Claude Code, Codex, Copilot, Cursor, Devin e Jules) a partir do dataset AIDev. A aplicação tem duas partes:
 
-Currently, two official plugins are available:
+- **Narrativa guiada (cenas 1 a 10):** cada cena responde a uma pergunta com um gráfico e passos de insight, navegáveis por clique, teclado, rolagem ou modo automático.
+- **Painel livre (cena 11 · "Sua vez"):** cartões coordenados com filtros globais de agente, período, linguagem e estrelas, além de uma gaveta com perguntas extras (P1–P17).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
 
-## React Compiler
+| Ferramenta                         | Para quê                                        | Obrigatória?                   |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------ |
+| [Bun](https://bun.com) 1.x         | instalar dependências, rodar, testar e compilar | sim                            |
+| Git                                | clonar o repositório                            | não (se você recebeu o `.zip`) |
+| GNU Make                           | atalhos do `Makefile`                           | não                            |
+| Python 3 + Jupyter (pandas, numpy) | regenerar os dados em `public/data/`            | não                            |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O projeto usa **somente o Bun** como runtime e gerenciador de pacotes. Não é preciso instalar Node.js, e os comandos usam `bun`/`bunx` no lugar de `npm`/`npx`.
 
-## Expanding the ESLint configuration
+### Instalando o Bun
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Linux e macOS** (no Linux é preciso ter o `unzip` instalado):
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+curl -fsSL https://bun.com/install | bash
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Feche e reabra o terminal (ou rode `source ~/.bashrc` / `source ~/.zshrc`) para que o comando `bun` fique disponível.
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x"
-import reactDom from "eslint-plugin-react-dom"
+**Windows** (PowerShell, Windows 10 versão 1809 ou mais recente):
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+powershell -c "irm bun.sh/install.ps1|iex"
 ```
 
-## Inspeção visual com Playwright
+Depois, abra um novo terminal.
 
-Instale as dependências com `bun install` e o Chromium com `bun run visual:install` (em Linux, o Playwright pode exigir dependências de sistema). Execute `bun run visual -- --help` para listar as opções. Sem `--url`, o comando inicia e encerra o Vite automaticamente em uma porta local livre.
+**Alternativas:** `brew install oven-sh/bun/bun` (macOS com Homebrew) ou `npm install -g bun` (se você já tiver Node.js).
 
-Pelo Makefile, as mesmas opções vão em `ARGS`. `make visual` sobe o próprio Vite; `make visual-dev` reaproveita o servidor do `make dev` (mais rápido para editar e capturar em sequência) e falha com aviso se ele não estiver no ar. `make visual-help` lista as opções.
+Confira a instalação:
 
-```sh
-make visual ARGS="--preset mobile --output visual-results/celular.png"
-make visual-dev ARGS="--compare-a 'Claude Code' --compare-b Codex --viewport-only"
+```bash
+bun --version   # deve imprimir 1.x.y
 ```
 
-```sh
-# Página inteira em três tamanhos, com e sem comparação e filtro de dominantes
-bun run visual:matrix
+## Como rodar
 
-# Capturas individuais
-bun run visual -- --preset mobile --output visual-results/celular.png
-bun run visual -- --width 1280 --height 800 --viewport-only --output visual-results/viewport.png
-bun run visual -- --compare-a 'Claude Code' --compare-b Codex --hide-dominant
+1. Entre na pasta do projeto (a pasta extraída do `.zip` ou o repositório clonado):
 
-# Reutilizar servidor existente (inclua o caminho base da aplicação)
-bun run visual -- --url http://127.0.0.1:5173/Trabalho-Final-Data-Viz/
+   ```bash
+   cd Trabalho-Final-Data-Viz
+   ```
 
-# Interagir com elementos e gráficos antes de capturar
-bun run visual -- --click 'summary' --wait 2000
-bun run visual -- --drag '100,300,300,300' --viewport-only
+2. Instale as dependências (cria a pasta `node_modules/`):
+
+   ```bash
+   bun install
+   ```
+
+3. Suba o servidor de desenvolvimento:
+
+   ```bash
+   bun run dev
+   ```
+
+4. Abra no navegador: **<http://localhost:5173/Trabalho-Final-Data-Viz/>**
+
+   O caminho `/Trabalho-Final-Data-Viz/` é obrigatório, porque a aplicação é publicada com esse prefixo no GitHub Pages. Abrir só `http://localhost:5173/` mostra uma página vazia.
+
+Para parar o servidor, use `Ctrl + C` no terminal.
+
+### Versão de produção
+
+```bash
+bun run build     # checa os tipos e gera a versão otimizada em dist/
+bun run preview   # serve dist/ em http://localhost:4173/Trabalho-Final-Data-Viz/
 ```
 
-Os presets são `mobile` (390×844), `tablet` (768×1024) e `desktop` (1440×900). `--width` e `--height` sobrescrevem as dimensões do preset. A matriz salva seis PNGs em `visual-results/`, pasta ignorada pelo Git. `--click` aceita seletores Playwright e pode ser repetido; `--drag` recebe coordenadas do viewport em pixels (`x1,y1,x2,y2`). As ações ocorrem na ordem informada, após os filtros nomeados; seletores devem identificar um único elemento. Para gráficos abaixo da dobra, use um seletor que os alcance antes de usar coordenadas, ou um viewport adequado. Capturas aguardam os dados e os gráficos, e retornam erro se interações, carregamento ou renderização falharem. A espera adicional é ajustável com `--wait` em milissegundos.
+## Outros comandos
+
+| Comando                                   | O que faz                                            |
+| ----------------------------------------- | ---------------------------------------------------- |
+| `bun run test`                            | roda os testes (Vitest) uma vez                      |
+| `bun run test:watch`                      | roda os testes a cada alteração                      |
+| `bun run lint`                            | analisa o código com o oxlint                        |
+| `bun run format` / `bun run format:check` | formata o código ou só verifica a formatação (oxfmt) |
+| `bun run build`                           | checagem de tipos (`tsc`) + build do Vite            |
+
+Com o GNU Make instalado, `make help` lista atalhos equivalentes. Por exemplo, `make dev` sobe o servidor e `make check` roda formatação, lint, testes e build sem alterar arquivos.
+
+## Estrutura
+
+```text
+src/
+  components/
+    story-charts/   gráficos D3 das cenas 1–10
+    charts/         gráficos Vega-Lite do painel (cena 11)
+    bi/             painel coordenado, cartões de pergunta e gaveta P1–P17
+    chrome/         barra superior, legenda, filtros e painel da "fábrica"
+  context/          estado de filtros e da narrativa
+  data/             roteiro das cenas e agregações dos dados
+  lib/              cores, locale pt-BR e utilitários
+public/data/        JSONs que a aplicação carrega (já gerados)
+data/               CSVs de entrada usados para gerar public/data/
+scripts/            notebooks de preparação dos dados e script de capturas
+tests/              testes Vitest (espelham src/)
+specs/              especificações de cada área do dashboard
+docs/               guia dos dados, esquema e imagens das visualizações
+```
+
+## Dados
+
+Os JSONs em `public/data/` já vêm prontos, e **não é preciso rodar nada em Python** para usar o dashboard. Eles são gerados a partir dos CSVs de `data/` pelos notebooks de `scripts/`:
+
+- `prepare_data.ipynb`
+- `prepare_detection.ipynb`
+- `prepare_extra_data.ipynb`
+
+Os notebooks precisam de Python 3 com Jupyter, pandas e numpy. Não edite os JSONs à mão: regenere-os pelos notebooks. Detalhes em `docs/GUIA_DADOS_E_INSIGHTS.md` e `docs/SCHEMA.md`.
+
+## Inspeção visual com Playwright (opcional)
+
+Para capturar telas automaticamente, instale o Chromium uma vez:
+
+```bash
+bun run visual:install
+```
+
+No Linux, o Playwright pode pedir dependências de sistema. Sem `--url`, o script sobe e encerra o Vite sozinho numa porta livre.
+
+```bash
+bun run visual -- --help                 # lista as opções
+bun run visual -- --story-suite          # capa, cenas 1–10 e painel BI em 1440×900
+bun run visual -- --width 1280 --height 720 --viewport-only --output visual-results/tela.png
+bun run visual -- --url http://127.0.0.1:5173/Trabalho-Final-Data-Viz/   # reaproveita o `bun run dev`
+```
+
+As imagens ficam em `visual-results/`. Os presets são `mobile` (390×844), `tablet` (768×1024) e `desktop` (1440×900).
+
+Outras opções:
+
+- `--click` aceita um seletor e pode ser repetido.
+- `--drag x1,y1,x2,y2` arrasta entre coordenadas do viewport.
+- `--wait` ajusta a espera em milissegundos.
+
+Pelo Makefile, as opções vão em `ARGS`, por exemplo `make visual ARGS="--preset mobile"`.
+
+## Solução de problemas
+
+- **`bun: command not found`:** reabra o terminal depois de instalar o Bun, ou adicione `~/.bun/bin` ao `PATH`.
+- **Página em branco no navegador:** confira se a URL termina em `/Trabalho-Final-Data-Viz/`.
+- **Porta 5173 ocupada:** rode `bun run dev -- --port 3000` e abra `http://localhost:3000/Trabalho-Final-Data-Viz/`.
