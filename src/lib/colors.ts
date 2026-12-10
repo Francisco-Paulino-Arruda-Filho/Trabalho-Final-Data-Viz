@@ -1,36 +1,63 @@
-/*
- * PALETA CENTRAL DO PROJETO
+/**
+ * Central color palette for the application.
  *
- * Todas as visualizações devem importar as cores deste arquivo.
- * Não definir cores individuais de agentes dentro dos componentes.
+ * All visualizations must import agent and theme colors from this module.
+ * Never hardcode individual agent colors inside chart components.
  */
 
 // ======================================================
-// 1. AGENTES
+// 1. AGENTS (approved brand palette on navy #232C45)
 // ======================================================
 
-export const AGENTS = ["Claude Code", "Codex", "Copilot", "Cursor", "Devin", "Jules"] as const
+export const AGENTS = ["Claude Code", "Codex", "Copilot", "Cursor", "Jules", "Devin"] as const
+
+export type AgentName = (typeof AGENTS)[number]
 
 export const AGENT_COLORS: Record<string, string> = {
-  "Claude Code": "#8C6D00",
-  Codex: "#0072B2",
-  Copilot: "#D55E00",
-  Cursor: "#009E73",
-  Devin: "#6B5B95",
-  Jules: "#CC79A7",
+  "Claude Code": "#D97757",
+  Codex: "#FFFFFF",
+  Copilot: "#964BF0",
+  Cursor: "#C14895",
+  Jules: "#509AF5",
+  Devin: "#31AF94",
 }
 
-// Escala oficial utilizada pelo Vega-Lite
+// Official Vega-Lite categorical color scale for agents
 export const agentColorScale = {
   domain: [...AGENTS],
   range: AGENTS.map((agent) => AGENT_COLORS[agent]),
 }
 
-// AIDev (cor do Claude Code) e busca ampliada, na comparação de cobertura.
-export const DETECTION_COLORS = [AGENT_COLORS["Claude Code"], "#64748B"]
+// Non-agent highlight, dark-navy chart surface, and warm cream page surface
+export const HIGHLIGHT_COLOR = "#F2C14E"
+export const NAVY_BG = "#232C45"
+export const CREAM_BG = "#FBF7EE"
+
+// Sequential scale (dark -> light) on navy cards for heatmaps and matrices
+export const NAVY_SEQUENTIAL_SCALE = [
+  "#2E3A5C",
+  "#3E5A85",
+  "#4F7FAE",
+  "#73A6CF",
+  "#A9CDE6",
+  "#DCEEF8",
+] as const
+
+// Review type palette on navy cards (none, bot_only, human, human_changes)
+export const REVIEW_NAVY_COLORS = ["#5D6C95", "#8F9BBD", "#CBD3E4", "#7C88A6"] as const
+
+// Outcome colors on navy cards (merged, closed, open)
+export const OUTCOME_NAVY_COLORS = {
+  merged: "#C9D1E2",
+  closed: "#7C87A3",
+  open: "#AEB8CE",
+} as const
+
+// AIDev (Claude Code brand color) vs external GitHub search coverage comparison
+export const DETECTION_COLORS = [AGENT_COLORS["Claude Code"], "#7C87A3"]
 
 // ======================================================
-// 2. DESFECHOS DOS PULL REQUESTS
+// 2. PULL REQUEST OUTCOMES
 // ======================================================
 
 export const OUTCOMES = ["merged", "closed", "open"] as const
@@ -47,17 +74,17 @@ export const OUTCOME_LABEL_EXPR =
   "'open':'Aberto'}[datum.label]"
 
 // ======================================================
-// 3. TIPOS DE REVISÃO
+// 3. REVIEW TYPES
 // ======================================================
 
 export const REVIEW_TYPES = ["none", "bot_only", "human", "human_changes", "unknown"] as const
 
 export const REVIEW_TYPE_COLORS: Record<string, string> = {
-  none: "#D9E2EC",
-  bot_only: "#64748B",
-  human: "#168B78",
-  human_changes: "#D97706",
-  unknown: "#9CA3AF",
+  none: "#5D6C95",
+  bot_only: "#8F9BBD",
+  human: "#CBD3E4",
+  human_changes: "#F2C14E",
+  unknown: "#7C88A6",
 }
 
 export const reviewTypeColorScale = {
@@ -73,17 +100,17 @@ export const REVIEW_TYPE_LABEL_EXPR =
   "'unknown':'Não classificado'}[datum.label]"
 
 // ======================================================
-// 4. ESCALAS QUANTITATIVAS
+// 4. QUANTITATIVE SCALES AND NEUTRALS
 // ======================================================
 
-// Escala contínua compartilhada pelos mapas de calor.
-export const SEQUENTIAL_RANGE = ["#EEF2F4", "#1D6F78"] as const
+// Continuous sequential scale shared by heatmaps
+export const SEQUENTIAL_RANGE = ["#2E3A5C", "#DCEEF8"] as const
 
-// Cores para marcações neutras.
+// Neutral tokens for secondary chart chrome
 export const NEUTRAL_COLORS = {
-  background: "#F1F5F9",
-  grid: "#CBD5E1",
-  text: "#334155",
-  muted: "#94A3B8",
-  selection: "#F59E0B",
+  background: "#232C45",
+  grid: "rgba(255, 255, 255, 0.14)",
+  text: "#E8ECF4",
+  muted: "#AEB8CE",
+  selection: "#F2C14E",
 }

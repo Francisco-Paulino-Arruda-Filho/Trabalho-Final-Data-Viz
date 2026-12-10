@@ -4,7 +4,14 @@ import VegaChart from "@/components/VegaChart"
 
 import type { ReviewTypeRow } from "@/lib/types"
 
-import { AGENTS, REVIEW_TYPES, reviewTypeColorScale, REVIEW_TYPE_LABEL_EXPR } from "@/lib/colors"
+import {
+  AGENTS,
+  HIGHLIGHT_COLOR,
+  NAVY_BG,
+  REVIEW_TYPES,
+  reviewTypeColorScale,
+  REVIEW_TYPE_LABEL_EXPR,
+} from "@/lib/colors"
 
 import { AGENT_FOCUS_PARAMS, agentFromClick, agentOpacity } from "@/lib/vegaHelpers"
 
@@ -106,7 +113,7 @@ export default function ReviewTypesChart({ data }: { data: ReviewTypeRow[] }) {
           mark: {
             type: "bar",
             cursor: "pointer",
-            stroke: "#fff",
+            stroke: NAVY_BG,
             strokeWidth: 1,
           },
 
@@ -157,19 +164,49 @@ export default function ReviewTypesChart({ data }: { data: ReviewTypeRow[] }) {
 
   return (
     <div>
-      <div className="seg" role="group" aria-label="Escala dos tipos de revisão">
+      <div
+        role="group"
+        aria-label="Escala dos tipos de revisão"
+        style={{
+          display: "inline-flex",
+          marginBottom: "10px",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          borderRadius: "10px",
+          overflow: "hidden",
+        }}
+      >
         <button
-          className={mode === "percent" ? "on" : ""}
+          type="button"
           aria-pressed={mode === "percent"}
           onClick={() => setMode("percent")}
+          style={{
+            minHeight: "36px",
+            padding: "4px 14px",
+            border: 0,
+            background: mode === "percent" ? HIGHLIGHT_COLOR : "rgba(255, 255, 255, 0.06)",
+            color: mode === "percent" ? "#1B2340" : "#E8ECF4",
+            fontWeight: mode === "percent" ? 700 : 500,
+            fontSize: "13px",
+            cursor: "pointer",
+          }}
         >
           Proporção
         </button>
 
         <button
-          className={mode === "count" ? "on" : ""}
+          type="button"
           aria-pressed={mode === "count"}
           onClick={() => setMode("count")}
+          style={{
+            minHeight: "36px",
+            padding: "4px 14px",
+            border: 0,
+            background: mode === "count" ? HIGHLIGHT_COLOR : "rgba(255, 255, 255, 0.06)",
+            color: mode === "count" ? "#1B2340" : "#E8ECF4",
+            fontWeight: mode === "count" ? 700 : 500,
+            fontSize: "13px",
+            cursor: "pointer",
+          }}
         >
           Quantidade
         </button>
@@ -189,7 +226,7 @@ export default function ReviewTypesChart({ data }: { data: ReviewTypeRow[] }) {
         onHover={handleAgentHover}
       />
 
-      <p className="note">
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
         As categorias representam a classificação de revisão fornecida no dataset. Passe o mouse
         sobre um agente para destacá-lo nas demais perspectivas ou clique para filtrar o agente.
       </p>

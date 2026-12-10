@@ -1,18 +1,14 @@
 import { useMemo } from "react"
-
 import VegaChart from "@/components/VegaChart"
-
 import type { LanguageRow } from "@/lib/types"
+import { AGENTS, HIGHLIGHT_COLOR, NAVY_BG, NAVY_SEQUENTIAL_SCALE } from "@/lib/colors"
+import { useFilters, type Filters } from "@/context/FilterContext"
 
-import { AGENTS, SEQUENTIAL_RANGE } from "@/lib/colors"
-
-import { useFilters } from "@/context/FilterContext"
-
-const MIN_RESOLVED = 30
+export const MIN_RESOLVED_LANGUAGE_PRS = 30
 
 const LAST = ["Outras", "Desconhecida"]
 
-interface Cell {
+export interface LanguageCell {
   language: string
   agent: string
   merged: number
@@ -20,133 +16,109 @@ interface Cell {
   open: number
   resolved: number
   rate: number
-  small: boolean
+  op: number
+  selw: number
+  label: string
+}
+
+/**
+ * Pure aggregation for LanguagesChart:
+ * - computes resolved merge rate = merged / (merged + closed)
+ * - omits cells with resolved < 30 (CHRT-012)
+ */
+export function prepareLanguageCells(
+  data: LanguageRow[],
+  filters: Pick<Filters, "agents" | "language">,
+): {
+  rows: LanguageCell[]
+  langOrder: string[]
+} {
+  const map = new Map<
+    string,
+    { language: string; agent: string; merged: number; closed: number; open: number }
+  >()
+
+  data.forEach((r) => {
+    const key = `${r.language}|${r.agent}`
+    let cell = map.get(key)
+    if (!cell) {
+      cell = { language: r.language, agent: r.agent, merged: 0, closed: 0, open: 0 }
+      map.set(key, cell)
+    }
+
+    const count = Number(r.count) || 0
+    if (r.outcome === "merged") cell.merged += count
+    else if (r.outcome === "closed") cell.closed += count
+    else if (r.outcome === "open") cell.open += count
+  })
+
+  const totals = new Map<string, number>()
+  const qualified: Array<{
+    language: string
+    agent: string
+    merged: number
+    closed: number
+    open: number
+    resolved: number
+    rate: number
+  }> = []
+
+  map.forEach((cell) => {
+    const resolved = cell.merged + cell.closed
+    totals.set(
+      cell.language,
+      (totals.get(cell.language) ?? 0) + cell.merged + cell.closed + cell.open,
+    )
+
+    if (resolved < MIN_RESOLVED_LANGUAGE_PRS) return
+
+    qualified.push({
+      ...cell,
+      resolved,
+      rate: cell.merged / resolved,
+    })
+  })
+
+  const real = [...totals.keys()].filter((item) => !LAST.includes(item))
+  real.sort((a, b) => (totals.get(b) ?? 0) - (totals.get(a) ?? 0))
+
+  const rows: LanguageCell[] = qualified.map((cell) => {
+    let opacity = 1
+    if (filters.agents.length > 0 && !filters.agents.includes(cell.agent)) {
+      opacity *= 0.25
+    }
+    if (filters.language && cell.language !== filters.language) {
+      opacity *= 0.4
+    }
+
+    const percentage = Math.round(cell.rate * 100)
+    return {
+      ...cell,
+      op: opacity,
+      selw: filters.language === cell.language ? 2.5 : 0,
+      label: `${percentage}%`,
+    }
+  })
+
+  return {
+    rows,
+    langOrder: [...real, ...LAST.filter((item) => totals.has(item))],
+  }
 }
 
 export default function LanguagesChart({ data }: { data: LanguageRow[] }) {
-  const { filters, toggleLanguage } = useFilters()
+  const { focusFilters, toggleLanguage } = useFilters()
 
-  const { agents, language } = filters
-
-  // ======================================================
-  // 1. AGREGAÇÃO DOS DADOS
-  // ======================================================
-
-  const { cells, langOrder } = useMemo(() => {
-    const map = new Map<string, Cell>()
-
-    data.forEach((r) => {
-      const key = `${r.language}|${r.agent}`
-
-      let cell = map.get(key)
-
-      if (!cell) {
-        cell = {
-          language: r.language,
-          agent: r.agent,
-          merged: 0,
-          closed: 0,
-          open: 0,
-          resolved: 0,
-          rate: 0,
-          small: false,
-        }
-
-        map.set(key, cell)
-      }
-
-      const count = Number(r.count) || 0
-
-      if (r.outcome === "merged") {
-        cell.merged += count
-      } else if (r.outcome === "closed") {
-        cell.closed += count
-      } else if (r.outcome === "open") {
-        cell.open += count
-      }
-    })
-
-    const totals = new Map<string, number>()
-
-    const cells: Cell[] = []
-
-    map.forEach((cell) => {
-      cell.resolved = cell.merged + cell.closed
-
-      totals.set(
-        cell.language,
-        (totals.get(cell.language) ?? 0) + cell.merged + cell.closed + cell.open,
-      )
-
-      // Sem PR resolvido, não existe taxa de merge calculável.
-      if (cell.resolved === 0) return
-
-      cell.rate = cell.merged / cell.resolved
-
-      cell.small = cell.resolved < MIN_RESOLVED
-
-      cells.push(cell)
-    })
-
-    // Ordena as linguagens pelo volume total.
-    const real = [...totals.keys()].filter((item) => !LAST.includes(item))
-
-    real.sort((a, b) => (totals.get(b) ?? 0) - (totals.get(a) ?? 0))
-
-    return {
-      cells,
-      langOrder: [...real, ...LAST.filter((item) => totals.has(item))],
-    }
-  }, [data])
-
-  // ======================================================
-  // 2. APLICAÇÃO DOS FILTROS
-  // ======================================================
-
-  const rows = useMemo(
-    () =>
-      cells.map((cell) => {
-        let opacity = cell.small ? 0.55 : 1
-
-        if (agents.length > 0 && !agents.includes(cell.agent)) {
-          opacity *= 0.25
-        }
-
-        if (language && cell.language !== language) {
-          opacity *= 0.4
-        }
-
-        const percentage = Math.round(cell.rate * 100)
-
-        return {
-          ...cell,
-
-          op: opacity,
-
-          selw: language === cell.language ? 2.5 : 0,
-
-          label: cell.small ? `${percentage}*` : `${percentage}`,
-        }
-      }),
-    [cells, agents, language],
+  const { rows, langOrder } = useMemo(
+    () => prepareLanguageCells(data, focusFilters),
+    [data, focusFilters],
   )
-
-  // ======================================================
-  // 3. ESPECIFICAÇÃO VEGA-LITE
-  // ======================================================
 
   const spec = useMemo(
     () => ({
       width: "container",
-
-      height: {
-        step: 26,
-      },
-
-      data: {
-        values: rows,
-      },
-
+      height: { step: 28 },
+      data: { values: rows },
       encoding: {
         x: {
           field: "agent",
@@ -159,131 +131,77 @@ export default function LanguagesChart({ data }: { data: LanguageRow[] }) {
             labelFontSize: 12,
           },
         },
-
         y: {
           field: "language",
           type: "nominal",
           sort: langOrder,
           title: null,
+          axis: { labelFontSize: 12 },
         },
       },
-
       layer: [
-        // ================================================
-        // CAMADA 1: CÉLULAS DO HEATMAP
-        // ================================================
-
         {
           mark: {
             type: "rect",
             cursor: "pointer",
-            stroke: "#111827",
+            stroke: NAVY_BG,
           },
-
           encoding: {
             color: {
               field: "rate",
               type: "quantitative",
-              title: "Taxa de merge",
-
+              title: "Taxa de merge (resolvidos)",
               scale: {
                 domain: [0, 1],
-                range: [...SEQUENTIAL_RANGE],
+                range: [...NAVY_SEQUENTIAL_SCALE],
               },
-
               legend: {
                 format: "%",
                 gradientLength: 140,
               },
             },
-
-            // Escala explícita, evitando scale: null.
             opacity: {
               field: "op",
               type: "quantitative",
-              scale: {
-                domain: [0, 1],
-                range: [0, 1],
-              },
+              scale: { domain: [0, 1], range: [0, 1] },
               legend: null,
             },
-
-            // Realça a linguagem selecionada.
-            strokeWidth: {
-              condition: {
-                test: "datum.selw > 0",
-                value: 2.5,
-              },
-              value: 0.5,
+            stroke: {
+              condition: { test: "datum.selw > 0", value: HIGHLIGHT_COLOR },
+              value: NAVY_BG,
             },
-
+            strokeWidth: {
+              condition: { test: "datum.selw > 0", value: 2.5 },
+              value: 1,
+            },
             tooltip: [
-              {
-                field: "language",
-                title: "Linguagem",
-              },
-              {
-                field: "agent",
-                title: "Agente",
-              },
-              {
-                field: "rate",
-                title: "Taxa de merge (entre resolvidos)",
-                format: ".1%",
-              },
-              {
-                field: "merged",
-                title: "Integrados",
-                format: ",",
-              },
-              {
-                field: "closed",
-                title: "Fechados sem merge",
-                format: ",",
-              },
-              {
-                field: "open",
-                title: "Abertos",
-                format: ",",
-              },
+              { field: "language", title: "Linguagem" },
+              { field: "agent", title: "Agente" },
+              { field: "rate", title: "Taxa de merge (entre resolvidos)", format: ".1%" },
+              { field: "resolved", title: "PRs resolvidos", format: "," },
+              { field: "merged", title: "Integrados", format: "," },
+              { field: "closed", title: "Fechados sem merge", format: "," },
+              { field: "open", title: "Abertos (fora da taxa)", format: "," },
             ],
           },
         },
-
-        // ================================================
-        // CAMADA 2: RÓTULOS DAS CÉLULAS
-        // ================================================
-
         {
           mark: {
             type: "text",
-            fontSize: 11,
+            fontSize: 12,
+            fontWeight: 600,
             baseline: "middle",
           },
-
           encoding: {
-            text: {
-              field: "label",
-              type: "nominal",
-            },
-
-            // Cor definida por condição, sem criar
-            // uma segunda escala de cores.
+            text: { field: "label", type: "nominal" },
             color: {
-              condition: {
-                test: "datum.rate > 0.62",
-                value: "#ffffff",
-              },
-              value: "#1f2933",
+              condition: { test: "datum.rate > 0.55", value: "#0F1526" },
+              value: "#FFFFFF",
             },
-
             opacity: {
               field: "op",
               type: "quantitative",
-              scale: {
-                domain: [0, 1],
-                range: [0, 1],
-              },
+              scale: { domain: [0, 1], range: [0, 1] },
               legend: null,
             },
           },
@@ -293,24 +211,18 @@ export default function LanguagesChart({ data }: { data: LanguageRow[] }) {
     [rows, langOrder],
   )
 
-  // ======================================================
-  // 4. RENDERIZAÇÃO E INTERAÇÃO
-  // ======================================================
-
   return (
     <div>
       <VegaChart
         spec={spec}
         onClick={(datum) => {
-          if (datum?.language) {
-            toggleLanguage(datum.language)
-          }
+          if (datum?.language) toggleLanguage(datum.language)
         }}
       />
-
-      <p className="note">
-        Cada célula é a taxa de merge (%) entre PRs resolvidos. * = menos de {MIN_RESOLVED} PRs
-        resolvidos: leia com cautela. Clique numa célula para filtrar por linguagem.
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
+        Base: % de merge entre PRs resolvidos (integrados ÷ integrados + fechados sem merge).
+        Células com menos de {MIN_RESOLVED_LANGUAGE_PRS} PRs resolvidos são omitidas. Clique numa
+        célula para filtrar por linguagem.
       </p>
     </div>
   )

@@ -2,58 +2,63 @@
 
 ## Purpose
 
-Os 12 gráficos do dashboard, agrupados em três seções narrativas. Cada gráfico responde a
-uma pergunta explícita, declara sua codificação e justificativa e lista os filtros a que
-reage. Os textos de cada `ChartCard` em `src/app/App.tsx` são a fonte da verdade e são
-contrato do trabalho (ver `dashboard.md`, DASH-004); este spec não os duplica.
+Inventário das visualizações da aplicação: 10 cenas guiadas (D3 v7) e painel de BI na cena 11 (Vega-Lite 6 via `VegaChart` em tema navy + D3 v7). Cada visualização responde a uma pergunta explícita, declara seu recorte (`universo`, `curado`, `auditoria` ou `humanos`), usa a paleta de marca de `src/lib/colors.ts` e explicita os filtros a que reage e os que ignora.
 
-## Inventory
+## Guided Scenes Inventory (Scenes 1–10, D3 v7)
 
-| Seção                             | Gráfico               | Dados                                                 | Reage a                                              | Define              |
-| --------------------------------- | --------------------- | ----------------------------------------------------- | ---------------------------------------------------- | ------------------- |
-| Quando cada agente entrou em cena | `CalendarChart`       | `calendar.json`                                       | agente                                               | período             |
-|                                   | `MonthlyChart`        | `monthly_agents.json`                                 | agente, período                                      | —                   |
-|                                   | `HourlyActivityChart` | `hourly_activity.json`                                | agente, período                                      | —                   |
-| O que acontece com os PRs         | `OutcomesChart`       | `outcomes.json`                                       | agente                                               | —                   |
-|                                   | `MergeTimesChart`     | `merge_times.json`                                    | agente                                               | —                   |
-|                                   | `ReviewTypesChart`    | `review_types.json`                                   | agente                                               | —                   |
-|                                   | `MergeBoxplotChart`   | `merge_times.json`                                    | agente                                               | —                   |
-|                                   | `LanguagesChart`      | `languages.json`                                      | agente                                               | linguagem           |
-| Onde a atividade se concentra     | `RepositoriesChart`   | `repositories.json`                                   | agente, linguagem, estrelas, dominantes              | repositório         |
-|                                   | `ScatterChart`        | `repositories.json`                                   | agente, linguagem, dominantes, repositório           | estrelas            |
-|                                   | `ParetoChart`         | `repositories.json`                                   | agente, linguagem, estrelas, dominantes, repositório | —                   |
-|                                   | `NetworkChart`        | `agent_repository_network.json` + `repositories.json` | agente, linguagem, estrelas, dominantes              | agente, repositório |
+| Cena | ID         | Gráfico                       | Dados                                                | Recorte   | Escalas disponíveis                                |
+| ---- | ---------- | ----------------------------- | ---------------------------------------------------- | --------- | -------------------------------------------------- |
+| 1    | `explosao` | Colunas empilhadas mensais    | `daily_activity_universe.json`                       | universo  | total do mês · ajustada ao filtro · participação % |
+| 2    | `pista`    | Barras pareadas AIDev × busca | `detection_gap.json`                                 | auditoria | ajustada à série · comum às 4 séries               |
+| 3    | `detector` | Colunas por sinal Claude Code | `claude_filter_coverage.json`                        | universo  | total do mês · zoom no filtrado · participação %   |
+| 4    | `migracao` | Matriz de transição 2025→2026 | `developer_migration_profile.json`                   | humanos   | cor: raiz · cor: linear                            |
+| 5    | `ritmo`    | Calendário diário (463 dias)  | `calendar.json`                                      | curado    | cor: escala própria · cor: escala comum            |
+| 6    | `repos`    | Top repositórios + Pareto     | `repo_pareto.json`                                   | curado    | ajustada ao que aparece · fixa no maior (`mochi`)  |
+| 7    | `desfecho` | Barras 100% de desfecho       | `outcomes.json`                                      | curado    | fixa 0–100%                                        |
+| 8    | `tempo`    | Boxplot tempo até merge       | `merge_times.json` + `corrections_before_merge.json` | curado    | log · linear (0–2 dias)                            |
+| 9    | `muro`     | Linhas % merge × estrelas     | `stars_languages_inline.json`                        | universo  | eixo desde 30% · eixo desde 0%                     |
+| 10   | `revisao`  | Barras 100% revisão + estados | `review_types.json` + `review_reliability.json`      | curado    | fixa 0–100%                                        |
+
+## Scene 11 BI Inventory (Vega-Lite 6 + D3 v7)
+
+| Grupo                   | Cartão / Aba  | Visualização                         | Dados                                                 | Reage a                                              | Define              |
+| ----------------------- | ------------- | ------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------- | ------------------- |
+| Painel principal        | 1 (`A1`)      | `CalendarChart`                      | `calendar.json`                                       | agente                                               | período             |
+|                         | 2 (`A2`)      | `MonthlyChart` (vol / log / %)       | `calendar.json` / `monthly_agents.json`               | agente, período, `yMode`                             | período             |
+|                         | 3 (`A3`)      | `HourlyActivityChart`                | `hourly_activity.json`                                | agente, período                                      | —                   |
+|                         | 4 (`P18`)     | Cobertura de filtro Claude Code      | `claude_filter_coverage.json`                         | agente                                               | —                   |
+|                         | 5 (`A5`)      | `OutcomesChart`                      | `outcomes.json`                                       | agente                                               | —                   |
+|                         | 6 (`A6`)      | `MergeTimesChart` (ECDF)             | `merge_times.json`                                    | agente                                               | —                   |
+|                         | 7 (`A7`)      | `ReviewTypesChart`                   | `review_types.json`                                   | agente                                               | —                   |
+|                         | 8 (`A8`)      | `MergeBoxplotChart`                  | `merge_times.json`                                    | agente                                               | —                   |
+|                         | 9 (`A9`)      | `LanguagesChart`                     | `languages.json`                                      | agente                                               | linguagem           |
+|                         | 10 (`A10`)    | `RepositoriesChart`                  | `repositories.json`                                   | agente, linguagem, estrelas, dominantes              | repositório         |
+|                         | 11 (`A11`)    | `ScatterChart`                       | `repositories.json`                                   | agente, linguagem, dominantes, repositório           | estrelas            |
+|                         | 12 (`A12`)    | `ParetoChart`                        | `repositories.json` + `repo_pareto.json`              | agente, linguagem, estrelas, dominantes, repositório | —                   |
+|                         | 13 (`A13`)    | `NetworkChart`                       | `agent_repository_network.json` + `repositories.json` | agente, linguagem, estrelas, dominantes              | agente, repositório |
+|                         | `+`           | Dispersão rapidez × revisão (ρ=0,83) | `merge_times.json` + `review_types.json`              | agente                                               | agente              |
+| Perguntas do roteiro    | `4a` (`A4`)   | Auditoria externa AIDev × busca      | `detection_gap.json`                                  | agente, período (mar–set/25)                         | agente              |
+|                         | `P4`          | Velocidade universo × curado         | `corrections_before_merge.json`                       | agente                                               | agente              |
+|                         | `P8`          | Estados de revisão e merge           | `review_reliability.json`                             | agente                                               | agente              |
+|                         | `P9`          | Diário universo + perfil semanal     | `daily_activity_universe.json`                        | agente, período                                      | agente              |
+|                         | `P10–11`      | Migração e perfil dos devs           | `developer_migration_profile.json`                    | agente                                               | agente              |
+| Gaveta "Mais perguntas" | `P1–3`..`P17` | 9 abas (P1–3, P5, P6–7, P12–P17)     | JSONs temáticos de `public/data/`                     | agente                                               | agente              |
 
 ## Requirements
 
-- CHRT-001 (must): O dashboard exibe exatamente os 12 gráficos do inventário, nas três seções e na ordem acima. Verification: manual read-through de `src/app/App.tsx`.
-- CHRT-002 (must): Cada gráfico reage exatamente aos filtros listados na coluna "Reage a" e, quando aplicável, define o filtro da coluna "Define" por interação (clique ou brush). A lista `reactsTo` do `ChartCard` reflete esse contrato. Verification: manual (`bun run dev`) + read-through.
-- CHRT-003 (must): Os gráficos filtram com `filters` e recebem a comparação entre agentes como destaque, via `focusAgents` (ver `filters-comparison.md`, FILT-007). A migração para `focusFilters` está em FILT-012. Verification: manual read-through.
-- CHRT-004 (must): Os gráficos por repositório filtram com `matchRepo`; os agregados por repositório cobrem todo o intervalo dos dados e não são recalculados por período, como diz o rodapé. Verification: manual read-through.
-- CHRT-005 (must): Todo gráfico Vega-Lite é renderizado via `VegaChart`, usa a paleta de `src/lib/colors.ts` para agentes e participa do destaque entre gráficos (ver `cross-chart-highlight.md`). `CalendarChart` e a matriz SVG `NetworkChart` usam a paleta de agentes e respeitam o mesmo foco de agentes. Verification: manual read-through.
-- CHRT-006 (must): O rodapé cita a fonte (AIDev, Li, Zhang e Hassan, 2026, subconjunto AIDev-pop), lê dinamicamente o intervalo de `meta.json` (atualmente 24/12/2024 a 31/03/2026), avisa que meses de borda incompletos são marcados no gráfico mensal e distingue a auditoria histórica de cobertura do Claude Code (`mar–set/2025`, AIDev v4) do snapshot atualizado. Verification: manual (`bun run dev`).
-- CHRT-007 (should): Os gráficos com brush interno (hoje `MonthlyChart` e `ScatterChart`) remontam quando `resetToken` muda (ver FILT-009). Verification: manual (`bun run dev`, brush + "limpar").
-- CHRT-008 (could): A montagem de specs e agregações de cada gráfico deve ser extraída para funções puras exportadas e testadas em node. Verification: `bun run test`.
-- CHRT-009 (must): `MonthlyChart` identifica visualmente como parciais os meses de borda incompletos de acordo com `date_min` e `date_max` de `meta.json` (no snapshot 2026, `2024-12` é parcial e `2026-03` é completo), sem extrapolar contagens para os dias fora da cobertura observada; uma nota explica esse marcador. `HourlyActivityChart` informa que dia e hora são apresentados conforme os campos recebidos no pipeline. O fuso desses campos é desconhecido com a evidência disponível na aplicação atual e não deve ser rotulado como UTC, horário local ou outro fuso até que a proveniência seja confirmada. Verification: `bun run test` (`tests/lib/monthlyChartData.test.ts`, `tests/lib/chartNotes.test.ts`) + inspeção visual.
-
-- CHRT-010 (must; ALTA-03): `OutcomesChart` explicita que cada percentual de desfecho usa todos os PRs do agente (`total_agent`) como denominador, incluindo abertos. A taxa de merge no tooltip usa separadamente `merged / (merged + closed)` e informa a quantidade de PRs resolvidos como base; abertos não entram nessa taxa. O modo Quantidade mostra contagens absolutas dos mesmos segmentos. Verification: manual em `bun run dev`, conferindo um agente com PRs abertos e comparando os totais com `outcomes.json`.
-- CHRT-011 (must; ALTA-04): `NetworkChart` é uma matriz de agentes × repositórios, baseada nas arestas de `agent_repository_network.json` (`source` agente, `target` repositório, `prs` valor da célula). Célula ausente representa ausência de relação. Cor sequencial usa escala raiz quadrada comum de PRs, com legenda e tooltip de agente, repositório e contagem. Mantém o recorte de até 100 repositórios de PIPE-005 e os filtros: seleção de agente destaca linhas e relações ativas; linguagem, estrelas e ocultar dominantes ocultam repositórios incompatíveis; clique seleciona agente ou repositório.
-- CHRT-012 (must; ALTA-04): Colunas da matriz são agrupadas em compartilhados (grau ≥2) e exclusivos (grau 1), com classe e grau visíveis por coluna. Em cada grupo, ordenar por grau decrescente, total de PRs decrescente e nome crescente; linhas seguem `AGENTS` em `src/lib/colors.ts`. Rótulos completos permanecem consultáveis, com rolagem horizontal para a matriz. Verification: manual em `bun run dev`, verificar grau 1 e ≥2, filtros, cliques e contagens contra as arestas de entrada.
-
-## Contract
-
-- Adicionar, remover ou reordenar um gráfico, ou mudar o que ele filtra ou define, exige atualizar este spec.
-- Fora do escopo: o estado de filtros (ver `filters-comparison.md`), o mecanismo de destaque (ver `cross-chart-highlight.md`) e a geração dos JSONs (ver `data-pipeline.md`).
+- CHRT-001 (must): O aplicativo implementa as 10 cenas guiadas em D3 v7 e o painel BI da cena 11 cobrindo 100% da matriz de rastreabilidade (A1–A13, dispersão rapidez × revisão, A4, P4, P8, P9, P10–11 e gaveta P1–P17).
+- CHRT-002 (must): Cada cartão do BI declara explicitamente a que filtros reage e mostra aviso "ignora … (sem dado)" quando um filtro ativo não se aplica ao recorte do cartão.
+- CHRT-003 (must): Os gráficos do BI reagem a `focusFilters` / `focusAgents` do `FilterContext` e participam do hover coordenado via `hoverStore`.
+- CHRT-004 (must): Os gráficos por repositório filtram com `matchRepo`; os agregados por repositório cobrem todo o intervalo dos dados e não são recalculados por período.
+- CHRT-005 (must): Todo gráfico Vega-Lite é renderizado via `VegaChart` com suporte a `theme="navy"` (padrão, com eixos `#C9D1E2` ≥ 12 px, títulos `#FFFFFF`, grade `rgba(255,255,255,0.14)`, fundo transparente) ou `theme="light"`, usando `src/lib/colors.ts`.
+- CHRT-006 (must): O rodapé cita a fonte (AIDev, 24/12/2024 a 31/03/2026), declara o recorte universo (7,69 mi PRs) × curado ≥100★ (361 mil PRs), marca meses parciais (`2024-12`, 8 dias) e distingue a auditoria histórica (`detection_gap.json`, mar–set/2025) da análise interna P18 (`claude_filter_coverage.json`), nunca somando as duas.
+- CHRT-007 (should): Gráficos com brush interno remontam quando `resetToken` muda.
+- CHRT-008 (must): Agregações de dados são funções puras exportadas em `src/data/aggregations.ts` e testadas em Vitest (`tests/data/numberVerification.test.ts`).
+- CHRT-009 (must): `MonthlyChart` identifica visualmente como parcial o mês de borda incompleto (`2024-12`) sem extrapolar contagens. `HourlyActivityChart` informa que dia e hora são apresentados conforme os campos recebidos no pipeline (proveniência do fuso não confirmada).
+- CHRT-010 (must): `OutcomesChart` explicita que o percentual de cada barra usa todos os PRs do agente (`total_agent`, incluindo abertos); o tooltip exibe separadamente a taxa entre resolvidos (`merged / (merged + closed)`).
+- CHRT-011 (must): `NetworkChart` exibe matriz de agentes × repositórios (top 100 da rede) com escala raiz quadrada sequencial sobre navy (`NAVY_SEQUENTIAL_SCALE`), agrupando compartilhados (grau ≥ 2) e exclusivos (grau 1).
+- CHRT-012 (must): Em `LanguagesChart` (A9), a taxa de merge usa resolvidos (`merged / (merged + closed)`) e omite células com `n < 30`, declarando a base na legenda.
 
 ## Verification
 
-- `bun run build`, `bun run lint` e verificação manual no `bun run dev`, conforme a Definition of Done em `AGENTS.md`.
-
-## Cobertura do Claude Code ("Quem a gente consegue ver?")
-
-- Entrada: `data/comparacao.csv`, convertido por `scripts/prepare_detection.ipynb` em `public/data/detection_gap.json`.
-- Refere-se à auditoria histórica externa sobre o universo do AIDev v4 (`mar–set/2025`), separada do snapshot de março de 2026 exibido nos demais gráficos (e distinta da análise interna `claude_filter_coverage.json` de P18).
-- O número em destaque é o total da busca na descrição (Q2) dividido pelo total do AIDev, na mesma janela.
-- As barras comparam AIDev e Q2 por mês, no universo completo do AIDev. Não reage a filtros.
-- Se Codex (C1) ou Devin (C2) ficar fora de 0,8–1,2 em mais da metade dos meses, o cartão mostra um aviso.
-- Estes números não substituem as contagens do Claude Code nos demais gráficos.
+- `bun run test`, `bun run build`, `bun run lint` e inspeção visual em `1440×900`.

@@ -1,26 +1,23 @@
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import VegaChart from "@/components/VegaChart"
 import type { Repo } from "@/lib/types"
-import { agentColorScale } from "@/lib/colors"
+import { agentColorScale, HIGHLIGHT_COLOR, NAVY_BG } from "@/lib/colors"
 import { agentFromClick, legendValue, mergeRate } from "@/lib/vegaHelpers"
 import { matchRepo, useFilters } from "@/context/FilterContext"
 
 export default function ScatterChart({ data }: { data: Repo[] }) {
-  const { filters, toggleRepo, toggleAgent, setStarsRange, resetToken } = useFilters()
-  const { agents, language, hideDominant, repo } = filters
+  const { focusFilters, toggleRepo, toggleAgent, setStarsRange, resetToken } = useFilters()
+  const { agents, language, hideDominant, repo, starsRange } = focusFilters
   const [minResolved, setMinResolved] = useState(10)
 
-  // O brush de estrelas vive dentro da view do Vega. Guardamos o valor atual numa ref para
-  // reinicializar o brush quando o spec for recriado, sem recriar o spec a cada arrasto.
-  const starsRef = useRef(filters.starsRange)
-  starsRef.current = filters.starsRange
   const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // Estrelas ficam de fora do filtro aqui: o brush *é* o filtro de estrelas.
+  // Stars are excluded from the filter here: the brush defines the star range.
   const points = useMemo(
     () =>
       data
-        .filter((r) => matchRepo(r, filters, { ignoreStars: true }))
+        .filter((r) => matchRepo(r, focusFilters, { ignoreStars: true }))
         .map((r) => ({
           repo: r.repo,
           stars: r.stars,
@@ -53,24 +50,51 @@ export default function ScatterChart({ data }: { data: Repo[] }) {
       scale: { domain: [0, 1] },
       axis: { format: "%" },
     }
-    const brush: any = {
+    const brush = {
       name: "brush",
       select: { type: "interval", encodings: ["x"] },
     }
-    if (starsRef.current) brush.value = { x: starsRef.current }
+
+    const starBounds =
+      starsRange && Number.isFinite(starsRange[0])
+        ? [
+            {
+              a: Math.max(100, starsRange[0]),
+              b: Number.isFinite(starsRange[1]) ? starsRange[1] : 500000,
+            },
+          ]
+        : []
 
     return {
       width: "container",
-      height: 380,
+      height: 360,
       data: { values: points },
       layer: [
+        ...(starBounds.length > 0
+          ? [
+              {
+                data: { values: starBounds },
+                mark: {
+                  type: "rect",
+                  color: HIGHLIGHT_COLOR,
+                  opacity: 0.14,
+                  stroke: HIGHLIGHT_COLOR,
+                  strokeWidth: 1.5,
+                },
+                encoding: {
+                  x: { field: "a", type: "quantitative", scale: { type: "log" } },
+                  x2: { field: "b" },
+                },
+              },
+            ]
+          : []),
         {
           params: [brush],
           mark: {
             type: "circle",
             cursor: "pointer",
-            stroke: "#fff",
-            strokeWidth: 0.6,
+            stroke: NAVY_BG,
+            strokeWidth: 0.8,
           },
           encoding: {
             x,
@@ -78,7 +102,7 @@ export default function ScatterChart({ data }: { data: Repo[] }) {
             size: {
               field: "n_pr",
               type: "quantitative",
-              scale: { type: "sqrt", range: [18, 900] },
+              scale: { type: "sqrt", range: [20, 820] },
               title: "PRs no repositório",
             },
             color: {
@@ -87,7 +111,7 @@ export default function ScatterChart({ data }: { data: Repo[] }) {
               title: "Agente principal",
               scale: agentColorScale,
             },
-            opacity: { value: 0.6 },
+            opacity: { value: 0.72 },
             tooltip: [
               { field: "repo", title: "Repositório" },
               { field: "main_agent", title: "Agente principal" },
@@ -111,7 +135,7 @@ export default function ScatterChart({ data }: { data: Repo[] }) {
                   type: "point",
                   filled: false,
                   size: 420,
-                  stroke: "#111827",
+                  stroke: HIGHLIGHT_COLOR,
                   strokeWidth: 2.5,
                 },
                 encoding: { x, y },
@@ -120,9 +144,7 @@ export default function ScatterChart({ data }: { data: Repo[] }) {
           : []),
       ],
     }
-    // starsRef é lida de propósito sem entrar nas dependências
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [points, selected, resetToken])
+  }, [points, selected, starsRange])
 
   // Debounce: arrastar o brush dispara dezenas de eventos por segundo.
   const onBrush = (value: any) => {

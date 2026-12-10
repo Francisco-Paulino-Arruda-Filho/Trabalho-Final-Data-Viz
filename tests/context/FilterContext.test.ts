@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { DOMINANT_MIN_PRS, EMPTY_FILTERS, matchRepo, type Filters } from "@/context/FilterContext"
+import {
+  DOMINANT_MIN_PRS,
+  EMPTY_FILTERS,
+  STAR_BUCKET_RANGES,
+  matchRepo,
+  starBucketToRange,
+  type Filters,
+  type MonthlyYMode,
+} from "@/context/FilterContext"
 import type { Repo } from "@/lib/types"
 
 const repo = (over: Partial<Repo> = {}): Repo => ({
@@ -105,5 +113,19 @@ describe("matchRepo", () => {
     matchRepo(repo(), f, { ignoreAgents: true, ignoreStars: true })
     expect(f).toEqual(snapshot)
     expect(EMPTY_FILTERS.agents).toEqual([])
+  })
+})
+
+describe("BI extensions (yMode, starBucket)", () => {
+  it("STAR_BUCKET_RANGES defines 6 curated star intervals", () => {
+    expect(STAR_BUCKET_RANGES).toHaveLength(6)
+    expect(starBucketToRange(0)).toEqual([100, 199])
+    expect(starBucketToRange(5)).toEqual([20000, Number.POSITIVE_INFINITY])
+    expect(starBucketToRange(null)).toBeNull()
+  })
+
+  it("MonthlyYMode accepts volume, log, and share", () => {
+    const modes: MonthlyYMode[] = ["volume", "log", "share"]
+    expect(modes).toEqual(["volume", "log", "share"])
   })
 })

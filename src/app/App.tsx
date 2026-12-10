@@ -1,338 +1,358 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, type ReactNode } from "react"
+import { FilterProvider, useFilters } from "@/context/FilterContext"
+import { StoryProvider, useStory } from "@/context/StoryContext"
+import type { AggregatedData } from "@/data/aggregations"
+import { SCENES, STEPS, type ChartKind, type StoryChartProps } from "@/data/storyScript"
+import { useAppData } from "@/data/useAppData"
+import { HeroCover, SceneShell, TopBar } from "@/components/chrome"
+import {
+  DetectionGapStoryChart,
+  DetectorSignalsChart,
+  ExplosionChart,
+  MigrationMatrixChart,
+  RhythmCalendarChart,
+} from "@/components/story-charts/part1"
+import {
+  MergeTimeStoryChart,
+  OutcomesStoryChart,
+  ReviewStoryChart,
+  StarsWallChart,
+  TopReposStoryChart,
+} from "@/components/story-charts/part2"
+import BiSection from "@/components/bi/BiSection"
+import MoreQuestionsDrawer from "@/components/bi/MoreQuestionsDrawer"
+import StoryQuestionsGrid from "@/components/bi/StoryQuestionsGrid"
+import { fmtDate } from "@/lib/vegaHelpers"
 
-import { FilterProvider } from "@/context/FilterContext"
+export const STORY_CHART_KINDS: readonly Exclude<ChartKind, "bi">[] = [
+  "columns",
+  "gap",
+  "signals",
+  "migration",
+  "calendar",
+  "repos",
+  "outcome",
+  "time",
+  "wall",
+  "review",
+] as const
 
-import ChartCard from "@/components/ChartCard"
-import FilterBar from "@/components/FilterBar"
+const GUIDED_SCENES = SCENES.filter((scene) => scene.chartKind !== "bi")
+const BI_STEP_INDEX = Math.max(
+  0,
+  STEPS.findIndex((entry) => SCENES[entry.sceneIndex]?.chartKind === "bi"),
+)
 
-import CalendarChart from "@/components/charts/CalendarChart"
-import MonthlyChart from "@/components/charts/MonthlyChart"
-import OutcomesChart from "@/components/charts/OutcomesChart"
-import MergeTimesChart from "@/components/charts/MergeTimesChart"
-import LanguagesChart from "@/components/charts/LanguagesChart"
-import RepositoriesChart from "@/components/charts/RepositoriesChart"
-import ScatterChart from "@/components/charts/ScatterChart"
-import NetworkChart from "@/components/charts/NetworkChart"
+const TOP_CHROME_OFFSET_PX = 166
+const PROGRAMMATIC_SCROLL_LOCK_MS = 750
 
-// Novas visualizações
-import ReviewTypesChart from "@/components/charts/ReviewTypesChart"
-import HourlyActivityChart from "@/components/charts/HourlyActivityChart"
-import ParetoChart from "@/components/charts/ParetoChart"
-import MergeBoxplotChart from "@/components/charts/MergeBoxplotChart"
-import DetectionGapChart from "@/components/charts/DetectionGapChart"
-import type { DetectionRow } from "@/lib/detectionGap"
-
-import type {
-  DayData,
-  LanguageRow,
-  MergeTimesData,
-  Meta,
-  MonthlyRow,
-  NetworkData,
-  OutcomeRow,
-  Repo,
-  ReviewTypeRow,
-  HourlyActivityRow,
-} from "@/lib/types"
-
-import { fmtDate, fmtInt } from "@/lib/vegaHelpers"
-
-import "@/styles/App.css"
-import ComparisonBar from "@/components/ComparisonBar"
-
-// Os arquivos JSON ficam em public/data/
-const BASE = `${import.meta.env.BASE_URL}data/`
-
-function useJson<T>(file: string) {
-  const [data, setData] = useState<T | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetch(`${BASE}${file}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`${file}: HTTP ${response.status}`)
-        }
-
-        return response.json()
-      })
-      .then(setData)
-      .catch((error) => setError(String(error)))
-  }, [file])
-
-  return { data, error }
+function getTopChromeOffset(): number {
+  const header = document.querySelector<HTMLElement>(".story-header")
+  return header ? header.getBoundingClientRect().height : TOP_CHROME_OFFSET_PX
 }
 
-export default function App() {
-  // Dados originais
-  const meta = useJson<Meta>("meta.json")
-  const calendar = useJson<DayData[]>("calendar.json")
-  const monthly = useJson<MonthlyRow[]>("monthly_agents.json")
-  const outcomes = useJson<OutcomeRow[]>("outcomes.json")
-  const mergeTimes = useJson<MergeTimesData>("merge_times.json")
-  const languages = useJson<LanguageRow[]>("languages.json")
-  const repos = useJson<Repo[]>("repositories.json")
-  const network = useJson<NetworkData>("agent_repository_network.json")
+/**
+ * Maps each guided scene's chart kind to its reactive D3 storytelling chart component.
+ */
+export function renderStoryChart(props: StoryChartProps): ReactNode {
+  switch (props.scene.chartKind) {
+    case "columns":
+      return <ExplosionChart {...props} />
+    case "gap":
+      return <DetectionGapStoryChart {...props} />
+    case "signals":
+      return <DetectorSignalsChart {...props} />
+    case "migration":
+      return <MigrationMatrixChart {...props} />
+    case "calendar":
+      return <RhythmCalendarChart {...props} />
+    case "repos":
+      return <TopReposStoryChart {...props} />
+    case "outcome":
+      return <OutcomesStoryChart {...props} />
+    case "time":
+      return <MergeTimeStoryChart {...props} />
+    case "wall":
+      return <StarsWallChart {...props} />
+    case "review":
+      return <ReviewStoryChart {...props} />
+    default:
+      return null
+  }
+}
 
-  // Novos dados
-  const reviewTypes = useJson<ReviewTypeRow[]>("review_types.json")
-  const hourlyActivity = useJson<HourlyActivityRow[]>("hourly_activity.json")
+export interface AppShellProps {
+  data: AggregatedData | null
+  isLoading: boolean
+  isLoadingPhaseB: boolean
+  error: string | null
+  phaseBError: string | null
+  onRetryPhaseB: () => void
+}
 
-  const detection = useJson<DetectionRow[]>("detection_gap.json")
+interface StoryExperienceProps {
+  data: AggregatedData
+  isLoadingPhaseB: boolean
+  phaseBError: string | null
+  onRetryPhaseB: () => void
+  programmaticScrollUntilRef: React.RefObject<number>
+}
 
-  // Todos os carregamentos são acompanhados
-  const all = [
-    meta,
-    calendar,
-    monthly,
-    outcomes,
-    mergeTimes,
-    languages,
-    repos,
-    network,
-    reviewTypes,
-    hourlyActivity,
-    detection,
-  ]
+function StoryExperience({
+  data,
+  isLoadingPhaseB,
+  phaseBError,
+  onRetryPhaseB,
+  programmaticScrollUntilRef,
+}: StoryExperienceProps) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const { syncScrollStep, handleKeyDown } = useStory()
+  const { focusAgents } = useFilters()
 
-  const error = all.find((item) => item.error)?.error
+  // Bind global keyboard shortcuts (ArrowLeft/Right/Up/Down, Space, Escape)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      handleKeyDown(event)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [handleKeyDown])
+
+  // Release programmatic scroll lock on manual wheel/touch input so scrolling pauses autoplay
+  useEffect(() => {
+    const unlockManualScroll = () => {
+      programmaticScrollUntilRef.current = 0
+    }
+    window.addEventListener("wheel", unlockManualScroll, { passive: true })
+    window.addEventListener("touchmove", unlockManualScroll, { passive: true })
+    return () => {
+      window.removeEventListener("wheel", unlockManualScroll)
+      window.removeEventListener("touchmove", unlockManualScroll)
+    }
+  }, [programmaticScrollUntilRef])
+
+  // Sync active step with scrolled [data-step-index] blocks
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return
+    const root = rootRef.current
+    if (!root) return
+
+    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-step-index]"))
+    if (targets.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < programmaticScrollUntilRef.current) return
+
+        const biTarget = root.querySelector<HTMLElement>(`[data-step-index="${BI_STEP_INDEX}"]`)
+        const biRect = biTarget?.getBoundingClientRect()
+        if (biRect && biRect.top <= window.innerHeight * 0.55 && biRect.bottom > 180) {
+          syncScrollStep(BI_STEP_INDEX)
+          return
+        }
+
+        let bestStep: number | null = null
+        let bestRatio = 0
+
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const rawStep = (entry.target as HTMLElement).dataset.stepIndex
+          const parsedStep = rawStep !== undefined ? Number.parseInt(rawStep, 10) : Number.NaN
+          if (Number.isNaN(parsedStep)) continue
+          if (entry.intersectionRatio >= bestRatio) {
+            bestRatio = entry.intersectionRatio
+            bestStep = parsedStep
+          }
+        }
+
+        if (bestStep !== null) {
+          syncScrollStep(bestStep)
+        }
+      },
+      {
+        rootMargin: "-180px 0px -45% 0px",
+        threshold: [0, 0.1, 0.35, 0.6],
+      },
+    )
+
+    for (const target of targets) {
+      observer.observe(target)
+    }
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [syncScrollStep, programmaticScrollUntilRef])
+
+  return (
+    <div ref={rootRef} className="story-root">
+      <TopBar data={data} biSelectedAgents={focusAgents} />
+
+      <main>
+        <HeroCover data={data} />
+
+        {GUIDED_SCENES.map((scene, sceneIndex) => (
+          <SceneShell
+            key={scene.id}
+            sceneIndex={sceneIndex}
+            data={data}
+            renderChart={renderStoryChart}
+          />
+        ))}
+
+        <div data-step-index={BI_STEP_INDEX}>
+          <BiSection
+            data={data}
+            isLoadingPhaseB={isLoadingPhaseB}
+            phaseBError={phaseBError}
+            onRetryPhaseB={onRetryPhaseB}
+            storyQuestionsSlot={<StoryQuestionsGrid data={data} raw={data.raw} />}
+            drawerSlot={<MoreQuestionsDrawer data={data} raw={data.raw} />}
+          />
+        </div>
+
+        <footer
+          style={{
+            maxWidth: "1440px",
+            margin: "0 auto",
+            padding: "24px 32px 64px",
+            borderTop: "1px solid var(--color-cream-border, #E0D9C8)",
+            color: "var(--color-ink-muted, #465370)",
+            fontSize: "16px",
+            lineHeight: 1.55,
+          }}
+        >
+          Fonte: AIDev (Li, Zhang e Hassan, 2026), universo completo (7,69 mi de PRs em 957 mil
+          repositórios) e recorte curado AIDev-pop (repositórios ≥ 100 estrelas). Dados de{" "}
+          {fmtDate(data.raw.meta.date_min)} a {fmtDate(data.raw.meta.date_max)}; dez/2024 é mês
+          parcial (8 dias) e está assinalado nas séries mensais.
+          <br />
+          As visualizações de atividade temporal reagem ao filtro de período. Os agregados por
+          repositório cobrem o intervalo completo e não são recalculados por período. A auditoria de
+          cobertura do Claude Code (Cena 2) refere-se ao recorte histórico do AIDev v4
+          (mar–set/2025), separado deste snapshot.
+        </footer>
+      </main>
+    </div>
+  )
+}
+
+/**
+ * Pure shell accepting data/loading/error state so integration tests can verify all states.
+ */
+export function AppShell({
+  data,
+  isLoading,
+  isLoadingPhaseB,
+  error,
+  phaseBError,
+  onRetryPhaseB,
+}: AppShellProps) {
+  const programmaticScrollUntilRef = useRef(0)
+
+  const handleNavigateStep = useCallback((targetStep: number) => {
+    if (typeof window === "undefined" || typeof document === "undefined") return
+    const prefersReducedMotion = Boolean(
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    )
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth"
+    programmaticScrollUntilRef.current =
+      Date.now() + (prefersReducedMotion ? 120 : PROGRAMMATIC_SCROLL_LOCK_MS)
+
+    if (targetStep === 0) {
+      window.scrollTo({ top: 0, behavior })
+      return
+    }
+
+    const targetEl = document.querySelector<HTMLElement>(`[data-step-index="${targetStep}"]`)
+    if (!targetEl) return
+
+    const stepEntry = STEPS[targetStep]
+    const chromeOffset = getTopChromeOffset()
+    if (targetStep === BI_STEP_INDEX) {
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - chromeOffset
+      window.scrollTo({ top: Math.max(0, top), behavior })
+      return
+    }
+
+    if (stepEntry && stepEntry.insightIndex === 0) {
+      const sceneSection = targetEl.closest<HTMLElement>(".story-scene") ?? targetEl
+      const top = sceneSection.getBoundingClientRect().top + window.scrollY - chromeOffset
+      window.scrollTo({ top: Math.max(0, top), behavior })
+      return
+    }
+
+    targetEl.scrollIntoView({ behavior, block: "center" })
+  }, [])
 
   if (error) {
-    return <p className="status">Erro ao carregar dados: {error}</p>
+    return (
+      <div
+        role="alert"
+        className="story-root"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "48px 24px",
+          textAlign: "center",
+          fontSize: "18px",
+        }}
+      >
+        <p>Erro ao carregar dados: {error}</p>
+      </div>
+    )
   }
 
-  if (all.some((item) => !item.data)) {
-    return <p className="status">Carregando dados...</p>
+  if (isLoading || !data) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="story-root"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "48px 24px",
+          textAlign: "center",
+          fontSize: "18px",
+          color: "var(--color-ink-muted, #465370)",
+        }}
+      >
+        <p>Carregando dados...</p>
+      </div>
+    )
   }
 
   return (
     <FilterProvider>
-      <main className="page">
-        {/* Cabeçalho */}
-        <header className="hero">
-          <h1>Agentes de IA no código aberto</h1>
-
-          <p>
-            {fmtInt(meta.data!.total_prs)} pull requests abertos por seis agentes em{" "}
-            {fmtInt(meta.data!.total_repositories)} repositórios do GitHub com mais de 100 estrelas.
-            Explore atividade, resultados, colaboração e concentração usando os filtros
-            compartilhados.
-          </p>
-        </header>
-
-        {/* Filtros globais */}
-        <FilterBar />
-        <ComparisonBar />
-
-        {/* ================================================== */}
-        {/* 1. ATIVIDADE E ADOÇÃO                               */}
-        {/* ================================================== */}
-
-        <h2>Quando cada agente entrou em cena</h2>
-
-        <div className="grid">
-          <ChartCard
-            wide
-            title="Atividade diária"
-            question="Em que dias cada agente esteve mais ativo?"
-            encoding="Posição em grade (semana x dia da semana) identifica o dia; cor sequencial em escala raiz/log codifica a contagem."
-            why="O calendário expõe ritmo semanal e lacunas, que uma linha esconderia. A escala não linear impede que os picos do Codex apaguem o restante."
-            reactsTo={["agente", "(define) período"]}
-          >
-            <CalendarChart data={calendar.data!} />
-          </ChartCard>
-
-          <ChartCard
-            wide
-            title="Volume mensal por agente"
-            question="Como a adoção de cada agente evolui e quando passa a ter volume relevante?"
-            encoding="Posição horizontal = mês; posição vertical = PRs ou participação; cor = agente."
-            why="Linhas permitem comparar tendências temporais entre os agentes. A alternância entre volume, escala logarítmica e participação ajuda a observar agentes com volumes menores."
-            reactsTo={["agente", "período"]}
-          >
-            <MonthlyChart
-              data={monthly.data!}
-              dateMin={meta.data!.date_min}
-              dateMax={meta.data!.date_max}
-            />
-          </ChartCard>
-
-          {/* NOVA VISUALIZAÇÃO: DIA DA SEMANA X HORA */}
-
-          <ChartCard
-            wide
-            title="Atividade por dia e horário"
-            question="Em quais dias da semana e horários os PRs são mais frequentes?"
-            encoding="Posição horizontal = hora; posição vertical = dia da semana; intensidade da cor = quantidade de PRs."
-            why="O heatmap facilita comparar padrões horários e semanais de uma só vez. A seleção de agente e período permite observar mudanças no padrão."
-            reactsTo={["agente", "período"]}
-          >
-            <HourlyActivityChart data={hourlyActivity.data!} />
-          </ChartCard>
-        </div>
-
-        <h2>Quem a gente consegue ver?</h2>
-
-        <div className="grid">
-          <ChartCard
-            wide
-            title="Claude Code: AIDev x busca no GitHub"
-            question="Quanto do Claude Code fica fora do dataset por causa do método de detecção?"
-            encoding="Posição horizontal = mês; comprimento = PRs; barras lado a lado e cor = fonte (AIDev ou busca)."
-            why="Barras lado a lado, na mesma escala linear, comparam diretamente as duas contagens em cada mês. Codex e Devin servem de controle para o método de busca."
-            reactsTo={[]}
-          >
-            <DetectionGapChart data={detection.data!} />
-          </ChartCard>
-        </div>
-
-        {/* ================================================== */}
-        {/* 2. RESULTADOS E EFETIVIDADE                         */}
-        {/* ================================================== */}
-
-        <h2>O que acontece com os PRs</h2>
-
-        <div className="grid">
-          <ChartCard
-            title="Desfecho dos PRs"
-            question="Quais agentes têm mais PRs aceitos e quais têm mais fechados sem merge?"
-            encoding="Comprimento = proporção dos PRs do agente (inclui abertos) ou contagem; cor = desfecho."
-            why="Barras empilhadas normalizadas comparam a distribuição dos desfechos entre agentes. A base percentual inclui todos os PRs, enquanto a taxa de merge considera só os resolvidos."
-            reactsTo={["agente"]}
-          >
-            <OutcomesChart data={outcomes.data!} />
-          </ChartCard>
-
-          <ChartCard
-            title="Tempo até o merge"
-            question="Quanto tempo leva para um PR ser aceito e isso varia entre agentes?"
-            encoding="Posição = tempo (escala log) x fração acumulada; cor = agente; ponto = mediana."
-            why="A distribuição acumulada mostra a cauda inteira sem escolher faixas de histograma. Uma média esconderia diferenças na distribuição dos tempos."
-            reactsTo={["agente"]}
-          >
-            <MergeTimesChart data={mergeTimes.data!} />
-          </ChartCard>
-
-          {/* NOVA VISUALIZAÇÃO: TIPOS DE REVISÃO */}
-
-          <ChartCard
-            wide
-            title="Tipos de revisão por agente"
-            question="Como a participação humana e de bots varia entre os agentes?"
-            encoding="Comprimento = proporção ou contagem; cor = categoria de revisão."
-            why="Barras empilhadas normalizadas comparam a composição das revisões mesmo quando os agentes têm volumes muito diferentes. Permite investigar a participação humana no processo."
-            reactsTo={["agente"]}
-          >
-            <ReviewTypesChart data={reviewTypes.data!} />
-          </ChartCard>
-
-          {/* NOVA VISUALIZAÇÃO: BOXPLOT */}
-
-          <ChartCard
-            wide
-            title="Distribuição do tempo até merge"
-            question="Além da mediana, quão dispersos são os tempos de integração?"
-            encoding="Caixa = Q1 a Q3; traço = mediana; linha = mínimo a máximo; eixo horizontal logarítmico."
-            why="O resumo tipo boxplot permite comparar dispersão e assimetria entre agentes. A escala logarítmica preserva a leitura de valores muito diferentes."
-            reactsTo={["agente"]}
-          >
-            <MergeBoxplotChart data={mergeTimes.data!} />
-          </ChartCard>
-
-          <ChartCard
-            wide
-            title="Aceitação por linguagem"
-            question="A taxa de aceitação muda conforme a linguagem?"
-            encoding="Posição em grade (linguagem x agente); intensidade de cor = taxa de merge; número na célula = valor exato."
-            why="Com 14 linguagens e seis agentes, o heatmap permite comparar diversas combinações de uma só vez e identificar diferenças entre os agentes."
-            reactsTo={["agente", "(define) linguagem"]}
-          >
-            <LanguagesChart data={languages.data!} />
-          </ChartCard>
-        </div>
-
-        {/* ================================================== */}
-        {/* 3. REPOSITÓRIOS E ECOSSISTEMA                       */}
-        {/* ================================================== */}
-
-        <h2>Onde a atividade se concentra</h2>
-
-        <div className="grid">
-          <ChartCard
-            title="Repositórios com mais PRs"
-            question="A atividade está distribuída entre muitos repositórios ou concentrada em poucos?"
-            encoding="Comprimento da barra = PRs; cor = agente principal; rótulo = valor exato."
-            why="O ranking permite identificar os repositórios mais ativos. O filtro de dominantes ajuda a observar repositórios menores."
-            reactsTo={[
-              "agente",
-              "linguagem",
-              "estrelas",
-              "ocultar dominantes",
-              "(define) repositório",
-            ]}
-          >
-            <RepositoriesChart data={repos.data!} />
-          </ChartCard>
-
-          <ChartCard
-            title="Popularidade x aceitação"
-            question="A taxa de aceitação muda conforme a popularidade (estrelas) do repositório?"
-            encoding="Posição x = estrelas (log); posição y = taxa de merge; tamanho = PRs; cor = agente principal."
-            why="O scatterplot relaciona popularidade e taxa de aceitação, permitindo identificar agrupamentos, correlações e possíveis exceções."
-            reactsTo={[
-              "agente",
-              "linguagem",
-              "ocultar dominantes",
-              "repositório",
-              "(define) estrelas",
-            ]}
-          >
-            <ScatterChart data={repos.data!} />
-          </ChartCard>
-
-          {/* NOVA VISUALIZAÇÃO: PARETO */}
-
-          <ChartCard
-            wide
-            title="Concentração de PRs por repositório (Pareto)"
-            question="Qual parcela dos PRs está concentrada nos repositórios mais ativos?"
-            encoding="Barras = PRs por repositório; linha = participação acumulada no total filtrado."
-            why="O Pareto combina volume e concentração acumulada, mostrando quanto os principais repositórios representam do conjunto."
-            reactsTo={["agente", "linguagem", "estrelas", "ocultar dominantes", "repositório"]}
-          >
-            <ParetoChart data={repos.data!} />
-          </ChartCard>
-
-          <ChartCard
-            wide
-            title="Matriz agente–repositório"
-            question="Quais repositórios os agentes compartilham e quais são exclusivos de um agente?"
-            encoding="Linhas = agentes; colunas = repositórios; célula e cor = PRs do agente no repositório; C/E e número = compartilhado/exclusivo e grau."
-            why="A matriz alinha os agentes por repositório para localizar relações compartilhadas e exclusivas; células vazias preservam a distinção entre ausência de relação e zero PRs."
-            reactsTo={[
-              "agente",
-              "linguagem",
-              "estrelas",
-              "ocultar dominantes",
-              "(define) agente e repositório",
-            ]}
-          >
-            <NetworkChart data={network.data!} repos={repos.data!} />
-          </ChartCard>
-        </div>
-
-        {/* Rodapé */}
-        <footer className="page-foot">
-          Fonte: AIDev (Li, Zhang e Hassan, 2026), subconjunto AIDev-pop (repositórios ≥ 100
-          estrelas). Dados de {fmtDate(meta.data!.date_min)} a {fmtDate(meta.data!.date_max)}; meses
-          de borda incompletos são marcados no gráfico mensal.
-          <br />
-          As visualizações de atividade temporal utilizam os filtros de período. Os agregados por
-          repositório representam o intervalo completo dos dados e não são recalculados por período.
-          A auditoria de cobertura do Claude Code refere-se ao recorte histórico do AIDev v4
-          (mar–set/2025), separado deste snapshot.
-        </footer>
-      </main>
+      <StoryProvider onNavigateStep={handleNavigateStep}>
+        <StoryExperience
+          data={data}
+          isLoadingPhaseB={isLoadingPhaseB}
+          phaseBError={phaseBError}
+          onRetryPhaseB={onRetryPhaseB}
+          programmaticScrollUntilRef={programmaticScrollUntilRef}
+        />
+      </StoryProvider>
     </FilterProvider>
+  )
+}
+
+export default function App() {
+  const { data, isLoading, isLoadingPhaseB, error, phaseBError, loadPhaseB } = useAppData()
+
+  return (
+    <AppShell
+      data={data}
+      isLoading={isLoading}
+      isLoadingPhaseB={isLoadingPhaseB}
+      error={error}
+      phaseBError={phaseBError}
+      onRetryPhaseB={loadPhaseB}
+    />
   )
 }

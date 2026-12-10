@@ -46,13 +46,35 @@ export default function DetectionGapChart({ data }: { data: DetectionRow[] }) {
 
   return (
     <div>
-      <p className="big-number">
-        <strong>{fmtRatio(summary.ratio)}</strong>
+      <p
+        style={{
+          margin: "0 0 12px",
+          display: "flex",
+          alignItems: "baseline",
+          flexWrap: "wrap",
+          gap: "8px",
+          color: "#E8ECF4",
+        }}
+      >
+        <strong style={{ fontSize: "36px", lineHeight: 1, color: "#FFFFFF" }}>
+          {fmtRatio(summary.ratio)}
+        </strong>
         <span>o volume do AIDev é o que a busca pela assinatura na descrição encontra</span>
       </p>
 
       {summary.failed.length > 0 && (
-        <p className="warning" role="alert">
+        <p
+          role="alert"
+          style={{
+            margin: "0 0 12px",
+            padding: "8px 12px",
+            borderLeft: "3px solid #F2C14E",
+            background: "rgba(242, 193, 78, 0.12)",
+            color: "#F2C14E",
+            fontSize: "13px",
+            borderRadius: "4px",
+          }}
+        >
           A calibração falhou em {summary.failed.join(" e ")}: parte da diferença pode vir do método
           de busca, e não só da assinatura.
         </p>
@@ -60,7 +82,7 @@ export default function DetectionGapChart({ data }: { data: DetectionRow[] }) {
 
       <VegaChart spec={spec} />
 
-      <p className="note">
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
         Auditoria histórica do AIDev v4 (mar–set/2025) no universo completo, separada do snapshot
         atualizado exibido nos demais gráficos. Controles, busca ÷ AIDev:{" "}
         {summary.controls.map((c) => `${c.agent} ${fmtRatio(c.ratio)}`).join(", ")}. Réplica da
