@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type KeyboardEvent, type MouseEvent } from "react"
 import * as d3 from "d3"
-import { AGENT_COLORS, AGENTS, HIGHLIGHT_COLOR, REVIEW_NAVY_COLORS } from "@/lib/colors"
+import { AGENT_COLORS, AGENTS, HIGHLIGHT_COLOR, NAVY_BG, REVIEW_NAVY_COLORS } from "@/lib/colors"
 import type { AggregatedData } from "@/data/aggregations"
 import type { InsightDefinition, StoryChartProps } from "@/data/storyScript"
 import { RobotAvatar } from "@/components/story-charts/RobotAvatar"
@@ -280,8 +280,8 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
       ensureDiagonalHatchPattern(
         d3.select(this),
         CHANGES_PATTERN_ID,
-        REVIEW_NAVY_COLORS[2],
         REVIEW_NAVY_COLORS[3],
+        NAVY_BG,
         6,
         4,
       )
@@ -332,6 +332,13 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
   return (
     <div
       ref={rootRef}
+      className={model.statesCallout ? "review-chart-with-states" : undefined}
+      tabIndex={model.statesCallout ? 0 : undefined}
+      aria-label={
+        model.statesCallout
+          ? "Estados das revisões e gráfico; role para ver todo o conteúdo"
+          : undefined
+      }
       onMouseLeave={() => onHoverTooltip?.(null)}
       style={{
         position: "relative",
@@ -339,14 +346,16 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-around",
+        justifyContent: model.statesCallout ? "flex-start" : "space-around",
         gap: "8px",
+        overflow: model.statesCallout ? "auto" : undefined,
       }}
     >
       <div
         style={{
-          flex: 1,
-          minHeight: 0,
+          flex: model.statesCallout ? "1 0 360px" : 1,
+          minHeight: model.statesCallout ? 360 : 0,
+          minWidth: model.statesCallout ? 600 : 0,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-around",
@@ -426,13 +435,8 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
                     height={10}
                     patternTransform="rotate(45)"
                   >
-                    <rect
-                      className="hatch-bg"
-                      width={10}
-                      height={10}
-                      fill={REVIEW_NAVY_COLORS[3]}
-                    />
-                    <rect className="hatch-fg" width={6} height={10} fill={REVIEW_NAVY_COLORS[2]} />
+                    <rect className="hatch-bg" width={10} height={10} fill={NAVY_BG} />
+                    <rect className="hatch-fg" width={6} height={10} fill={REVIEW_NAVY_COLORS[3]} />
                   </pattern>
                 </defs>
                 {row.segments.map((seg) => {
@@ -444,12 +448,8 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
                         : seg.key === "human"
                           ? REVIEW_NAVY_COLORS[2]
                           : `url(#${CHANGES_PATTERN_ID})`
-                  const stroke = seg.highlighted
-                    ? HIGHLIGHT_COLOR
-                    : seg.key === "none"
-                      ? "#8F9BBD"
-                      : "none"
-                  const strokeWidth = seg.highlighted ? 3 : seg.key === "none" ? 2 : 0
+                  const stroke = seg.highlighted ? HIGHLIGHT_COLOR : "none"
+                  const strokeWidth = seg.highlighted ? 3 : 0
 
                   return (
                     <rect
@@ -538,7 +538,15 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
         ))}
       </div>
 
-      <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "14px",
+          alignItems: "center",
+          minWidth: model.statesCallout ? 600 : 0,
+          flex: "none",
+        }}
+      >
         <span style={{ width: "196px", flex: "none" }} />
         <div
           style={{
@@ -564,12 +572,12 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
 
       {model.statesCallout && (
         <aside
+          className="review-states-callout"
           aria-label="Quadro de estados das revisões"
           style={{
-            position: "absolute",
-            right: "12px",
-            top: "8px",
-            width: "min(420px, 52%)",
+            order: -1,
+            flex: "none",
+            width: "100%",
             boxSizing: "border-box",
             padding: "12px 16px",
             borderRadius: "16px",

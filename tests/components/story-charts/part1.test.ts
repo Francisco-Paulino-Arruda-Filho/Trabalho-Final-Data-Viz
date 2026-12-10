@@ -16,9 +16,15 @@ import {
   RhythmCalendarChart,
 } from "@/components/story-charts/part1"
 import { buildExplosionChartModel } from "@/components/story-charts/ExplosionChart"
-import { buildDetectionGapModel } from "@/components/story-charts/DetectionGapStoryChart"
+import {
+  SMALL_BASE_THRESHOLD,
+  buildDetectionGapModel,
+} from "@/components/story-charts/DetectionGapStoryChart"
 import { buildDetectorSignalsModel } from "@/components/story-charts/DetectorSignalsChart"
-import { buildMigrationMatrixModel } from "@/components/story-charts/MigrationMatrixChart"
+import {
+  buildMigrationMatrixModel,
+  getBreakdownScrollTop,
+} from "@/components/story-charts/MigrationMatrixChart"
 import { buildRhythmCalendarModel } from "@/components/story-charts/RhythmCalendarChart"
 
 const DATA_DIR = path.resolve(process.cwd(), "public/data")
@@ -164,6 +170,37 @@ describe("Scene 2: DetectionGapStoryChart (pista)", () => {
     expect(resetModel.series).toBe("Q2")
   })
 
+  it("V-23: ratios over a small AIDev base show n and are marked as less reliable", () => {
+    const model = buildDetectionGapModel(scene.insights[0], "adjusted", data, 820, 420)
+    const apr = model.columns.find((c) => c.month === "2025-04")!
+    const aug = model.columns.find((c) => c.month === "2025-08")!
+    expect(apr.aidev).toBeLessThan(SMALL_BASE_THRESHOLD)
+    expect(apr.smallBase).toBe(true)
+    expect(apr.baseLabel).toBe(`n=${apr.aidev}*`)
+    expect(apr.ratioText).toBe("32,9×")
+    expect(apr.ratioOpacity).toBeLessThan(1)
+    expect(apr.tooltipText).toContain("base pequena")
+    expect(aug.aidev).toBeGreaterThanOrEqual(SMALL_BASE_THRESHOLD)
+    expect(aug.smallBase).toBe(false)
+    expect(aug.baseLabel).toBe("")
+    expect(aug.ratioOpacity).toBe(1)
+    expect(model.smallBaseNote).toContain(`< ${SMALL_BASE_THRESHOLD}`)
+
+    const html = renderToStaticMarkup(
+      React.createElement(DetectionGapStoryChart, {
+        scene,
+        sceneIndex: 1,
+        insight: scene.insights[0],
+        scaleMode: "adjusted",
+        data,
+        onSelect: noop,
+      }),
+    )
+    expect(html).toContain(`n=${apr.aidev}`)
+    expect(html).toContain(model.smallBaseNote.replace("<", "&lt;"))
+    assertAllSvgTextAtLeast16px(html)
+  })
+
   it("renders paired solid + diagonal-hatched SVG bars and ratio labels", () => {
     const html = renderToStaticMarkup(
       React.createElement(DetectionGapStoryChart, {
@@ -245,6 +282,12 @@ describe("Scene 4: MigrationMatrixChart (migracao)", () => {
   const scene = SCENES[3]
   const noop = vi.fn()
 
+  it("scrolls only as far as needed to reveal the breakdown, keeping its title visible", () => {
+    expect(getBreakdownScrollTop(0, 300, 400)).toBe(0)
+    expect(getBreakdownScrollTop(30, 310, 280)).toBe(30)
+    expect(getBreakdownScrollTop(30, 500, 250)).toBe(30)
+  })
+
   it("computes 4x4 transitions, highlights, sqrt vs linear color buckets, and bot breakdown", () => {
     const insRetention = scene.insights[1]
     const insBot = scene.insights[3]
@@ -282,6 +325,7 @@ describe("Scene 4: MigrationMatrixChart (migracao)", () => {
     )
     expect(html).toContain("devs humanos: 1 agente")
     expect(html).toContain("% dos PRs (universo) abertos por contas humanas")
+    expect(html).toContain('class="migration-bot-breakdown"')
     expect(html).toContain("91,3%")
     assertAllSvgTextAtLeast16px(html)
 

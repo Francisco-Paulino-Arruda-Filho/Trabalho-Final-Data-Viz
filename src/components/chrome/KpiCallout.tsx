@@ -40,7 +40,14 @@ export function buildKpiCalloutModel(
   hasSelectionOverride: boolean,
   data: AggregatedData | null,
 ): KpiCalloutModel | null {
-  if (hasSelectionOverride || !calloutId) return null
+  if (
+    hasSelectionOverride ||
+    !calloutId ||
+    (chartKind === "migration" && calloutId === "bot") ||
+    (chartKind === "repos" && (calloutId === "top10" || calloutId === "pareto")) ||
+    (chartKind === "review" && calloutId === "estados")
+  )
+    return null
 
   const rows: CalloutRow[] = []
 
@@ -292,13 +299,13 @@ export function buildKpiCalloutModel(
           ? { right: 0, top: 0, width: "min(420px, 56%)" }
           : isLargeBiasBox
             ? {
-                left: "clamp(12px, 8%, 110px)",
+                left: 12,
                 top: 20,
                 width: "min(700px, calc(100% - 24px))",
                 padding: "14px 20px",
               }
             : {
-                left: "clamp(12px, 8%, 100px)",
+                left: 12,
                 top: 16,
                 width: "min(440px, calc(100% - 24px))",
               }

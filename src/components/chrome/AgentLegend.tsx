@@ -1,4 +1,10 @@
-import { AGENT_COLORS, AGENTS, NAVY_SEQUENTIAL_SCALE, REVIEW_NAVY_COLORS } from "@/lib/colors"
+import {
+  AGENT_COLORS,
+  AGENTS,
+  NAVY_BG,
+  NAVY_SEQUENTIAL_SCALE,
+  REVIEW_NAVY_COLORS,
+} from "@/lib/colors"
 import { MIGRATION_AGENTS } from "@/data/aggregations"
 import type { InsightDefinition, ScaleMode, SceneDefinition } from "@/data/storyScript"
 
@@ -15,6 +21,10 @@ export interface LegendKeyItem {
   boxShadow?: string
   selectKind?: string
   selectValue?: string
+  /** For selector keys (e.g. audit series): true when this option is the one drawn. */
+  isActive?: boolean
+  /** Full description shown as a native tooltip when the label is abbreviated. */
+  title?: string
 }
 
 export interface AgentLegendModel {
@@ -34,7 +44,8 @@ export interface AgentLegendProps {
 
 const HATCH_CLAUDE = "repeating-linear-gradient(135deg,#D97757 0 7px,#B05A3D 7px 10px)"
 const HATCH_SLATE = "repeating-linear-gradient(135deg,#7C87A3 0 6px,#5F6A88 6px 10px)"
-const HATCH_HUMAN_CHANGES = "repeating-linear-gradient(135deg,#CBD3E4 0 6px,#7C88A6 6px 10px)"
+// Same yellow-on-navy hatch as the "pedindo mudanças" segment in Scene 10 (V-20).
+const HATCH_HUMAN_CHANGES = `repeating-linear-gradient(135deg,${REVIEW_NAVY_COLORS[3]} 0 6px,${NAVY_BG} 6px 10px)`
 const STRIPES_HORIZONTAL =
   "repeating-linear-gradient(90deg,rgba(35,44,69,0.14) 0 1px,transparent 1px 22px)"
 
@@ -120,30 +131,21 @@ export function buildAgentLegendModel(
         label: "busca no GitHub",
         background: "repeating-linear-gradient(135deg,#AEB8CE 0 5px,#232C45 5px 9px)",
       },
-      {
-        label: "Q2 · Claude “Generated with”",
-        background: AGENT_COLORS["Claude Code"],
+      ...(
+        [
+          ["Q2", "Q2 · Claude", "Q2 · Claude Code, assinatura “Generated with”", "Claude Code"],
+          ["Q1", "Q1 · réplica", "Q1 · réplica da consulta do AIDev (Claude Code)", "Claude Code"],
+          ["C1", "C1 · Codex", "C1 · controle: Codex", "Codex"],
+          ["C2", "C2 · Devin", "C2 · controle: Devin", "Devin"],
+        ] as const
+      ).map(([value, label, title, agent]) => ({
+        label,
+        title,
+        background: AGENT_COLORS[agent],
         selectKind: "series",
-        selectValue: "Q2",
-      },
-      {
-        label: "Q1 · réplica",
-        background: AGENT_COLORS["Claude Code"],
-        selectKind: "series",
-        selectValue: "Q1",
-      },
-      {
-        label: "C1 · Codex",
-        background: AGENT_COLORS.Codex,
-        selectKind: "series",
-        selectValue: "C1",
-      },
-      {
-        label: "C2 · Devin",
-        background: AGENT_COLORS.Devin,
-        selectKind: "series",
-        selectValue: "C2",
-      },
+        selectValue: value,
+        isActive: (insight.filters.series ?? "Q2") === value,
+      })),
     )
   } else if (g === "migration") {
     keys.push({
@@ -256,26 +258,10 @@ export function AgentLegend({
 
         <span style={{ flex: 1 }} />
 
-        {model.keys.map((k) => {
-          const clickable = Boolean(k.selectKind && k.selectValue && onSelectKey)
-          return clickable ? (
-            <button
-              key={k.label}
-              type="button"
-              onClick={() => onSelectKey?.(k.selectKind!, k.selectValue!)}
-              style={{
-                minHeight: 44,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "0 6px",
-                border: 0,
-                borderRadius: 6,
-                background: "transparent",
-                color: "#C9D1E2",
-                fontSize: 16,
-              }}
-            >
+        {model.keys
+          .filter((k) => k.selectKind !== "series")
+          .map((k) => {
+            const swatch = (
               <span
                 aria-hidden="true"
                 style={{
@@ -286,33 +272,102 @@ export function AgentLegend({
                   boxShadow: k.boxShadow,
                 }}
               />
-              <span>{k.label}</span>
-            </button>
-          ) : (
-            <span
-              key={k.label}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                color: "#C9D1E2",
-                fontSize: 16,
-              }}
-            >
-              <span
-                aria-hidden="true"
+            )
+            const clickable = Boolean(k.selectKind && k.selectValue && onSelectKey)
+            return clickable ? (
+              <button
+                key={k.label}
+                type="button"
+                onClick={() => onSelectKey?.(k.selectKind!, k.selectValue!)}
                 style={{
-                  width: 22,
-                  height: 14,
-                  borderRadius: 4,
-                  background: k.background,
-                  boxShadow: k.boxShadow,
+                  minHeight: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "0 6px",
+                  border: 0,
+                  borderRadius: 6,
+                  background: "transparent",
+                  color: "#C9D1E2",
+                  fontSize: 16,
                 }}
-              />
-              <span>{k.label}</span>
-            </span>
-          )
-        })}
+              >
+                {swatch}
+                <span>{k.label}</span>
+              </button>
+            ) : (
+              <span
+                key={k.label}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  color: "#C9D1E2",
+                  fontSize: 16,
+                }}
+              >
+                {swatch}
+                <span>{k.label}</span>
+              </span>
+            )
+          })}
+
+        {model.keys.some((k) => k.selectKind === "series") && (
+          <span
+            role="group"
+            aria-label="Escolher a série exibida"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              flexWrap: "nowrap",
+              gap: 4,
+              color: "#AEB8CE",
+              fontSize: 16,
+            }}
+          >
+            <span style={{ marginRight: 4 }}>série:</span>
+            {model.keys
+              .filter((k) => k.selectKind === "series")
+              .map((k) => (
+                <button
+                  key={k.label}
+                  type="button"
+                  title={k.title}
+                  aria-pressed={Boolean(k.isActive)}
+                  disabled={!onSelectKey}
+                  onClick={() => onSelectKey?.(k.selectKind!, k.selectValue!)}
+                  style={{
+                    minHeight: 44,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "0 8px",
+                    border: 0,
+                    borderRadius: 8,
+                    whiteSpace: "nowrap",
+                    background: k.isActive ? "rgba(255,255,255,0.12)" : "transparent",
+                    boxShadow: k.isActive ? "inset 0 0 0 1px #AEB8CE" : "none",
+                    color: k.isActive ? "#E8ECF4" : "#AEB8CE",
+                    fontWeight: k.isActive ? 700 : 400,
+                    fontSize: 16,
+                    cursor: onSelectKey ? "pointer" : "default",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 12,
+                      height: 12,
+                      borderRadius: 3,
+                      background: k.background,
+                      opacity: k.isActive ? 1 : 0.55,
+                    }}
+                  />
+                  <span>{k.label}</span>
+                </button>
+              ))}
+          </span>
+        )}
       </div>
 
       <div

@@ -401,55 +401,6 @@ export function OutcomesStoryChart({ insight, data, onSelect, onHoverTooltip }: 
         </div>
         <span style={{ width: "290px", flex: "none" }} />
       </div>
-
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-          fontSize: "16px",
-          color: "#C9D1E2",
-        }}
-      >
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-            <span
-              style={{
-                width: "22px",
-                height: "14px",
-                borderRadius: "4px",
-                background: "linear-gradient(90deg, #D97757 0 33%, #FFFFFF 33% 66%, #964BF0 66%)",
-              }}
-            />
-            aceito · cor do agente
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-            <span
-              style={{
-                width: "22px",
-                height: "14px",
-                borderRadius: "4px",
-                background: "repeating-linear-gradient(135deg, #7C87A3 0 6px, #5F6A88 6px 10px)",
-              }}
-            />
-            descartado
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-            <span
-              style={{
-                width: "22px",
-                height: "14px",
-                borderRadius: "4px",
-                boxShadow: "inset 0 0 0 2px #AEB8CE",
-              }}
-            />
-            na fila
-          </span>
-        </div>
-        <span style={{ color: "#AEB8CE" }}>{model.fixedScaleNotice}</span>
-      </div>
     </div>
   )
 }

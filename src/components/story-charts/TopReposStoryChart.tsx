@@ -307,6 +307,8 @@ export function TopReposStoryChart({
   return (
     <div
       ref={rootRef}
+      tabIndex={0}
+      aria-label="Repositórios e eixo de PRs; role para ver todo o conteúdo"
       onMouseLeave={() => onHoverTooltip?.(null)}
       style={{
         position: "relative",
@@ -314,11 +316,12 @@ export function TopReposStoryChart({
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         gap: "4px",
+        overflow: "auto",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column" }}>
+      <div style={{ display: "flex", flexDirection: "column", flex: "1 0 220px" }}>
         {model.rows.map((row) => (
           <div
             key={row.fullName}
@@ -339,7 +342,8 @@ export function TopReposStoryChart({
               display: "flex",
               alignItems: "center",
               gap: "14px",
-              height: row.visible ? "34px" : "0px",
+              height: row.visible ? "22px" : "0px",
+              flex: row.visible ? "1 0 22px" : "0 0 0px",
               opacity: row.visible ? (row.dimmed ? 0.72 : 1) : 0,
               overflow: "hidden",
               borderRadius: "6px",
@@ -349,7 +353,7 @@ export function TopReposStoryChart({
           >
             <div
               style={{
-                width: "280px",
+                width: "clamp(110px, 30%, 280px)",
                 flex: "none",
                 display: "flex",
                 justifyContent: "flex-end",
@@ -416,11 +420,13 @@ export function TopReposStoryChart({
 
             <div
               style={{
-                width: "230px",
+                width: "clamp(130px, 25%, 230px)",
                 flex: "none",
                 fontSize: "16px",
                 color: "#E8ECF4",
                 whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
                 fontWeight: row.highlighted ? 700 : 400,
               }}
             >
@@ -431,7 +437,7 @@ export function TopReposStoryChart({
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "6px" }}>
-        <span style={{ width: "280px", flex: "none" }} />
+        <span style={{ width: "clamp(110px, 30%, 280px)", flex: "none" }} />
         <div
           style={{
             flex: 1,
@@ -443,6 +449,7 @@ export function TopReposStoryChart({
           {model.ticks.map((tick, idx) => (
             <span
               key={tick.value}
+              className={idx === 0 || idx === model.ticks.length - 1 ? "" : "repo-axis-middle"}
               style={{
                 position: "absolute",
                 left: `${tick.pct}%`,
@@ -463,63 +470,87 @@ export function TopReposStoryChart({
             </span>
           ))}
         </div>
-        <span style={{ width: "230px", flex: "none", fontSize: "16px", color: "#AEB8CE" }}>
+        <span
+          style={{
+            width: "clamp(130px, 25%, 230px)",
+            flex: "none",
+            fontSize: "16px",
+            color: "#AEB8CE",
+          }}
+        >
           PRs no curado
         </span>
       </div>
 
       {model.callout && (
         <aside
+          className="repo-callout"
           aria-label="Quadro de concentração dos repositórios"
           style={{
-            position: "absolute",
-            right: "16px",
-            bottom: "48px",
-            width: "min(450px, 56%)",
+            flex: "none",
+            width: "calc(100% - 4px)",
+            margin: "2px",
             boxSizing: "border-box",
-            padding: "12px 16px",
-            borderRadius: "16px",
+            padding: "6px 12px",
+            borderRadius: "12px",
             background: "#11182B",
             boxShadow: `0 0 0 2px ${HIGHLIGHT_COLOR}`,
             display: "flex",
             flexDirection: "column",
-            gap: "8px",
+            gap: "4px",
             pointerEvents: "none",
           }}
         >
-          {model.callout.rows.map((item) => (
-            <div key={item.label} style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          {model.callout.rows
+            .filter((item) => item.isHeader)
+            .map((item) => (
               <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "10px",
-                  fontSize: "16px",
-                  color: "#E8ECF4",
-                }}
+                key={item.label}
+                className="repo-callout-header"
+                style={{ fontSize: "16px", color: "#E8ECF4" }}
               >
-                <span>{item.label}</span>
-                {item.value && (
-                  <strong style={{ whiteSpace: "nowrap", fontSize: "16px", color: "#E8ECF4" }}>
-                    {item.value}
-                  </strong>
-                )}
+                {item.label}
+                {item.value && <strong style={{ marginLeft: "8px" }}>{item.value}</strong>}
               </div>
-              {!item.isHeader && (
-                <div style={{ height: "8px", borderRadius: "4px", background: "#36425F" }}>
+            ))}
+          <div className="repo-callout-metrics">
+            {model.callout.rows
+              .filter((item) => !item.isHeader)
+              .map((item) => (
+                <div
+                  key={item.label}
+                  style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}
+                >
                   <div
                     style={{
-                      height: "100%",
-                      width: `${Math.min(100, Math.max(0.5, item.widthPct))}%`,
-                      borderRadius: "4px",
-                      background: item.color,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "baseline",
+                      gap: "10px",
+                      fontSize: "16px",
+                      color: "#E8ECF4",
                     }}
-                  />
+                  >
+                    <span>{item.label}</span>
+                    {item.value && (
+                      <strong style={{ whiteSpace: "nowrap", fontSize: "16px", color: "#E8ECF4" }}>
+                        {item.value}
+                      </strong>
+                    )}
+                  </div>
+                  <div style={{ height: "8px", borderRadius: "4px", background: "#36425F" }}>
+                    <div
+                      style={{
+                        height: "100%",
+                        width: `${Math.min(100, Math.max(0.5, item.widthPct))}%`,
+                        borderRadius: "4px",
+                        background: item.color,
+                      }}
+                    />
+                  </div>
                 </div>
-              )}
-            </div>
-          ))}
+              ))}
+          </div>
         </aside>
       )}
     </div>

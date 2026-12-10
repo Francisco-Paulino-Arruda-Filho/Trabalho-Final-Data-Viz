@@ -200,6 +200,71 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  container-type: inline-size;
+}
+
+@container (max-width: 800px) {
+  .repo-axis-middle {
+    display: none;
+  }
+}
+
+.migration-bot-breakdown {
+  order: -1;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px !important;
+}
+
+.migration-bot-breakdown > :first-child {
+  grid-column: 1 / -1;
+}
+
+.review-states-callout {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px !important;
+}
+
+.review-chart-with-states::before {
+  content: "Role para ver o quadro e todas as barras ↓";
+  order: -2;
+  flex: none;
+  color: #c9d1e2;
+  font-size: 16px;
+}
+
+.review-states-callout > :first-child {
+  grid-column: 1 / -1;
+}
+
+.migration-chart-with-breakdown::before {
+  content: "Role para ver o quadro e a matriz ↓";
+  order: -2;
+  flex: none;
+  color: #c9d1e2;
+  font-size: 16px;
+}
+
+@container (min-width: 900px) {
+  .migration-chart-with-breakdown::before {
+    display: none;
+  }
+  .migration-chart-with-breakdown {
+    flex-direction: row !important;
+    align-items: flex-start;
+  }
+
+  .migration-chart-with-breakdown .migration-matrix-plot {
+    height: 100%;
+    min-height: 360px;
+  }
+
+  .migration-bot-breakdown {
+    order: 0;
+    display: flex !important;
+    width: 300px !important;
+  }
 }
 
 /* Tooltip */
@@ -471,5 +536,27 @@
   .factory-stamp,
   .factory-scan {
     animation: none;
+  }
+}
+
+/* Scene 6: compact concentration callout (V-09) — metrics side by side */
+.repo-callout-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 24px;
+  row-gap: 4px;
+}
+
+/* Narrow/short chart areas: the curated totals already appear in the KPI card and slice chip */
+@container (max-width: 900px) {
+  .repo-callout-header {
+    display: none;
+  }
+}
+
+/* Scene 8: on narrow plot areas keep only the major log ticks (1 min · 1 h · 1 dia) — V-30 */
+@container (max-width: 900px) {
+  .merge-axis-minor {
+    display: none !important;
   }
 }

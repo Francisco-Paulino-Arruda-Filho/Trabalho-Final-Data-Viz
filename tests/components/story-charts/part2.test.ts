@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest"
 import { buildAggregations, type RawDatasets } from "@/data/aggregations"
 import { SCENES } from "@/data/storyScript"
 import { applyDisabledChips, applySelectionOverride } from "@/context/StoryContext"
+import { REVIEW_TYPE_COLORS } from "@/lib/colors"
 import {
   MergeTimeStoryChart,
   OutcomesStoryChart,
@@ -111,6 +112,42 @@ describe("Scene 6 (repos): TopReposStoryChart", () => {
     expect(html).toContain("0,77")
     expect(html).toContain("<svg")
   })
+
+  it("V-09: top-10 summary box sits in flow below the axis instead of overlaying row labels", () => {
+    const html = renderToStaticMarkup(
+      createElement(TopReposStoryChart, {
+        scene,
+        sceneIndex: 5,
+        insight: scene.insights[0],
+        scaleMode: "adjusted",
+        data,
+        onSelect: noopSelect,
+      }),
+    )
+    const asideMatch = html.match(/<aside[^>]*aria-label="Quadro de concentração[^"]*"[^>]*>/)
+    expect(asideMatch).not.toBeNull()
+    expect(asideMatch![0]).not.toContain("position:absolute")
+    expect(html.indexOf("PRs no curado")).toBeLessThan(html.indexOf(asideMatch![0]))
+    expect(html).toContain("Curado: 25.402 repositórios")
+  })
+
+  it("V-09: summary box is compact — metrics sit side by side in a grid so the box fits under the axis", () => {
+    const html = renderToStaticMarkup(
+      createElement(TopReposStoryChart, {
+        scene,
+        sceneIndex: 5,
+        insight: scene.insights[0],
+        scaleMode: "adjusted",
+        data,
+        onSelect: noopSelect,
+      }),
+    )
+    expect(html).toMatch(/<aside[^>]*class="repo-callout"/)
+    const metrics = html.match(/<div class="repo-callout-metrics"[^>]*>/)
+    expect(metrics).not.toBeNull()
+    // header stays outside the metrics grid
+    expect(html.indexOf("Curado: 25.402 repositórios")).toBeLessThan(html.indexOf(metrics![0]))
+  })
 })
 
 describe("Scene 7 (desfecho): OutcomesStoryChart", () => {
@@ -139,7 +176,7 @@ describe("Scene 7 (desfecho): OutcomesStoryChart", () => {
     expect(model.rows[1].isFocused).toBe(false)
   })
 
-  it("renders RobotAvatar, 0-100% scale explanation, and resolved tooltip metadata", () => {
+  it("renders RobotAvatar, 0-100% axis, and resolved tooltip metadata without duplicating legend/notice (V-29)", () => {
     const html = renderToStaticMarkup(
       createElement(OutcomesStoryChart, {
         scene,
@@ -153,7 +190,10 @@ describe("Scene 7 (desfecho): OutcomesStoryChart", () => {
     expect(html).toContain("Codex")
     expect(html).toContain("75,2% aceitos")
     expect(html).toContain("sem o mochi: 71,6%")
-    expect(html).toContain("0–100%")
+    expect(html).toContain("100%")
+    // V-29: the scale notice lives in the toolbar and the keys in AgentLegend — not repeated here
+    expect(html).not.toContain("única honesta")
+    expect(html).not.toContain("aceito · cor do agente")
     expect(html).toContain('viewBox="-50 -150 100 150"')
     expect(html).toContain("<pattern")
   })
@@ -168,6 +208,16 @@ describe("Scene 8 (tempo): MergeTimeStoryChart", () => {
     expect(logCodex.isLinear).toBe(false)
     expect(logCodex.ticks.map((t) => t.label)).toContain("1 min")
     expect(logCodex.ticks.map((t) => t.label)).toContain("7 dias")
+    // V-30: log ticks keep >= 15% of the axis between neighbours so "1 dia"/"7 dias" never crowd
+    for (let i = 1; i < logCodex.ticks.length; i++) {
+      expect(logCodex.ticks[i].pct - logCodex.ticks[i - 1].pct).toBeGreaterThanOrEqual(15)
+    }
+    // V-30: on narrow cards only the major ticks remain, >= 25% apart
+    const major = logCodex.ticks.filter((t) => !t.minor)
+    expect(major.map((t) => t.label)).toEqual(["1 min", "1 h", "1 dia"])
+    for (let i = 1; i < major.length; i++) {
+      expect(major[i].pct - major[i - 1].pct).toBeGreaterThanOrEqual(25)
+    }
     const codexLogRow = logCodex.rows.find((r) => r.agent === "Codex")!
     const copilotLogRow = logCodex.rows.find((r) => r.agent === "Copilot")!
     expect(codexLogRow.showUniverseDiamond).toBe(true)
@@ -242,6 +292,20 @@ describe("Scene 9 (muro): StarsWallChart", () => {
     const sortedEnd = [...from30.endLabels].sort((a, b) => a.y - b.y)
     for (let i = 1; i < sortedEnd.length; i++) {
       expect(sortedEnd[i].y - sortedEnd[i - 1].y).toBeGreaterThanOrEqual(20)
+    }
+
+    // V-24: end labels sit outside the last bucket's highlight band and are spaced >= 22px
+    const overview = buildStarsWallModel(data, scene.insights[0], "from30")
+    const lastBand = overview.highlightBands.find((b) => b.bucket === ">10k★")
+    expect(lastBand).toBeDefined()
+    const sortedOverview = [...overview.endLabels].sort((a, b) => a.y - b.y)
+    for (const lbl of sortedOverview) {
+      expect(lbl.x).toBeGreaterThan(lastBand!.x + lastBand!.width)
+      // "Claude Code 52%" at 18px bold ≈ 150px must fit inside the 900px viewBox
+      expect(lbl.x + 150).toBeLessThanOrEqual(900)
+    }
+    for (let i = 1; i < sortedOverview.length; i++) {
+      expect(sortedOverview[i].y - sortedOverview[i - 1].y).toBeGreaterThanOrEqual(22)
     }
 
     // Override selection focuses chosen agent and highlights 0★ and >10k★
@@ -324,11 +388,33 @@ describe("Scene 10 (revisao): ReviewStoryChart", () => {
       }),
     )
     expect(html).toContain("96,2%")
+    expect(html).toContain('class="review-states-callout"')
     expect(html).toContain("36,4%")
     expect(html).toContain("6,1%")
     expect(html).toContain("100%")
     expect(html).toContain('viewBox="-50 -150 100 150"')
     expect(html).toContain("<pattern")
+  })
+
+  it("V-20: uses the same review palette as BI card 7 (yellow hatch for 'pedindo mudanças')", () => {
+    const html = renderToStaticMarkup(
+      createElement(ReviewStoryChart, {
+        scene,
+        sceneIndex: 9,
+        insight: scene.insights[0],
+        scaleMode: "",
+        data,
+        onSelect: noopSelect,
+      }),
+    )
+    expect(html).toContain(`fill="${REVIEW_TYPE_COLORS.none}"`)
+    expect(html).toContain(`fill="${REVIEW_TYPE_COLORS.bot_only}"`)
+    expect(html).toContain(`fill="${REVIEW_TYPE_COLORS.human}"`)
+    expect(html).toMatch(
+      new RegExp(`class="hatch-fg"[^>]*fill="${REVIEW_TYPE_COLORS.human_changes}"`),
+    )
+    // The old bot-only stroke around "nenhuma" made both categories look alike.
+    expect(html).not.toContain("#8F9BBD")
   })
 
   it("activates merge without->with human review overlay on agent override", () => {
