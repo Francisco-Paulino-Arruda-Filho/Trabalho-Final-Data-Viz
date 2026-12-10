@@ -113,7 +113,15 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
       className="story-cover"
       style={{ paddingBottom: 64 }}
     >
-      <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
+      <div
+        style={{
+          flex: 1,
+          minWidth: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: "clamp(12px, 1.5vh, 20px)",
+        }}
+      >
         <div
           style={{
             fontFamily: "var(--font-mono)",
@@ -130,7 +138,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: 72,
+            fontSize: "clamp(40px, 4.8vw, 72px)",
             lineHeight: 1.02,
             fontWeight: 700,
             letterSpacing: "-0.02em",
@@ -143,7 +151,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: 28,
+            fontSize: "clamp(20px, 1.9vw, 28px)",
             lineHeight: 1.25,
             fontWeight: 700,
             color: "#232C45",
@@ -155,7 +163,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
         <p
           style={{
             margin: 0,
-            fontSize: 20,
+            fontSize: "clamp(16px, 1.35vw, 20px)",
             lineHeight: 1.45,
             color: "#36425F",
             maxWidth: 700,
@@ -215,7 +223,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
             type="button"
             onClick={handleStart}
             style={{
-              minHeight: 56,
+              minHeight: "clamp(44px, 5vh, 56px)",
               padding: "0 28px",
               border: 0,
               borderRadius: 999,
@@ -248,7 +256,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
             type="button"
             onClick={handleAutoplay}
             style={{
-              minHeight: 56,
+              minHeight: "clamp(44px, 5vh, 56px)",
               padding: "0 24px",
               border: 0,
               borderRadius: 999,
@@ -265,7 +273,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
             type="button"
             onClick={handleDashboard}
             style={{
-              minHeight: 56,
+              minHeight: "clamp(44px, 5vh, 56px)",
               padding: "0 24px",
               border: "2px solid #232C45",
               borderRadius: 999,

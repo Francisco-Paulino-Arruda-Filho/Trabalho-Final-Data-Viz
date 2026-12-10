@@ -176,7 +176,7 @@ export function TopBar({ data, biSelectedAgents }: TopBarProps) {
           })}
         </nav>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, overflowX: "auto" }}>
           <button
             type="button"
             className="story-nav-btn"
@@ -285,6 +285,7 @@ export function TopBar({ data, biSelectedAgents }: TopBarProps) {
                   <button
                     key={idx}
                     type="button"
+                    className="story-insight-dot"
                     onClick={() => goToStep(targetStep)}
                     aria-label={`Insight ${idx}${idx === 0 ? " (visão geral)" : ""}${ins.isExtra ? " (extra, pode pular)" : ""}`}
                     aria-current={isCurrent ? "step" : undefined}
@@ -315,7 +316,10 @@ export function TopBar({ data, biSelectedAgents }: TopBarProps) {
           )}
 
           <span style={{ flex: 1 }} />
-          <span style={{ fontSize: 16, color: "#4A5677", whiteSpace: "nowrap" }}>
+          <span
+            className="story-header-hint"
+            style={{ fontSize: 16, color: "#4A5677", whiteSpace: "nowrap" }}
+          >
             role ↓ · ← → ↑ ↓ · espaço = auto
           </span>
         </div>

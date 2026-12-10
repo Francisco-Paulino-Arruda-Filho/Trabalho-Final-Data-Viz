@@ -546,7 +546,7 @@ export function RhythmCalendarChart({
         position: "relative",
         width: "100%",
         height: "100%",
-        minHeight: 340,
+        minHeight: 160,
         display: "flex",
         flexDirection: "column",
         gap: 6,

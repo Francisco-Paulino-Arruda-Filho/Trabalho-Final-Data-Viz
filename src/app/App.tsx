@@ -46,6 +46,11 @@ const BI_STEP_INDEX = Math.max(
 const TOP_CHROME_OFFSET_PX = 166
 const PROGRAMMATIC_SCROLL_LOCK_MS = 750
 
+function getTopChromeOffset(): number {
+  const header = document.querySelector<HTMLElement>(".story-header")
+  return header ? header.getBoundingClientRect().height : TOP_CHROME_OFFSET_PX
+}
+
 /**
  * Maps each guided scene's chart kind to its reactive D3 storytelling chart component.
  */
@@ -141,11 +146,6 @@ function StoryExperience({
       (entries) => {
         if (Date.now() < programmaticScrollUntilRef.current) return
 
-        let bestStep: number | null = null
-        let bestRatio = 0
-
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
         const biTarget = root.querySelector<HTMLElement>(`[data-step-index="${BI_STEP_INDEX}"]`)
         const biRect = biTarget?.getBoundingClientRect()
         if (biRect && biRect.top <= window.innerHeight * 0.55 && biRect.bottom > 180) {
@@ -153,6 +153,11 @@ function StoryExperience({
           return
         }
 
+        let bestStep: number | null = null
+        let bestRatio = 0
+
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
           const rawStep = (entry.target as HTMLElement).dataset.stepIndex
           const parsedStep = rawStep !== undefined ? Number.parseInt(rawStep, 10) : Number.NaN
           if (Number.isNaN(parsedStep)) continue
@@ -265,15 +270,16 @@ export function AppShell({
     if (!targetEl) return
 
     const stepEntry = STEPS[targetStep]
+    const chromeOffset = getTopChromeOffset()
     if (targetStep === BI_STEP_INDEX) {
-      const top = targetEl.getBoundingClientRect().top + window.scrollY - TOP_CHROME_OFFSET_PX
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - chromeOffset
       window.scrollTo({ top: Math.max(0, top), behavior })
       return
     }
 
     if (stepEntry && stepEntry.insightIndex === 0) {
       const sceneSection = targetEl.closest<HTMLElement>(".story-scene") ?? targetEl
-      const top = sceneSection.getBoundingClientRect().top + window.scrollY - TOP_CHROME_OFFSET_PX
+      const top = sceneSection.getBoundingClientRect().top + window.scrollY - chromeOffset
       window.scrollTo({ top: Math.max(0, top), behavior })
       return
     }

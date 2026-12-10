@@ -15,11 +15,11 @@ export interface KpiCalloutModel {
   rows: CalloutRow[]
   isLargeBiasBox: boolean
   positionStyle: {
-    left?: number
-    right?: number
-    top?: number
-    bottom?: number
-    width: number
+    left?: number | string
+    right?: number | string
+    top?: number | string
+    bottom?: number | string
+    width: number | string
     padding?: string
   }
 }
@@ -285,14 +285,23 @@ export function buildKpiCalloutModel(
   const isLargeBiasBox = calloutId === "vies"
   const positionStyle =
     chartKind === "repos"
-      ? { left: 430, bottom: 44, width: 440 }
+      ? { right: 12, bottom: 44, width: "min(440px, 56%)" }
       : chartKind === "migration"
-        ? { right: 0, bottom: 0, width: 400 }
+        ? { right: 0, bottom: 0, width: "min(400px, 54%)" }
         : chartKind === "review"
-          ? { right: 0, top: 0, width: 420 }
+          ? { right: 0, top: 0, width: "min(420px, 56%)" }
           : isLargeBiasBox
-            ? { left: 110, top: 30, width: 700, padding: "16px 24px" }
-            : { left: 100, top: 16, width: 440 }
+            ? {
+                left: "clamp(12px, 8%, 110px)",
+                top: 20,
+                width: "min(700px, calc(100% - 24px))",
+                padding: "14px 20px",
+              }
+            : {
+                left: "clamp(12px, 8%, 100px)",
+                top: 16,
+                width: "min(440px, calc(100% - 24px))",
+              }
 
   return { rows, isLargeBiasBox, positionStyle }
 }
@@ -335,7 +344,10 @@ export function KpiCallout({ chartKind, calloutId, hasSelectionOverride, data }:
               justifyContent: "space-between",
               alignItems: "baseline",
               gap: 10,
-              fontSize: model.isLargeBiasBox && row.isHeader ? 18 : 16,
+              fontSize:
+                model.isLargeBiasBox && row.isHeader
+                  ? "clamp(15px, 1.25vw, 18px)"
+                  : "clamp(13px, 1.1vw, 16px)",
               color: "#E8ECF4",
             }}
           >

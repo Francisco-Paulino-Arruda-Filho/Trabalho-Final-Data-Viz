@@ -965,10 +965,10 @@ export function FactoryPanel({
           left: 0,
           right: 0,
           bottom: 0,
-          padding: "4px 12px",
+          padding: "3px 10px",
           background: "rgba(17,24,43,0.86)",
           color: "#E8ECF4",
-          fontSize: 16,
+          fontSize: "clamp(12px, 1.05vw, 16px)",
           lineHeight: 1.25,
         }}
       >

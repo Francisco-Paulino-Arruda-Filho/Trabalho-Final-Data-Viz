@@ -366,14 +366,14 @@ export function MigrationMatrixChart({
         position: "relative",
         width: "100%",
         height: "100%",
-        minHeight: 360,
+        minHeight: 170,
         display: "flex",
         flexDirection: "column",
         gap: 6,
       }}
       onMouseLeave={handleClearTooltip}
     >
-      <div style={{ position: "relative", flex: "1 1 auto", minHeight: 300 }}>
+      <div style={{ position: "relative", flex: "1 1 auto", minHeight: 150 }}>
         <svg
           ref={svgRef}
           viewBox={`0 0 ${model.width} ${model.height}`}

@@ -184,6 +184,7 @@ export function buildExplosionChartModel(
     })
   }
 
+  const labelStep = width < 680 ? 3 : 2
   const columns: ExplosionColumnModel[] = months.map((m, k) => {
     const x = xScale(m) ?? plotLeft
     const colW = xScale.bandwidth()
@@ -198,7 +199,13 @@ export function buildExplosionChartModel(
       axisLabel = prevHl ? shortMonthOnly(m) : `${formatMonthLabel(m)}${isPartial ? "*" : ""}`
     } else if (isPartial && !nextHl) {
       axisLabel = "dez/24*"
-    } else if (k >= 2 && k % 2 === 0 && !prevHl && !nextHl) {
+    } else if (
+      k >= labelStep &&
+      k % labelStep === 0 &&
+      !(k === 2 && width < 880) &&
+      !prevHl &&
+      !nextHl
+    ) {
       axisLabel = formatMonthLabel(m)
     }
 
@@ -473,7 +480,7 @@ export function ExplosionChart({
     <div
       ref={containerRef}
       className="story-d3-chart"
-      style={{ position: "relative", width: "100%", height: "100%", minHeight: 320 }}
+      style={{ position: "relative", width: "100%", height: "100%", minHeight: 160 }}
       onMouseLeave={handleClearTooltip}
     >
       <svg

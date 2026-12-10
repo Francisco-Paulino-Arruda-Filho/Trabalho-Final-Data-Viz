@@ -305,6 +305,7 @@ export function FilterChipsBar({
       >
         <button
           type="button"
+          className="story-action-btn"
           onClick={() => vm.canDisableAll && onDisableAll(vm.toggleableChips.map((c) => c.key))}
           aria-disabled={!vm.canDisableAll}
           style={{
@@ -325,6 +326,7 @@ export function FilterChipsBar({
 
         <button
           type="button"
+          className="story-action-btn"
           onClick={() => isModified && onRestore()}
           aria-disabled={!isModified}
           style={{

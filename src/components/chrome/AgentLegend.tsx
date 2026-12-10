@@ -207,6 +207,7 @@ export function AgentLegend({
   return (
     <div style={{ flex: "none", display: "flex", flexDirection: "column", gap: 4 }}>
       <div
+        className="story-legend-row"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -222,7 +223,7 @@ export function AgentLegend({
           <button
             key={btn.agent}
             type="button"
-            className="story-transition"
+            className="story-legend-btn story-transition"
             onClick={() => {
               if (btn.enabled) onSelectAgent(btn.agent)
             }}

@@ -173,7 +173,7 @@ export default function BiSection({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(460px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(440px, 100%), 1fr))",
           gap: "16px",
           alignItems: "start",
         }}

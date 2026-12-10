@@ -167,8 +167,8 @@ export function SceneShell({ sceneIndex, data, renderChart }: SceneShellProps) {
                   </div>
                   <h2
                     style={{
-                      margin: "4px 0 16px",
-                      fontSize: 26,
+                      margin: "4px 0 12px",
+                      fontSize: "clamp(20px, 1.8vw, 26px)",
                       lineHeight: 1.25,
                       fontWeight: 700,
                       color: "#1B2340",
@@ -193,7 +193,9 @@ export function SceneShell({ sceneIndex, data, renderChart }: SceneShellProps) {
                 style={{
                   fontFamily: "var(--font-display)",
                   fontWeight: 700,
-                  fontSize: ins.bigFontSize ?? "60px",
+                  fontSize: ins.bigFontSize
+                    ? `clamp(30px, 3.2vw, ${ins.bigFontSize})`
+                    : "clamp(38px, 4vw, 60px)",
                   lineHeight: 1,
                   letterSpacing: /^11/.test(ins.bigNumber) ? "0em" : "-0.03em",
                   color: "#232C45",
@@ -204,7 +206,13 @@ export function SceneShell({ sceneIndex, data, renderChart }: SceneShellProps) {
                 {ins.bigNumber}
               </div>
 
-              <div style={{ fontSize: 20, lineHeight: 1.45, color: "#2A3558" }}>
+              <div
+                style={{
+                  fontSize: "clamp(16px, 1.35vw, 20px)",
+                  lineHeight: 1.45,
+                  color: "#2A3558",
+                }}
+              >
                 {formatNarrativeText(ins.message)}
               </div>
 
@@ -224,9 +232,8 @@ export function SceneShell({ sceneIndex, data, renderChart }: SceneShellProps) {
               style={{
                 display: "flex",
                 alignItems: "baseline",
-                gap: 12,
-                whiteSpace: "nowrap",
-                overflow: "hidden",
+                flexWrap: "wrap",
+                gap: "4px 12px",
               }}
             >
               <span
@@ -234,17 +241,16 @@ export function SceneShell({ sceneIndex, data, renderChart }: SceneShellProps) {
                   fontFamily: "var(--font-mono)",
                   fontSize: 16,
                   color: "#AEB8CE",
+                  whiteSpace: "nowrap",
                 }}
               >
                 {scene.act} · cena {sceneIndex + 1}
               </span>
               <span
                 style={{
-                  fontSize: 20,
+                  fontSize: "clamp(17px, 1.4vw, 20px)",
                   fontWeight: 700,
                   color: "#FFFFFF",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
                 }}
               >
                 {scene.question}
