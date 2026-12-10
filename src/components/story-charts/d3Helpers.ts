@@ -1,6 +1,7 @@
 import { useEffect, useState, type RefObject } from "react"
 import type * as d3 from "d3"
 import { NAVY_SEQUENTIAL_SCALE } from "@/lib/colors"
+import { formatNumberPtBr, PT_BR_TIME_LOCALE } from "@/lib/locale"
 
 // ======================================================
 // 1. RESPONSIVE CHART SIZE & REDUCED MOTION
@@ -52,27 +53,15 @@ export function getTransitionMs(defaultMs = 500): number {
 // 2. BRAZILIAN PORTUGUESE NUMBER & DATE FORMATTERS
 // ======================================================
 
-const PT_MONTHS = [
-  "jan",
-  "fev",
-  "mar",
-  "abr",
-  "mai",
-  "jun",
-  "jul",
-  "ago",
-  "set",
-  "out",
-  "nov",
-  "dez",
-]
+const PT_MONTHS = PT_BR_TIME_LOCALE.shortMonths
 
+// Number formatting goes through the shared pt-BR d3.formatLocale (src/lib/locale.ts, V-15).
 export function formatInt(value: number): string {
-  return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+  return formatNumberPtBr(",.0f", Math.round(value))
 }
 
 export function formatDecimal(value: number, decimals = 1): string {
-  return value.toFixed(decimals).replace(".", ",")
+  return formatNumberPtBr(`.${decimals}f`, value)
 }
 
 export function formatCompact(value: number): string {

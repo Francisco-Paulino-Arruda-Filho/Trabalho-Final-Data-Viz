@@ -74,8 +74,13 @@ describe("theme and navy scales", () => {
     ])
   })
 
-  it("REVIEW_NAVY_COLORS has 4 hex stops", () => {
-    expect(REVIEW_NAVY_COLORS).toEqual(["#5D6C95", "#8F9BBD", "#CBD3E4", "#7C88A6"])
+  it("V-20: REVIEW_NAVY_COLORS reuses the review-type palette (none, bot_only, human, human_changes)", () => {
+    expect(REVIEW_NAVY_COLORS).toEqual([
+      REVIEW_TYPE_COLORS.none,
+      REVIEW_TYPE_COLORS.bot_only,
+      REVIEW_TYPE_COLORS.human,
+      REVIEW_TYPE_COLORS.human_changes,
+    ])
   })
 
   it("OUTCOME_NAVY_COLORS has entries for merged, closed, and open", () => {
@@ -101,6 +106,43 @@ describe("outcomes", () => {
   })
 })
 
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrast(a: string, b: string) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+describe("V-02: outcome palette does not collide with agent palette", () => {
+  it("no outcome color reuses an agent color", () => {
+    const agentColors = Object.values(AGENT_COLORS).map((c) => c.toUpperCase())
+    for (const c of OUTCOME_COLORS) expect(agentColors).not.toContain(c.toUpperCase())
+  })
+
+  it("outcome colors are neutrals (low chroma), never agent hues like teal/orange", () => {
+    for (const c of OUTCOME_COLORS) {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThanOrEqual(0x40)
+    }
+  })
+
+  it("luminance is ordered merged > closed > open", () => {
+    const [merged, closed, open] = OUTCOME_COLORS.map(luminance)
+    expect(merged).toBeGreaterThan(closed)
+    expect(closed).toBeGreaterThan(open)
+  })
+
+  it("every outcome segment reaches 3:1 against the navy card", () => {
+    for (const c of OUTCOME_COLORS) expect(contrast(c, NAVY_BG)).toBeGreaterThanOrEqual(3)
+  })
+})
+
 describe("review types", () => {
   it("REVIEW_TYPE_COLORS has exactly the keys of REVIEW_TYPES", () => {
     expect(Object.keys(REVIEW_TYPE_COLORS).sort()).toEqual([...REVIEW_TYPES].sort())
@@ -116,6 +158,46 @@ describe("review types", () => {
     reviewTypeColorScale.domain.forEach((d, i) => {
       expect(reviewTypeColorScale.range[i]).toBe(REVIEW_TYPE_COLORS[d])
     })
+  })
+
+  it("V-20: luminance is ordered none < bot_only < human", () => {
+    const [none, bot, human] = ["none", "bot_only", "human"].map((k) =>
+      luminance(REVIEW_TYPE_COLORS[k]),
+    )
+    expect(none).toBeLessThan(bot)
+    expect(bot).toBeLessThan(human)
+  })
+
+  it("V-20: every review segment reaches 3:1 against the navy card", () => {
+    for (const c of Object.values(REVIEW_TYPE_COLORS))
+      expect(contrast(c, NAVY_BG)).toBeGreaterThanOrEqual(3)
+  })
+
+  it("V-20: adjacent ordered segments are clearly separated (≥ 1,8:1; navy separator gives 3:1)", () => {
+    expect(contrast(REVIEW_TYPE_COLORS.none, REVIEW_TYPE_COLORS.bot_only)).toBeGreaterThanOrEqual(
+      1.8,
+    )
+    expect(contrast(REVIEW_TYPE_COLORS.bot_only, REVIEW_TYPE_COLORS.human)).toBeGreaterThanOrEqual(
+      1.8,
+    )
+  })
+
+  it("V-20: 'human_changes' is the yellow highlight and 'unknown' is a neutral gray", () => {
+    expect(REVIEW_TYPE_COLORS.human_changes).toBe(HIGHLIGHT_COLOR)
+    const chroma = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+      return Math.max(r, g, b) - Math.min(r, g, b)
+    }
+    // "Não classificado" is a pure gray; the ordered review ramp is visibly bluish.
+    expect(chroma(REVIEW_TYPE_COLORS.unknown)).toBeLessThanOrEqual(4)
+    for (const k of ["none", "bot_only"])
+      expect(chroma(REVIEW_TYPE_COLORS[k])).toBeGreaterThanOrEqual(0x28)
+  })
+
+  it("V-20: review colors never reuse an agent color", () => {
+    const agentColors = Object.values(AGENT_COLORS).map((c) => c.toUpperCase())
+    for (const c of Object.values(REVIEW_TYPE_COLORS))
+      expect(agentColors).not.toContain(c.toUpperCase())
   })
 
   it("REVIEW_TYPE_LABEL_EXPR has an entry for each type", () => {
