@@ -1,0 +1,106 @@
+{
+  "consulta": "is:pr \"Co-Authored-By: Claude\" created:2025-09-01..2025-09-30",
+  "coletado_em": "2026-12-09T22:56:51+00:00",
+  "resposta": {
+    "total_count": 3002,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412",
+        "repository_url": "https://api.github.com/repos/openshift/machine-api-operator",
+        "labels_url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412/labels{/name}",
+        "comments_url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412/comments",
+        "events_url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412/events",
+        "html_url": "https://github.com/openshift/machine-api-operator/pull/1412",
+        "id": 3394934275,
+        "node_id": "PR_kwDOCHChB86nbF9j",
+        "number": 1412,
+        "title": "SPLAT-2577: Add additional E2E tests for vSphere VM-Host zonal affinity",
+        "user": {
+          "login": "jcpowermac",
+          "id": 5401402,
+          "node_id": "MDQ6VXNlcjU0MDE0MDI=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5401402?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/jcpowermac",
+          "html_url": "https://github.com/jcpowermac",
+          "followers_url": "https://api.github.com/users/jcpowermac/followers",
+          "following_url": "https://api.github.com/users/jcpowermac/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jcpowermac/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/jcpowermac/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jcpowermac/subscriptions",
+          "organizations_url": "https://api.github.com/users/jcpowermac/orgs",
+          "repos_url": "https://api.github.com/users/jcpowermac/repos",
+          "events_url": "https://api.github.com/users/jcpowermac/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/jcpowermac/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 999956514,
+            "node_id": "MDU6TGFiZWw5OTk5NTY1MTQ=",
+            "url": "https://api.github.com/repos/openshift/machine-api-operator/labels/lifecycle/rotten",
+            "name": "lifecycle/rotten",
+            "color": "604460",
+            "default": false,
+            "description": "Denotes an issue or PR that has aged beyond stale and will be auto-closed.",
+            "archived_at": null,
+            "archived_by": null
+          },
+          {
+            "id": 4969762322,
+            "node_id": "LA_kwDOCHChB88AAAABKDiOEg",
+            "url": "https://api.github.com/repos/openshift/machine-api-operator/labels/jira/valid-reference",
+            "name": "jira/valid-reference",
+            "color": "15dd18",
+            "default": false,
+            "description": "Indicates that this PR references a valid Jira ticket of any type.",
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 21,
+        "created_at": "2025-09-08T16:46:43Z",
+        "updated_at": "2026-11-20T08:30:41Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/openshift/machine-api-operator/pulls/1412",
+          "html_url": "https://github.com/openshift/machine-api-operator/pull/1412",
+          "diff_url": "https://github.com/openshift/machine-api-operator/pull/1412.diff",
+          "patch_url": "https://github.com/openshift/machine-api-operator/pull/1412.patch",
+          "merged_at": null
+        },
+        "body": "This change introduces comprehensive E2E tests for the vSphere VM-Host\r\nzonal topology feature. The tests validate that VMs are correctly placed\r\nin their designated VM groups based on failure domain configuration,\r\nverify that VM-Host affinity rules are properly configured and enforced\r\nbetween VM groups and host groups, ensure the Machine API respects zonal\r\nconstraints during provisioning and scaling operations, and check that\r\nthe cluster has proper zone failure resilience configuration with nodes\r\ndistributed across multiple zones. The tests include appropriate skipping\r\nlogic for failure domains that don't have HostGroup ZoneAffinity configured.\r\n\r\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>",
+        "reactions": {
+          "url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/openshift/machine-api-operator/issues/1412/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

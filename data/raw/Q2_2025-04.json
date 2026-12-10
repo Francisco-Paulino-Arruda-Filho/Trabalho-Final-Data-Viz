@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr in:body \"Generated with Claude Code\" created:2025-04-01..2025-04-30",
+  "coletado_em": "2026-12-09T22:53:15+00:00",
+  "resposta": {
+    "total_count": 1216,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142",
+        "repository_url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents",
+        "labels_url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142/labels{/name}",
+        "comments_url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142/comments",
+        "events_url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142/events",
+        "html_url": "https://github.com/e2b-dev/awesome-ai-agents/pull/142",
+        "id": 2999377372,
+        "node_id": "PR_kwDOJxGEJ86S03mn",
+        "number": 142,
+        "title": "add MindPal",
+        "user": {
+          "login": "sylviangth",
+          "id": 111867146,
+          "node_id": "U_kgDOBqr1Cg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/111867146?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/sylviangth",
+          "html_url": "https://github.com/sylviangth",
+          "followers_url": "https://api.github.com/users/sylviangth/followers",
+          "following_url": "https://api.github.com/users/sylviangth/following{/other_user}",
+          "gists_url": "https://api.github.com/users/sylviangth/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/sylviangth/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/sylviangth/subscriptions",
+          "organizations_url": "https://api.github.com/users/sylviangth/orgs",
+          "repos_url": "https://api.github.com/users/sylviangth/repos",
+          "events_url": "https://api.github.com/users/sylviangth/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/sylviangth/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-04-16T11:41:58Z",
+        "updated_at": "2026-11-28T10:52:29Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "NONE",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/pulls/142",
+          "html_url": "https://github.com/e2b-dev/awesome-ai-agents/pull/142",
+          "diff_url": "https://github.com/e2b-dev/awesome-ai-agents/pull/142.diff",
+          "patch_url": "https://github.com/e2b-dev/awesome-ai-agents/pull/142.patch",
+          "merged_at": null
+        },
+        "body": "Adds MindPal (https://mindpal.space) to the closed-source section, in the list's existing format. Refreshed on 2026-11-28: rebased on current main, current description and links. I work on MindPal.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/e2b-dev/awesome-ai-agents/issues/142/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

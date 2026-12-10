@@ -1,0 +1,36 @@
+mes,consulta_id,consulta,total_count,incomplete_results,coletado_em
+2025-03,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-03-01..2025-03-31",171,False,2026-12-09T22:52:53+00:00
+2025-03,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-03-01..2025-03-31",1112,False,2026-12-09T22:52:56+00:00
+2025-03,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-03-01..2025-03-31",845,False,2026-12-09T22:53:00+00:00
+2025-03,C1,is:pr head:codex/ created:2025-03-01..2025-03-31,0,False,2026-12-09T22:53:04+00:00
+2025-03,C2,is:pr author:devin-ai-integration[bot] created:2025-03-01..2025-03-31,3188,False,2026-12-09T22:53:08+00:00
+2025-04,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-04-01..2025-04-30",42,False,2026-12-09T22:53:12+00:00
+2025-04,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-04-01..2025-04-30",1216,False,2026-12-09T22:53:15+00:00
+2025-04,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-04-01..2025-04-30",983,False,2026-12-09T22:53:19+00:00
+2025-04,C1,is:pr head:codex/ created:2025-04-01..2025-04-30,2,False,2026-12-09T22:53:23+00:00
+2025-04,C2,is:pr author:devin-ai-integration[bot] created:2025-04-01..2025-04-30,4891,False,2026-12-09T22:54:30+00:00
+2025-05,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-05-01..2025-05-31",301,False,2026-12-09T22:54:34+00:00
+2025-05,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-05-01..2025-05-31",4529,False,2026-12-09T22:54:37+00:00
+2025-05,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-05-01..2025-05-31",3670,False,2026-12-09T22:54:41+00:00
+2025-05,C1,is:pr head:codex/ created:2025-05-01..2025-05-31,58894,False,2026-12-09T22:54:45+00:00
+2025-05,C2,is:pr author:devin-ai-integration[bot] created:2025-05-01..2025-05-31,5222,False,2026-12-09T22:54:48+00:00
+2025-06,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-06-01..2025-06-30",1147,False,2026-12-09T22:54:52+00:00
+2025-06,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-06-01..2025-06-30",21610,False,2026-12-09T22:54:55+00:00
+2025-06,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-06-01..2025-06-30",18790,False,2026-12-09T22:54:59+00:00
+2025-06,C1,is:pr head:codex/ created:2025-06-01..2025-06-30,375368,False,2026-12-09T22:55:03+00:00
+2025-06,C2,is:pr author:devin-ai-integration[bot] created:2025-06-01..2025-06-30,3681,False,2026-12-09T22:55:07+00:00
+2025-07,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-07-01..2025-07-31",2547,False,2026-12-09T22:55:10+00:00
+2025-07,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-07-01..2025-07-31",33637,False,2026-12-09T22:55:13+00:00
+2025-07,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-07-01..2025-07-31",29136,False,2026-12-09T22:55:17+00:00
+2025-07,C1,is:pr head:codex/ created:2025-07-01..2025-07-31,250932,False,2026-12-09T22:55:21+00:00
+2025-07,C2,is:pr author:devin-ai-integration[bot] created:2025-07-01..2025-07-31,3785,False,2026-12-09T22:55:26+00:00
+2025-08,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-08-01..2025-08-31",3353,False,2026-12-09T22:56:32+00:00
+2025-08,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-08-01..2025-08-31",36052,False,2026-12-09T22:56:36+00:00
+2025-08,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-08-01..2025-08-31",30838,False,2026-12-09T22:56:39+00:00
+2025-08,C1,is:pr head:codex/ created:2025-08-01..2025-08-31,343501,False,2026-12-09T22:56:43+00:00
+2025-08,C2,is:pr author:devin-ai-integration[bot] created:2025-08-01..2025-08-31,4262,False,2026-12-09T22:56:48+00:00
+2025-09,Q1,"is:pr ""Co-Authored-By: Claude"" created:2025-09-01..2025-09-30",3002,False,2026-12-09T22:56:51+00:00
+2025-09,Q2,"is:pr in:body ""Generated with Claude Code"" created:2025-09-01..2025-09-30",29828,False,2026-12-09T22:56:54+00:00
+2025-09,Q3,"is:pr is:merged in:body ""Generated with Claude Code"" created:2025-09-01..2025-09-30",24727,False,2026-12-09T22:56:58+00:00
+2025-09,C1,is:pr head:codex/ created:2025-09-01..2025-09-30,338076,False,2026-12-09T22:57:02+00:00
+2025-09,C2,is:pr author:devin-ai-integration[bot] created:2025-09-01..2025-09-30,3375,False,2026-12-09T22:57:06+00:00

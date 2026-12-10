@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr \"Co-Authored-By: Claude\" created:2025-04-01..2025-04-30",
+  "coletado_em": "2026-12-09T22:53:12+00:00",
+  "resposta": {
+    "total_count": 42,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1",
+        "repository_url": "https://api.github.com/repos/jakemannix/ColBERT",
+        "labels_url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1/labels{/name}",
+        "comments_url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1/comments",
+        "events_url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1/events",
+        "html_url": "https://github.com/jakemannix/ColBERT/pull/1",
+        "id": 2997194034,
+        "node_id": "PR_kwDON-UUYc6Stcq4",
+        "number": 1,
+        "title": "Add faceting and metadata support to ColBERT",
+        "user": {
+          "login": "jakemannix",
+          "id": 69129,
+          "node_id": "MDQ6VXNlcjY5MTI5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/69129?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/jakemannix",
+          "html_url": "https://github.com/jakemannix",
+          "followers_url": "https://api.github.com/users/jakemannix/followers",
+          "following_url": "https://api.github.com/users/jakemannix/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jakemannix/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/jakemannix/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jakemannix/subscriptions",
+          "organizations_url": "https://api.github.com/users/jakemannix/orgs",
+          "repos_url": "https://api.github.com/users/jakemannix/repos",
+          "events_url": "https://api.github.com/users/jakemannix/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/jakemannix/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-04-15T17:56:34Z",
+        "updated_at": "2025-04-15T17:56:34Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/jakemannix/ColBERT/pulls/1",
+          "html_url": "https://github.com/jakemannix/ColBERT/pull/1",
+          "diff_url": "https://github.com/jakemannix/ColBERT/pull/1.diff",
+          "patch_url": "https://github.com/jakemannix/ColBERT/pull/1.patch",
+          "merged_at": null
+        },
+        "body": "    Add faceting and metadata support to ColBERT\r\n    \r\n    - Added metadata support to Collection class with JSONL loading/saving\r\n    - Implemented faceted search in Searcher with filtering capabilities\r\n    - Added supporting methods for facet computation and filtering\r\n    - Created comprehensive tests for collection metadata and faceting\r\n    - Added pyproject.toml for better package management\r\n    \r\n    🤖 Generated with Claude Code\r\n    Co-Authored-By: Claude <noreply@anthropic.com>\r\n    \r\n    ---\r\n    \r\n        Add faceting benchmarks and test infrastructure\r\n    \r\n    - Added script to generate synthetic datasets for faceting benchmarks\r\n    - Created pytest fixture for loading benchmark data with --benchmark-data-dir option\r\n    - Implemented test suite for metadata filtering and faceted search\r\n    - Added documentation on using metadata and faceting features\r\n    - Configured directory structure for storing benchmark test data\r\n    \r\n    🤖 Generated with Claude Code\r\n    Co-Authored-By: Claude <noreply@anthropic.com>\r\n    \r\n    ---\r\n\r\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/jakemannix/ColBERT/issues/1/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr in:body \"Generated with Claude Code\" created:2025-08-01..2025-08-31",
+  "coletado_em": "2026-12-09T22:56:36+00:00",
+  "resposta": {
+    "total_count": 36052,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16",
+        "repository_url": "https://api.github.com/repos/meltylabs/conductor-tutorial",
+        "labels_url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16/labels{/name}",
+        "comments_url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16/comments",
+        "events_url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16/events",
+        "html_url": "https://github.com/meltylabs/conductor-tutorial/pull/16",
+        "id": 3294967417,
+        "node_id": "PR_kwDOPKbQgs6iS5wQ",
+        "number": 16,
+        "title": "Update README.md to say hi",
+        "user": {
+          "login": "omidmogasemi",
+          "id": 11023620,
+          "node_id": "MDQ6VXNlcjExMDIzNjIw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/11023620?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/omidmogasemi",
+          "html_url": "https://github.com/omidmogasemi",
+          "followers_url": "https://api.github.com/users/omidmogasemi/followers",
+          "following_url": "https://api.github.com/users/omidmogasemi/following{/other_user}",
+          "gists_url": "https://api.github.com/users/omidmogasemi/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/omidmogasemi/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/omidmogasemi/subscriptions",
+          "organizations_url": "https://api.github.com/users/omidmogasemi/orgs",
+          "repos_url": "https://api.github.com/users/omidmogasemi/repos",
+          "events_url": "https://api.github.com/users/omidmogasemi/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/omidmogasemi/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-08-06T02:28:44Z",
+        "updated_at": "2026-11-19T14:08:40Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/meltylabs/conductor-tutorial/pulls/16",
+          "html_url": "https://github.com/meltylabs/conductor-tutorial/pull/16",
+          "diff_url": "https://github.com/meltylabs/conductor-tutorial/pull/16.diff",
+          "patch_url": "https://github.com/meltylabs/conductor-tutorial/pull/16.patch",
+          "merged_at": null
+        },
+        "body": "## Summary\n- Updated README.md to simply say \"hi\"\n\n## Test plan\n- Open README.md and verify it displays \"hi\"\n\n🤖 Generated with [Claude Code](https://claude.ai/code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/meltylabs/conductor-tutorial/issues/16/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

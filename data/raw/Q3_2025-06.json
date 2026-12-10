@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-06-01..2025-06-30",
+  "coletado_em": "2026-12-09T22:54:59+00:00",
+  "resposta": {
+    "total_count": 18790,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2",
+        "repository_url": "https://api.github.com/repos/mary-lev/mary-lev.github.io",
+        "labels_url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2/labels{/name}",
+        "comments_url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2/comments",
+        "events_url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2/events",
+        "html_url": "https://github.com/mary-lev/mary-lev.github.io/pull/2",
+        "id": 3165934530,
+        "node_id": "PR_kwDOLE8bZ86bjPvL",
+        "number": 2,
+        "title": "Update CV with conferences, publications, and SysBlok articles",
+        "user": {
+          "login": "mary-lev",
+          "id": 8146716,
+          "node_id": "MDQ6VXNlcjgxNDY3MTY=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/8146716?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mary-lev",
+          "html_url": "https://github.com/mary-lev",
+          "followers_url": "https://api.github.com/users/mary-lev/followers",
+          "following_url": "https://api.github.com/users/mary-lev/following{/other_user}",
+          "gists_url": "https://api.github.com/users/mary-lev/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/mary-lev/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/mary-lev/subscriptions",
+          "organizations_url": "https://api.github.com/users/mary-lev/orgs",
+          "repos_url": "https://api.github.com/users/mary-lev/repos",
+          "events_url": "https://api.github.com/users/mary-lev/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/mary-lev/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-06-22T12:44:37Z",
+        "updated_at": "2026-12-06T03:09:18Z",
+        "closed_at": "2025-06-22T12:46:01Z",
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/pulls/2",
+          "html_url": "https://github.com/mary-lev/mary-lev.github.io/pull/2",
+          "diff_url": "https://github.com/mary-lev/mary-lev.github.io/pull/2.diff",
+          "patch_url": "https://github.com/mary-lev/mary-lev.github.io/pull/2.patch",
+          "merged_at": "2025-06-22T12:46:01Z"
+        },
+        "body": "🤖 Generated with [Claude Code](https://claude.ai/code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/mary-lev/mary-lev.github.io/issues/2/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

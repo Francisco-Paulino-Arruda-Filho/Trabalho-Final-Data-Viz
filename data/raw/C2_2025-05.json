@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-05-01..2025-05-31",
+  "coletado_em": "2026-12-09T22:54:48+00:00",
+  "resposta": {
+    "total_count": 5222,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/zx8086/capellaql/issues/21",
+        "repository_url": "https://api.github.com/repos/zx8086/capellaql",
+        "labels_url": "https://api.github.com/repos/zx8086/capellaql/issues/21/labels{/name}",
+        "comments_url": "https://api.github.com/repos/zx8086/capellaql/issues/21/comments",
+        "events_url": "https://api.github.com/repos/zx8086/capellaql/issues/21/events",
+        "html_url": "https://github.com/zx8086/capellaql/pull/21",
+        "id": 3106212638,
+        "node_id": "PR_kwDOMnRcZs6YbddO",
+        "number": 21,
+        "title": "Implement Zod-based configuration pattern with validation and defaults",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 2,
+        "created_at": "2025-05-31T23:40:29Z",
+        "updated_at": "2025-05-31T23:49:56Z",
+        "closed_at": "2025-05-31T23:49:51Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/zx8086/capellaql/pulls/21",
+          "html_url": "https://github.com/zx8086/capellaql/pull/21",
+          "diff_url": "https://github.com/zx8086/capellaql/pull/21.diff",
+          "patch_url": "https://github.com/zx8086/capellaql/pull/21.patch",
+          "merged_at": "2025-05-31T23:49:51Z"
+        },
+        "body": "# Implement Zod-based Configuration Pattern with Validation and Defaults\n\nThis PR implements the configuration pattern from the reference [mcp-server-couchbase repository](https://github.com/zx8086/mcp-server-couchbase/blob/master/src/config.ts) into the capellaql project.\n\n## Changes Made\n\n### ✅ Added Zod Dependency\n- Added `zod@3.25.43` for comprehensive schema validation\n\n### ✅ Enhanced Configuration Types\n- Extended `src/models/types.ts` with Zod schemas for validation\n- Added `ApplicationConfigSchema`, `CapellaConfigSchema`, and `OpenTelemetryConfigSchema`\n- Maintained backward compatibility with existing `Config` interface\n\n### ✅ Completely Rewrote Configuration Loading\n- Replaced simple getter-based approach in `src/config.ts` with robust validation pattern\n- Added environment variable mapping for clear configuration management\n- Implemented default values for all configuration options\n- Added comprehensive error handling with detailed logging\n\n### ✅ Removed Deprecated Utilities\n- Removed `src/utils/getEnv.ts` as it's no longer needed\n- All environment variable handling now centralized in the new config pattern\n\n## Benefits\n\n- **Type Safety**: Runtime validation ensures configuration matches expected types\n- **Default Values**: Application can start with sensible defaults when environment variables are missing\n- **Better Error Messages**: Clear validation errors help with debugging configuration issues\n- **Maintainability**: Centralized configuration management with explicit environment variable mapping\n- **Backward Compatibility**: Existing code using `config.application.PORT`, `config.capella.COUCHBASE_URL`, etc. continues to work unchanged\n\n## Testing Results\n\n✅ **Build Success**: `bun run build` completed without errors  \n✅ **Application Startup**: `bun run dev` starts successfully with new configuration pattern  \n✅ **Configuration Loading**: Shows \"Configuration loaded successfully\" with proper validation  \n✅ **Backward Compatibility**: All existing config usage throughout codebase remains functional  \n\nThe application successfully loads configuration with validation and falls back to defaults when environment variables are not available, demonstrating the robustness of the new pattern.\n\n## Files Changed\n\n- `package.json` - Added zod dependency\n- `src/models/types.ts` - Added Zod schemas for validation\n- `src/config.ts` - Complete rewrite with validation pattern\n- `src/utils/getEnv.ts` - Removed (no longer needed)\n\n---\n\n**Link to Devin run**: https://app.devin.ai/sessions/0bdfb98feb4140b098c4f27be17bb56b\n**Requested by**: Simon Owusu (zx8086@mac.com)\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/zx8086/capellaql/issues/21/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/zx8086/capellaql/issues/21/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr in:body \"Generated with Claude Code\" created:2025-05-01..2025-05-31",
+  "coletado_em": "2026-12-09T22:54:37+00:00",
+  "resposta": {
+    "total_count": 4529,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754",
+        "repository_url": "https://api.github.com/repos/valor-software/ngx-bootstrap",
+        "labels_url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754/labels{/name}",
+        "comments_url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754/comments",
+        "events_url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754/events",
+        "html_url": "https://github.com/valor-software/ngx-bootstrap/pull/6754",
+        "id": 3092211575,
+        "node_id": "PR_kwDOAmiBbs6XsRXN",
+        "number": 6754,
+        "title": "fix(build): replace deprecated SCSS @import with @use statements",
+        "user": {
+          "login": "valorkin",
+          "id": 1107171,
+          "node_id": "MDQ6VXNlcjExMDcxNzE=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1107171?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/valorkin",
+          "html_url": "https://github.com/valorkin",
+          "followers_url": "https://api.github.com/users/valorkin/followers",
+          "following_url": "https://api.github.com/users/valorkin/following{/other_user}",
+          "gists_url": "https://api.github.com/users/valorkin/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/valorkin/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/valorkin/subscriptions",
+          "organizations_url": "https://api.github.com/users/valorkin/orgs",
+          "repos_url": "https://api.github.com/users/valorkin/repos",
+          "events_url": "https://api.github.com/users/valorkin/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/valorkin/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 2,
+        "created_at": "2025-05-26T23:44:24Z",
+        "updated_at": "2026-12-08T13:28:39Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/valor-software/ngx-bootstrap/pulls/6754",
+          "html_url": "https://github.com/valor-software/ngx-bootstrap/pull/6754",
+          "diff_url": "https://github.com/valor-software/ngx-bootstrap/pull/6754.diff",
+          "patch_url": "https://github.com/valor-software/ngx-bootstrap/pull/6754.patch",
+          "merged_at": null
+        },
+        "body": "## Summary\n- Replace deprecated `@import` with modern `@use` statements in all SCSS files\n- Fix Sass deprecation warnings during build process  \n- Use `as *` syntax for variables to maintain existing functionality\n- Move `@use` statements to top of files as required by Sass specification\n\n## Changes Made\n- Updated `style.scss`, `sidebar.scss`, `common-styles.scss`, and `adaptive.scss`\n- Updated datepicker SCSS files: `bs-datepicker.scss` and `mixins.scss`\n- Eliminated all Sass @import deprecation warnings from build output\n\n## Test plan\n- [x] Build completes successfully without deprecation warnings\n- [x] All lint checks pass\n- [x] All unit tests pass\n- [x] Styles render correctly (no visual regressions)\n\n🤖 Generated with [Claude Code](https://claude.ai/code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/valor-software/ngx-bootstrap/issues/6754/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

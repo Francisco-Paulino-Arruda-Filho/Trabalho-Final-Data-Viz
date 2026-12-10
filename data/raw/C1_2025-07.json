@@ -1,0 +1,95 @@
+{
+  "consulta": "is:pr head:codex/ created:2025-07-01..2025-07-31",
+  "coletado_em": "2026-12-09T22:55:21+00:00",
+  "resposta": {
+    "total_count": 250932,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110",
+        "repository_url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite",
+        "labels_url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110/labels{/name}",
+        "comments_url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110/comments",
+        "events_url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110/events",
+        "html_url": "https://github.com/hassantennn/WkwearsSEOWebsite/pull/110",
+        "id": 3282027984,
+        "node_id": "PR_kwDOPPXIEM6hnqJ5",
+        "number": 110,
+        "title": "feat: add infinite scroll to products",
+        "user": {
+          "login": "hassantennn",
+          "id": 158739616,
+          "node_id": "U_kgDOCXYsoA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/158739616?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/hassantennn",
+          "html_url": "https://github.com/hassantennn",
+          "followers_url": "https://api.github.com/users/hassantennn/followers",
+          "following_url": "https://api.github.com/users/hassantennn/following{/other_user}",
+          "gists_url": "https://api.github.com/users/hassantennn/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/hassantennn/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/hassantennn/subscriptions",
+          "organizations_url": "https://api.github.com/users/hassantennn/orgs",
+          "repos_url": "https://api.github.com/users/hassantennn/repos",
+          "events_url": "https://api.github.com/users/hassantennn/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/hassantennn/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 8999280883,
+            "node_id": "LA_kwDOPPXIEM8AAAACGGYg8w",
+            "url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/labels/codex",
+            "name": "codex",
+            "color": "ededed",
+            "default": false,
+            "description": null,
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-07-31T23:59:31Z",
+        "updated_at": "2025-08-01T00:01:42Z",
+        "closed_at": "2025-08-01T00:01:42Z",
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/pulls/110",
+          "html_url": "https://github.com/hassantennn/WkwearsSEOWebsite/pull/110",
+          "diff_url": "https://github.com/hassantennn/WkwearsSEOWebsite/pull/110.diff",
+          "patch_url": "https://github.com/hassantennn/WkwearsSEOWebsite/pull/110.patch",
+          "merged_at": "2025-08-01T00:01:42Z"
+        },
+        "body": "## Summary\n- allow `PaginatedResourceSection` to auto-load next page when scrolled into view\n- keep product sorting/filtering working across pages\n\n## Testing\n- `npm test` *(fails: Missing script: \"test\")*\n- `npm run lint` *(fails: 459 problems)\n- `npm run typecheck` *(fails: Cannot find module 'virtual:react-router/server-build')*\n\n------\nhttps://chatgpt.com/codex/tasks/task_e_688c0120ba388326a718e80f5d5545f0",
+        "reactions": {
+          "url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/hassantennn/WkwearsSEOWebsite/issues/110/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

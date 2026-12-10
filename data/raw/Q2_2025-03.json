@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr in:body \"Generated with Claude Code\" created:2025-03-01..2025-03-31",
+  "coletado_em": "2026-12-09T22:52:56+00:00",
+  "resposta": {
+    "total_count": 1112,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/danielgtaylor/huma/issues/775",
+        "repository_url": "https://api.github.com/repos/danielgtaylor/huma",
+        "labels_url": "https://api.github.com/repos/danielgtaylor/huma/issues/775/labels{/name}",
+        "comments_url": "https://api.github.com/repos/danielgtaylor/huma/issues/775/comments",
+        "events_url": "https://api.github.com/repos/danielgtaylor/huma/issues/775/events",
+        "html_url": "https://github.com/danielgtaylor/huma/pull/775",
+        "id": 2939675576,
+        "node_id": "PR_kwDODqYMYs6Pr9wS",
+        "number": 775,
+        "title": "proposal: support docs on separate adapter",
+        "user": {
+          "login": "costela",
+          "id": 94699,
+          "node_id": "MDQ6VXNlcjk0Njk5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/94699?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/costela",
+          "html_url": "https://github.com/costela",
+          "followers_url": "https://api.github.com/users/costela/followers",
+          "following_url": "https://api.github.com/users/costela/following{/other_user}",
+          "gists_url": "https://api.github.com/users/costela/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/costela/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/costela/subscriptions",
+          "organizations_url": "https://api.github.com/users/costela/orgs",
+          "repos_url": "https://api.github.com/users/costela/repos",
+          "events_url": "https://api.github.com/users/costela/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/costela/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 4,
+        "created_at": "2025-03-21T22:45:03Z",
+        "updated_at": "2026-11-03T15:14:51Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/danielgtaylor/huma/pulls/775",
+          "html_url": "https://github.com/danielgtaylor/huma/pull/775",
+          "diff_url": "https://github.com/danielgtaylor/huma/pull/775.diff",
+          "patch_url": "https://github.com/danielgtaylor/huma/pull/775.patch",
+          "merged_at": null
+        },
+        "body": "Lets you serve the OpenAPI spec, the docs and the schemas from a separate adapter. You can then put them on another path or behind another middleware stack, e.g. to hide them from the public API.\n\n```go\nconfig := huma.DefaultConfig(\"My API\", \"1.0.0\")\nconfig.DocsAdapter = humachi.NewAdapter(internalRouter) // mounted under /internal\nconfig.CreateHooks = []func(huma.Config) huma.Config{\n\thuma.DefaultSchemaLinkHook(\"/internal\"),\n}\napi := humachi.New(mainRouter, config)\n```\n\nResponses of the main API link to the schemas (`Link` header and `$schema`). The server URLs describe the main API only, and Huma cannot see where an adapter is mounted. Thus you must give the mount path to `DefaultSchemaLinkHook`. If `DocsAdapter` serves the schemas and the hook has no prefix, `NewAPI` panics.\n\n- New `Config.DocsAdapter`. When set, it serves the spec, the docs and the schemas.\n- New `DefaultSchemaLinkHook(pathPrefix)`. `DefaultConfig` uses it with an empty prefix, so the default behavior does not change.\n- With `DocsAdapter`, the spec URL in the docs page and the nested `$ref`s in the schemas are relative. They work under any mount path.\n\nLimits:\n- The schema links work only if the docs adapter is on the same host as the main API.\n- The docs CSP has `connect-src 'self'`. \"Try it\" does not work if the docs are on a different origin.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/danielgtaylor/huma/issues/775/reactions",
+          "total_count": 1,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 1
+        },
+        "timeline_url": "https://api.github.com/repos/danielgtaylor/huma/issues/775/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr \"Co-Authored-By: Claude\" created:2025-08-01..2025-08-31",
+  "coletado_em": "2026-12-09T22:56:32+00:00",
+  "resposta": {
+    "total_count": 3353,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22",
+        "repository_url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo",
+        "labels_url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22/labels{/name}",
+        "comments_url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22/comments",
+        "events_url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22/events",
+        "html_url": "https://github.com/real-robin-ai/robin-nextjs-demo/pull/22",
+        "id": 3359796717,
+        "node_id": "PR_kwDOORIOSs6ln5fp",
+        "number": 22,
+        "title": "Format order amounts as INR on home page\n\n🤖 Generated with [Claude Code](https://claude.ai/code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+        "user": {
+          "login": "real-robin-ai[bot]",
+          "id": 192946276,
+          "node_id": "BOT_kgDOC4AgZA",
+          "avatar_url": "https://avatars.githubusercontent.com/in/1097270?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/real-robin-ai%5Bbot%5D",
+          "html_url": "https://github.com/apps/real-robin-ai",
+          "followers_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/real-robin-ai%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-08-27T15:19:45Z",
+        "updated_at": "2025-08-27T15:21:33Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/pulls/22",
+          "html_url": "https://github.com/real-robin-ai/robin-nextjs-demo/pull/22",
+          "diff_url": "https://github.com/real-robin-ai/robin-nextjs-demo/pull/22.diff",
+          "patch_url": "https://github.com/real-robin-ai/robin-nextjs-demo/pull/22.patch",
+          "merged_at": null
+        },
+        "body": "## Feedback Details\n\n**Feedback URL**: https://demo-nextjs.realrobin.dev/\n### Feedback Description\nFormat as INR\n\n\n## Original Screenshot\n![Feedback Screenshot](https://xflouhrgrmstvvvgzivy.supabase.co/storage/v1/object/sign/screenshots/element_1756307876707_e6750b20-ac2e-4df0-bd8b-5704685a149b.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZDg1YTZmNi1mM2ZmLTRlOTAtOGQ1MS0zMWU1YjQ1NTFkYTUiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzY3JlZW5zaG90cy9lbGVtZW50XzE3NTYzMDc4NzY3MDdfZTY3NTBiMjAtYWMyZS00ZGYwLWJkOGItNTcwNDY4NWExNDliLnBuZyIsImlhdCI6MTc1NjMwNzk4MSwiZXhwIjoxNzU2MzA4MTAxfQ.N-oR75EZJHnQJ9Y8t7oPZDzOIXwAjAUS44hrbAcigOs)\n### Changes Reasoning\nRobin implemented the INR currency formatting request by adding Indian Rupee values to the data structure and updating the home page display. The changes involved: 1) Adding 'inr' properties to all order amount objects in the data file with appropriately converted values using the ₹ symbol, 2) Updating the home page table to display INR amounts instead of USD amounts by changing the TableCell content from 'US{order.amount.usd}' to '{order.amount.inr}'. The conversion rates used approximate values of 1 USD ≈ 83 INR for consistency.\n\n### Potential Issues\n1) The INR conversion rates are hardcoded approximations and may not reflect real-time exchange rates, 2) Individual order pages may still display USD/CAD amounts creating inconsistency, 3) The change affects all users globally rather than being locale-specific, 4) No TypeScript type updates were made to reflect the new 'inr' property in the amount interface.\n\n### Test Suggestions\n1) Verify the home page displays INR amounts correctly with proper ₹ symbol formatting, 2) Check that all order rows show the expected INR values, 3) Test the order detail pages to ensure they still function properly, 4) Validate that the table remains properly aligned with INR amounts, 5) Test responsive behavior on different screen sizes to ensure INR amounts don't break layout.\n\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/real-robin-ai/robin-nextjs-demo/issues/22/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

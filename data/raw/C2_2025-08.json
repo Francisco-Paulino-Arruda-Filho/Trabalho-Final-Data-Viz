@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-08-01..2025-08-31",
+  "coletado_em": "2026-12-09T22:56:48+00:00",
+  "resposta": {
+    "total_count": 4262,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/TextLayer/vaul/issues/20",
+        "repository_url": "https://api.github.com/repos/TextLayer/vaul",
+        "labels_url": "https://api.github.com/repos/TextLayer/vaul/issues/20/labels{/name}",
+        "comments_url": "https://api.github.com/repos/TextLayer/vaul/issues/20/comments",
+        "events_url": "https://api.github.com/repos/TextLayer/vaul/issues/20/events",
+        "html_url": "https://github.com/TextLayer/vaul/pull/20",
+        "id": 3370735909,
+        "node_id": "PR_kwDOMHg4bM6mLxqn",
+        "number": 20,
+        "title": "Fix version regex pattern to handle 'v' prefix in CI/CD pipeline",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-08-31T22:31:08Z",
+        "updated_at": "2025-08-31T23:32:01Z",
+        "closed_at": "2025-08-31T23:31:57Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/TextLayer/vaul/pulls/20",
+          "html_url": "https://github.com/TextLayer/vaul/pull/20",
+          "diff_url": "https://github.com/TextLayer/vaul/pull/20.diff",
+          "patch_url": "https://github.com/TextLayer/vaul/pull/20.patch",
+          "merged_at": "2025-08-31T23:31:57Z"
+        },
+        "body": "# Fix version regex pattern to handle 'v' prefix in CI/CD pipeline\n\n## Summary\nFixed a regex pattern bug in the GitHub Actions deploy workflow that was preventing version bumping from working correctly. The original sed command `s/version=['\\\"]\\([0-9.]\\+\\)['\\\"]/version='${PACKAGE_VERSION}'/` was looking for version strings starting with digits, but `setup.py` actually contains `version='v1.0'` with a 'v' prefix. \n\n**Key change:** Updated the regex to `s/version=['\\\"]v\\([0-9.]\\+\\)['\\\"]/version='${PACKAGE_VERSION}'/` to match the 'v' prefix and strip it during replacement (e.g., `v1.0` → `1.1`).\n\n## Review & Testing Checklist for Human\n\n- [ ] **Test the deployment workflow manually** with a real version bump to ensure the sed command works correctly in the actual GitHub Actions environment (not just local testing)\n- [ ] **Verify the version format change is intentional** - confirm that stripping the 'v' prefix from `setup.py` is the desired behavior (changes `version='v1.0'` to `version='1.1'`)\n- [ ] **Test edge cases** - verify the regex handles different quote styles and version formats correctly, and won't break if setup.py format changes in the future\n- [ ] **Check deployment end-to-end** - run a complete release workflow to ensure the version change doesn't break PyPI publishing or GitHub release creation\n\n### Notes\n- The original pattern failed because it only matched digits `[0-9.]+` but missed the 'v' character\n- I tested the pattern locally and it works correctly, but **local testing is insufficient** for deployment pipeline changes\n- The regex now assumes the 'v' prefix is always present - this could break if setup.py format changes\n- This is a critical path change that affects all future releases\n\n**Link to Devin run:** https://app.devin.ai/sessions/70fb2ea091c24aa6821fd1636903495b  \n**Requested by:** apinan@textlayer.ai",
+        "reactions": {
+          "url": "https://api.github.com/repos/TextLayer/vaul/issues/20/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/TextLayer/vaul/issues/20/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

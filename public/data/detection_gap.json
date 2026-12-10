@@ -1,0 +1,170 @@
+[
+  {
+    "query": "Q1",
+    "month": "2025-03",
+    "aidev": 181,
+    "search": 171
+  },
+  {
+    "query": "Q2",
+    "month": "2025-03",
+    "aidev": 181,
+    "search": 1112
+  },
+  {
+    "query": "C1",
+    "month": "2025-03",
+    "aidev": 0,
+    "search": 0
+  },
+  {
+    "query": "C2",
+    "month": "2025-03",
+    "aidev": 3615,
+    "search": 3188
+  },
+  {
+    "query": "Q1",
+    "month": "2025-04",
+    "aidev": 37,
+    "search": 42
+  },
+  {
+    "query": "Q2",
+    "month": "2025-04",
+    "aidev": 37,
+    "search": 1216
+  },
+  {
+    "query": "C1",
+    "month": "2025-04",
+    "aidev": 0,
+    "search": 2
+  },
+  {
+    "query": "C2",
+    "month": "2025-04",
+    "aidev": 5307,
+    "search": 4891
+  },
+  {
+    "query": "Q1",
+    "month": "2025-05",
+    "aidev": 314,
+    "search": 301
+  },
+  {
+    "query": "Q2",
+    "month": "2025-05",
+    "aidev": 314,
+    "search": 4529
+  },
+  {
+    "query": "C1",
+    "month": "2025-05",
+    "aidev": 65417,
+    "search": 58894
+  },
+  {
+    "query": "C2",
+    "month": "2025-05",
+    "aidev": 5968,
+    "search": 5222
+  },
+  {
+    "query": "Q1",
+    "month": "2025-06",
+    "aidev": 1306,
+    "search": 1147
+  },
+  {
+    "query": "Q2",
+    "month": "2025-06",
+    "aidev": 1306,
+    "search": 21610
+  },
+  {
+    "query": "C1",
+    "month": "2025-06",
+    "aidev": 409728,
+    "search": 375368
+  },
+  {
+    "query": "C2",
+    "month": "2025-06",
+    "aidev": 4185,
+    "search": 3681
+  },
+  {
+    "query": "Q1",
+    "month": "2025-07",
+    "aidev": 2769,
+    "search": 2547
+  },
+  {
+    "query": "Q2",
+    "month": "2025-07",
+    "aidev": 2769,
+    "search": 33637
+  },
+  {
+    "query": "C1",
+    "month": "2025-07",
+    "aidev": 303223,
+    "search": 250932
+  },
+  {
+    "query": "C2",
+    "month": "2025-07",
+    "aidev": 4471,
+    "search": 3785
+  },
+  {
+    "query": "Q1",
+    "month": "2025-08",
+    "aidev": 3795,
+    "search": 3353
+  },
+  {
+    "query": "Q2",
+    "month": "2025-08",
+    "aidev": 3795,
+    "search": 36052
+  },
+  {
+    "query": "C1",
+    "month": "2025-08",
+    "aidev": 437265,
+    "search": 343501
+  },
+  {
+    "query": "C2",
+    "month": "2025-08",
+    "aidev": 5484,
+    "search": 4262
+  },
+  {
+    "query": "Q1",
+    "month": "2025-09",
+    "aidev": 3397,
+    "search": 3002
+  },
+  {
+    "query": "Q2",
+    "month": "2025-09",
+    "aidev": 3397,
+    "search": 29828
+  },
+  {
+    "query": "C1",
+    "month": "2025-09",
+    "aidev": 432743,
+    "search": 338076
+  },
+  {
+    "query": "C2",
+    "month": "2025-09",
+    "aidev": 4106,
+    "search": 3375
+  }
+]

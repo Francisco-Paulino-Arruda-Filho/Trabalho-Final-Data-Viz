@@ -1,0 +1,95 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-09-01..2025-09-30",
+  "coletado_em": "2026-12-09T22:56:58+00:00",
+  "resposta": {
+    "total_count": 24727,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256",
+        "repository_url": "https://api.github.com/repos/openedx/frontend-app-communications",
+        "labels_url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256/labels{/name}",
+        "comments_url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256/comments",
+        "events_url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256/events",
+        "html_url": "https://github.com/openedx/frontend-app-communications/pull/256",
+        "id": 3446086740,
+        "node_id": "PR_kwDOGehzHs6qHUmK",
+        "number": 256,
+        "title": "build: remove unused @edx/reactifex package",
+        "user": {
+          "login": "feanil",
+          "id": 781561,
+          "node_id": "MDQ6VXNlcjc4MTU2MQ==",
+          "avatar_url": "https://avatars.githubusercontent.com/u/781561?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/feanil",
+          "html_url": "https://github.com/feanil",
+          "followers_url": "https://api.github.com/users/feanil/followers",
+          "following_url": "https://api.github.com/users/feanil/following{/other_user}",
+          "gists_url": "https://api.github.com/users/feanil/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/feanil/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/feanil/subscriptions",
+          "organizations_url": "https://api.github.com/users/feanil/orgs",
+          "repos_url": "https://api.github.com/users/feanil/repos",
+          "events_url": "https://api.github.com/users/feanil/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/feanil/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 13305029981,
+            "node_id": "LA_kwDOGehzHs8AAAADGQqlXQ",
+            "url": "https://api.github.com/repos/openedx/frontend-app-communications/labels/released%20on%20@latest",
+            "name": "released on @latest",
+            "color": "ededed",
+            "default": false,
+            "description": null,
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 6,
+        "created_at": "2025-09-23T17:19:45Z",
+        "updated_at": "2026-12-01T22:00:26Z",
+        "closed_at": "2025-09-25T17:15:44Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/openedx/frontend-app-communications/pulls/256",
+          "html_url": "https://github.com/openedx/frontend-app-communications/pull/256",
+          "diff_url": "https://github.com/openedx/frontend-app-communications/pull/256.diff",
+          "patch_url": "https://github.com/openedx/frontend-app-communications/pull/256.patch",
+          "merged_at": "2025-09-25T17:15:44Z"
+        },
+        "body": "Remove @edx/reactifex package from devDependencies as it is no longer\nneeded. Translation extraction functionality has been verified to work\ncorrectly without this dependency.\n\n🤖 Generated with [Claude Code](https://claude.ai/code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/openedx/frontend-app-communications/issues/256/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

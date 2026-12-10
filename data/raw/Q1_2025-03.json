@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr \"Co-Authored-By: Claude\" created:2025-03-01..2025-03-31",
+  "coletado_em": "2026-12-09T22:52:53+00:00",
+  "resposta": {
+    "total_count": 171,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/jamsocket/forevervm/issues/131",
+        "repository_url": "https://api.github.com/repos/jamsocket/forevervm",
+        "labels_url": "https://api.github.com/repos/jamsocket/forevervm/issues/131/labels{/name}",
+        "comments_url": "https://api.github.com/repos/jamsocket/forevervm/issues/131/comments",
+        "events_url": "https://api.github.com/repos/jamsocket/forevervm/issues/131/events",
+        "html_url": "https://github.com/jamsocket/forevervm/pull/131",
+        "id": 2920999550,
+        "node_id": "PR_kwDONsGZds6Otvcm",
+        "number": 131,
+        "title": "Add memory limit option to CLI",
+        "user": {
+          "login": "paulgb",
+          "id": 46173,
+          "node_id": "MDQ6VXNlcjQ2MTcz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/46173?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/paulgb",
+          "html_url": "https://github.com/paulgb",
+          "followers_url": "https://api.github.com/users/paulgb/followers",
+          "following_url": "https://api.github.com/users/paulgb/following{/other_user}",
+          "gists_url": "https://api.github.com/users/paulgb/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/paulgb/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/paulgb/subscriptions",
+          "organizations_url": "https://api.github.com/users/paulgb/orgs",
+          "repos_url": "https://api.github.com/users/paulgb/repos",
+          "events_url": "https://api.github.com/users/paulgb/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/paulgb/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-03-14T18:26:30Z",
+        "updated_at": "2025-04-04T14:57:25Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/jamsocket/forevervm/pulls/131",
+          "html_url": "https://github.com/jamsocket/forevervm/pull/131",
+          "diff_url": "https://github.com/jamsocket/forevervm/pull/131.diff",
+          "patch_url": "https://github.com/jamsocket/forevervm/pull/131.patch",
+          "merged_at": null
+        },
+        "body": "This change adds support for specifying memory limits in megabytes when creating a new machine via the CLI. The API already had support for this parameter, but it was not exposed in the command-line interface.\r\n\r\n🤖 Generated with [Claude Code](https://claude.ai/code)\r\nCo-Authored-By: Claude",
+        "reactions": {
+          "url": "https://api.github.com/repos/jamsocket/forevervm/issues/131/reactions",
+          "total_count": 1,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 1,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/jamsocket/forevervm/issues/131/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

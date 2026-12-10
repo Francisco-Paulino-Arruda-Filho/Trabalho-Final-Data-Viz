@@ -1,0 +1,95 @@
+{
+  "consulta": "is:pr head:codex/ created:2025-08-01..2025-08-31",
+  "coletado_em": "2026-12-09T22:56:43+00:00",
+  "resposta": {
+    "total_count": 343501,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412",
+        "repository_url": "https://api.github.com/repos/mferraretto/VendedorPro",
+        "labels_url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412/labels{/name}",
+        "comments_url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412/comments",
+        "events_url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412/events",
+        "html_url": "https://github.com/mferraretto/VendedorPro/pull/412",
+        "id": 3370792811,
+        "node_id": "PR_kwDOPP390c6mL8zG",
+        "number": 412,
+        "title": "Remove Gemini label store extraction",
+        "user": {
+          "login": "mferraretto",
+          "id": 211986101,
+          "node_id": "U_kgDODKKmtQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/211986101?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mferraretto",
+          "html_url": "https://github.com/mferraretto",
+          "followers_url": "https://api.github.com/users/mferraretto/followers",
+          "following_url": "https://api.github.com/users/mferraretto/following{/other_user}",
+          "gists_url": "https://api.github.com/users/mferraretto/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/mferraretto/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/mferraretto/subscriptions",
+          "organizations_url": "https://api.github.com/users/mferraretto/orgs",
+          "repos_url": "https://api.github.com/users/mferraretto/repos",
+          "events_url": "https://api.github.com/users/mferraretto/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/mferraretto/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 9094510019,
+            "node_id": "LA_kwDOPP390c8AAAACHhM1ww",
+            "url": "https://api.github.com/repos/mferraretto/VendedorPro/labels/codex",
+            "name": "codex",
+            "color": "ededed",
+            "default": false,
+            "description": null,
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-08-31T23:59:58Z",
+        "updated_at": "2025-08-31T23:59:59Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/mferraretto/VendedorPro/pulls/412",
+          "html_url": "https://github.com/mferraretto/VendedorPro/pull/412",
+          "diff_url": "https://github.com/mferraretto/VendedorPro/pull/412.diff",
+          "patch_url": "https://github.com/mferraretto/VendedorPro/pull/412.patch",
+          "merged_at": null
+        },
+        "body": "## Summary\n- drop obsolete extractStoreFromImage and rely on local OCR to detect store names\n- route processZPL to getStoreFromLabel for store resolution\n\n## Testing\n- `npm test`\n\n------\nhttps://chatgpt.com/codex/tasks/task_e_68b4e15d6c78832a9895c4d0f9f75ecb",
+        "reactions": {
+          "url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412/reactions",
+          "total_count": 1,
+          "+1": 1,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/mferraretto/VendedorPro/issues/412/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

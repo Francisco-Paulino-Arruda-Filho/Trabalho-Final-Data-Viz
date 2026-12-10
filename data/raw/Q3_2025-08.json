@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-08-01..2025-08-31",
+  "coletado_em": "2026-12-09T22:56:39+00:00",
+  "resposta": {
+    "total_count": 30838,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/dovixman/blog/issues/12",
+        "repository_url": "https://api.github.com/repos/dovixman/blog",
+        "labels_url": "https://api.github.com/repos/dovixman/blog/issues/12/labels{/name}",
+        "comments_url": "https://api.github.com/repos/dovixman/blog/issues/12/comments",
+        "events_url": "https://api.github.com/repos/dovixman/blog/issues/12/events",
+        "html_url": "https://github.com/dovixman/blog/pull/12",
+        "id": 3315918477,
+        "node_id": "PR_kwDOHMFBd86jWl_j",
+        "number": 12,
+        "title": "fix: Fix Hugo deployment issues",
+        "user": {
+          "login": "dovixman",
+          "id": 10296219,
+          "node_id": "MDQ6VXNlcjEwMjk2MjE5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/10296219?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/dovixman",
+          "html_url": "https://github.com/dovixman",
+          "followers_url": "https://api.github.com/users/dovixman/followers",
+          "following_url": "https://api.github.com/users/dovixman/following{/other_user}",
+          "gists_url": "https://api.github.com/users/dovixman/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/dovixman/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/dovixman/subscriptions",
+          "organizations_url": "https://api.github.com/users/dovixman/orgs",
+          "repos_url": "https://api.github.com/users/dovixman/repos",
+          "events_url": "https://api.github.com/users/dovixman/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/dovixman/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 4,
+        "created_at": "2025-08-12T20:58:53Z",
+        "updated_at": "2026-12-05T23:22:11Z",
+        "closed_at": "2025-08-12T21:12:01Z",
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/dovixman/blog/pulls/12",
+          "html_url": "https://github.com/dovixman/blog/pull/12",
+          "diff_url": "https://github.com/dovixman/blog/pull/12.diff",
+          "patch_url": "https://github.com/dovixman/blog/pull/12.patch",
+          "merged_at": "2025-08-12T21:12:01Z"
+        },
+        "body": "Addresses all Hugo deprecation errors and warnings preventing deployment:\r\n\r\n- Update config.toml to use new Hugo configuration syntax\r\n- Override theme templates to fix deprecated function usage\r\n- Add missing term.html layout for taxonomy terms\r\n\r\nFixes #11\r\n\r\nGenerated with [Claude Code](https://claude.ai/code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/dovixman/blog/issues/12/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/dovixman/blog/issues/12/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

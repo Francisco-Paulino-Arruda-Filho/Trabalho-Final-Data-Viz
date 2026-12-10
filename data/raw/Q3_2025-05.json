@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-05-01..2025-05-31",
+  "coletado_em": "2026-12-09T22:54:41+00:00",
+  "resposta": {
+    "total_count": 3670,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/abrilstudios/rcy/issues/152",
+        "repository_url": "https://api.github.com/repos/abrilstudios/rcy",
+        "labels_url": "https://api.github.com/repos/abrilstudios/rcy/issues/152/labels{/name}",
+        "comments_url": "https://api.github.com/repos/abrilstudios/rcy/issues/152/comments",
+        "events_url": "https://api.github.com/repos/abrilstudios/rcy/issues/152/events",
+        "html_url": "https://github.com/abrilstudios/rcy/pull/152",
+        "id": 3089724760,
+        "node_id": "PR_kwDOM76Hk86Xj5EI",
+        "number": 152,
+        "title": "refactor: remove verbose debug logging and temporarily disable tail fade",
+        "user": {
+          "login": "tnn1t1s",
+          "id": 3397401,
+          "node_id": "MDQ6VXNlcjMzOTc0MDE=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/3397401?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/tnn1t1s",
+          "html_url": "https://github.com/tnn1t1s",
+          "followers_url": "https://api.github.com/users/tnn1t1s/followers",
+          "following_url": "https://api.github.com/users/tnn1t1s/following{/other_user}",
+          "gists_url": "https://api.github.com/users/tnn1t1s/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/tnn1t1s/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/tnn1t1s/subscriptions",
+          "organizations_url": "https://api.github.com/users/tnn1t1s/orgs",
+          "repos_url": "https://api.github.com/users/tnn1t1s/repos",
+          "events_url": "https://api.github.com/users/tnn1t1s/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/tnn1t1s/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-05-26T01:01:26Z",
+        "updated_at": "2026-12-09T22:48:19Z",
+        "closed_at": "2025-05-26T01:01:34Z",
+        "assignee": null,
+        "author_association": "COLLABORATOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/abrilstudios/rcy/pulls/152",
+          "html_url": "https://github.com/abrilstudios/rcy/pull/152",
+          "diff_url": "https://github.com/abrilstudios/rcy/pull/152.diff",
+          "patch_url": "https://github.com/abrilstudios/rcy/pull/152.patch",
+          "merged_at": "2025-05-26T01:01:34Z"
+        },
+        "body": "- Remove extensive debug print statements from controller update_view and cut_audio methods\r\n- Comment out tail fade functionality in process_segment_for_output to resolve audio processing issues\r\n- Simplify bounds checking logic while preserving core functionality\r\n- Improve code readability by removing ~100 lines of debug output\r\n\r\n🤖 Generated with [Claude Code](https://claude.ai/code)\r\n\r\nfixes https://github.com/abrilstudios/rcy/issues/104",
+        "reactions": {
+          "url": "https://api.github.com/repos/abrilstudios/rcy/issues/152/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/abrilstudios/rcy/issues/152/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}
