@@ -3,13 +3,14 @@ import VegaChart from "@/components/VegaChart"
 import type { HourlyActivityRow } from "@/lib/types"
 import { useFilters } from "@/context/FilterContext"
 import { HOURLY_TIMEZONE_NOTE } from "@/lib/chartNotes"
+import { NAVY_BG, NAVY_SEQUENTIAL_SCALE } from "@/lib/colors"
 
 const WEEKDAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
 
 export default function HourlyActivityChart({ data }: { data: HourlyActivityRow[] }) {
-  const { filters } = useFilters()
-  const { agents, range } = filters
+  const { focusFilters } = useFilters()
+  const { agents, range } = focusFilters
 
   const cells = useMemo(() => {
     const totals = new Map<string, number>()
@@ -39,7 +40,7 @@ export default function HourlyActivityChart({ data }: { data: HourlyActivityRow[
       data: { values: cells },
       mark: {
         type: "rect",
-        stroke: "#ffffff",
+        stroke: NAVY_BG,
         strokeWidth: 1,
         cornerRadius: 2,
       },
@@ -65,7 +66,7 @@ export default function HourlyActivityChart({ data }: { data: HourlyActivityRow[
           field: "count",
           type: "quantitative",
           title: "PRs",
-          scale: { scheme: "tealblues", domainMin: 0 },
+          scale: { range: [...NAVY_SEQUENTIAL_SCALE], domainMin: 0 },
         },
         tooltip: [
           { field: "weekday", title: "Dia" },
@@ -80,7 +81,7 @@ export default function HourlyActivityChart({ data }: { data: HourlyActivityRow[
   return (
     <div>
       <VegaChart spec={spec} />
-      <p className="note">
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
         Cada célula soma os PRs registrados naquele dia da semana e hora. A visualização responde
         aos filtros globais de agente e período. {HOURLY_TIMEZONE_NOTE}
       </p>

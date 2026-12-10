@@ -8,11 +8,11 @@ import { matchRepo, useFilters } from "@/context/FilterContext"
 const TOP_N = 15
 
 export default function RepositoriesChart({ data }: { data: Repo[] }) {
-  const { filters, toggleRepo, toggleAgent } = useFilters()
-  const { agents, language, starsRange, hideDominant, repo } = filters
+  const { focusFilters, toggleRepo, toggleAgent } = useFilters()
+  const { agents, language, starsRange, hideDominant, repo } = focusFilters
 
   const { top, matches } = useMemo(() => {
-    const ok = data.filter((r) => matchRepo(r, filters))
+    const ok = data.filter((r) => matchRepo(r, focusFilters))
     const top = [...ok]
       .sort((a, b) => b.n_pr - a.n_pr)
       .slice(0, TOP_N)
@@ -84,10 +84,10 @@ export default function RepositoriesChart({ data }: { data: Repo[] }) {
           },
         },
         {
-          mark: { type: "text", align: "left", dx: 4, fontSize: 11 },
+          mark: { type: "text", align: "left", dx: 4, fontSize: 12 },
           encoding: {
             text: { field: "n_pr", type: "quantitative", format: "," },
-            color: { value: "#334155" },
+            color: { value: "#E8ECF4" },
           },
         },
       ],
@@ -97,7 +97,9 @@ export default function RepositoriesChart({ data }: { data: Repo[] }) {
   return (
     <div>
       {top.length === 0 ? (
-        <p className="empty">Nenhum repositório atende aos filtros atuais.</p>
+        <p style={{ padding: "24px 0", textAlign: "center", color: "#AEB8CE" }}>
+          Nenhum repositório atende aos filtros atuais.
+        </p>
       ) : (
         <VegaChart
           spec={spec}
@@ -109,7 +111,7 @@ export default function RepositoriesChart({ data }: { data: Repo[] }) {
           }}
         />
       )}
-      <p className="note">
+      <p style={{ margin: "8px 0 0", fontSize: "13px", color: "#AEB8CE" }}>
         Top {Math.min(TOP_N, top.length)} de {matches.toLocaleString("pt-BR")} repositórios que
         atendem aos filtros. Clique numa barra para destacar o repositório nas outras visões.
       </p>

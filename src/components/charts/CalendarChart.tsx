@@ -1,30 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as d3 from "d3"
 import type { DayData } from "@/lib/types"
-import { AGENT_COLORS } from "@/lib/colors"
+import { AGENT_COLORS, NAVY_SEQUENTIAL_SCALE } from "@/lib/colors"
 import { fmtDate, fmtInt } from "@/lib/vegaHelpers"
 import { useFilters } from "@/context/FilterContext"
 
 const CELL = 14
 const GAP = 3
 const STEP = CELL + GAP
-const LEFT = 34
-const TOP = 20
+const LEFT = 38
+const TOP = 22
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 const WEEKDAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
 const LEGEND_STOPS = [1, 10, 100, 500, 1000]
+const EMPTY_CELL_COLOR = "#2E3A5C"
 
 interface Cell extends DayData {
   value: number
 }
 
 export default function CalendarChart({ data }: { data: DayData[] }) {
-  const { filters, setRange } = useFilters()
-  const { agents, range } = filters
+  const { focusFilters, setRange } = useFilters()
+  const { agents, range } = focusFilters
 
   const brushRef = useRef<SVGGElement>(null)
   const setRangeRef = useRef(setRange)
-  setRangeRef.current = setRange
   const [hover, setHover] = useState<{
     x: number
     y: number
@@ -54,8 +54,8 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
   // Escala simlog: um dia de 1.000 PRs do Codex não apaga os dias de 5 PRs dos outros agentes.
   const color = useMemo(() => {
     const interp = single
-      ? d3.interpolateRgb("#e4eaf0", AGENT_COLORS[single] ?? "#2563eb")
-      : (t: number) => d3.interpolateBlues(0.12 + 0.88 * t)
+      ? d3.interpolateRgb(EMPTY_CELL_COLOR, AGENT_COLORS[single] ?? NAVY_SEQUENTIAL_SCALE[4])
+      : d3.interpolateRgbBasis([...NAVY_SEQUENTIAL_SCALE])
     return d3.scaleSequentialSymlog(interp).domain([0, maxVal])
   }, [single, maxVal])
 
@@ -64,7 +64,14 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
     [cells, weekIndex],
   )
   const cellAtRef = useRef(cellAt)
-  cellAtRef.current = cellAt
+
+  useEffect(() => {
+    setRangeRef.current = setRange
+  }, [setRange])
+
+  useEffect(() => {
+    cellAtRef.current = cellAt
+  }, [cellAt])
 
   const inRange = (date: string) => !range || (date >= range[0] && date <= range[1])
   const total = cells.reduce((s, c) => (inRange(c.date) ? s + c.value : s), 0)
@@ -139,14 +146,36 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
 
   return (
     <div>
-      <div className="chart-toolbar">
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "12px",
+          marginBottom: "8px",
+          fontSize: "14px",
+          color: "#E8ECF4",
+        }}
+      >
         <span>
           <strong>{fmtInt(total)}</strong> PRs{" "}
           {range ? `entre ${fmtDate(range[0])} e ${fmtDate(range[1])}` : "em todo o período"}
           {agents.length ? ` · ${agents.join(", ")}` : ""}
         </span>
         {range && (
-          <button className="link-btn" onClick={() => setRange(null)}>
+          <button
+            type="button"
+            onClick={() => setRange(null)}
+            style={{
+              background: "none",
+              border: 0,
+              padding: 0,
+              color: "#F2C14E",
+              font: "inherit",
+              textDecoration: "underline",
+              cursor: "pointer",
+            }}
+          >
             Limpar período
           </button>
         )}
@@ -160,12 +189,12 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
           aria-label="Calendário de PRs por dia. Arraste horizontalmente para selecionar um período."
         >
           {monthLabels.map((m) => (
-            <text key={m.x} x={m.x} y={12} fontSize={10} fill="currentColor">
+            <text key={m.x} x={m.x} y={14} fontSize={12} fill="#AEB8CE">
               {m.text}
             </text>
           ))}
           {WEEKDAYS.map((d, i) => (
-            <text key={d} x={0} y={TOP + i * STEP + 11} fontSize={10} fill="currentColor">
+            <text key={d} x={0} y={TOP + i * STEP + 12} fontSize={12} fill="#AEB8CE">
               {d}
             </text>
           ))}
@@ -178,7 +207,7 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
               width={CELL}
               height={CELL}
               rx={3}
-              fill={c.value === 0 ? "#e5e7eb" : color(c.value)}
+              fill={c.value === 0 ? EMPTY_CELL_COLOR : color(c.value)}
               opacity={inRange(c.date) ? 1 : 0.22}
             />
           ))}
@@ -187,10 +216,24 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
         </svg>
 
         {hover && (
-          <div className="tip" style={{ left: hover.x + 12, top: hover.y + 12 }}>
+          <div
+            style={{
+              position: "absolute",
+              zIndex: 5,
+              pointerEvents: "none",
+              padding: "6px 10px",
+              background: "#0F1526",
+              color: "#FFFFFF",
+              border: "1px solid rgba(255, 255, 255, 0.16)",
+              borderRadius: "6px",
+              fontSize: "12px",
+              left: hover.x + 12,
+              top: hover.y + 12,
+            }}
+          >
             <strong>{fmtDate(hover.cell.date)}</strong>: {fmtInt(hover.cell.value)} PRs
             {agents.length === 0 && hover.cell.agents && (
-              <div className="tip-sub">
+              <div style={{ marginTop: "2px", color: "#C9D1E2" }}>
                 {Object.entries(hover.cell.agents)
                   .filter(([, v]) => v > 0)
                   .sort((a, b) => b[1] - a[1])
@@ -202,11 +245,41 @@ export default function CalendarChart({ data }: { data: DayData[] }) {
         )}
       </div>
 
-      <div className="legend-row" aria-hidden="true">
+      <div
+        aria-hidden="true"
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: "8px",
+          marginTop: "8px",
+          fontSize: "12px",
+          color: "#AEB8CE",
+        }}
+      >
         <span>menos</span>
-        <span className="swatch" style={{ background: "#e5e7eb" }} title="0 PRs" />
+        <span
+          style={{
+            width: "14px",
+            height: "14px",
+            borderRadius: "3px",
+            display: "inline-block",
+            background: EMPTY_CELL_COLOR,
+          }}
+          title="0 PRs"
+        />
         {LEGEND_STOPS.filter((v) => v <= maxVal).map((v) => (
-          <span key={v} className="swatch" style={{ background: color(v) }} title={`${v} PRs`} />
+          <span
+            key={v}
+            style={{
+              width: "14px",
+              height: "14px",
+              borderRadius: "3px",
+              display: "inline-block",
+              background: color(v),
+            }}
+            title={`${v} PRs`}
+          />
         ))}
         <span>mais (escala raiz/log, máx. {fmtInt(maxVal)}/dia)</span>
       </div>
