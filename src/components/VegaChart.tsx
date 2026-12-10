@@ -7,6 +7,7 @@ import { VegaEmbed } from "react-vega"
 import type { View } from "vega"
 
 import { getHoveredAgent, subscribeHoveredAgent } from "@/context/hoverStore"
+import { PT_BR_VEGA_LOCALE } from "@/lib/locale"
 
 // ======================================================
 // 1. TYPES
@@ -112,8 +113,37 @@ export const LIGHT_VEGA_CONFIG = {
   },
 }
 
+/** Theme config plus the shared pt-BR locale (V-15): one configuration point for all charts. */
 export function getVegaThemeConfig(theme: VegaChartTheme = "navy") {
-  return theme === "light" ? LIGHT_VEGA_CONFIG : NAVY_VEGA_CONFIG
+  const base = theme === "light" ? LIGHT_VEGA_CONFIG : NAVY_VEGA_CONFIG
+  return { ...base, locale: PT_BR_VEGA_LOCALE }
+}
+
+/** Wraps a chart spec with schema, autosize, theme config and the pt-BR locale. */
+export function buildVegaFullSpec(spec: any, theme: VegaChartTheme = "navy") {
+  const baseConfig = getVegaThemeConfig(theme)
+  const specConfig = spec.config ?? {}
+  return {
+    $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+    autosize: {
+      type: "fit",
+      contains: "padding",
+    },
+    ...spec,
+    config: {
+      ...baseConfig,
+      ...specConfig,
+      axis: {
+        ...baseConfig.axis,
+        ...(specConfig.axis ?? {}),
+      },
+      legend: {
+        ...baseConfig.legend,
+        ...(specConfig.legend ?? {}),
+      },
+      locale: PT_BR_VEGA_LOCALE,
+    },
+  }
 }
 
 // ======================================================
@@ -170,30 +200,7 @@ export default function VegaChart({
   signalValuesRef.current = signalValues
   hoverSignalRef.current = hoverSignal
 
-  const fullSpec = useMemo(() => {
-    const baseConfig = getVegaThemeConfig(theme)
-    const specConfig = spec.config ?? {}
-    return {
-      $schema: "https://vega.github.io/schema/vega-lite/v6.json",
-      autosize: {
-        type: "fit",
-        contains: "padding",
-      },
-      ...spec,
-      config: {
-        ...baseConfig,
-        ...specConfig,
-        axis: {
-          ...baseConfig.axis,
-          ...(specConfig.axis ?? {}),
-        },
-        legend: {
-          ...baseConfig.legend,
-          ...(specConfig.legend ?? {}),
-        },
-      },
-    }
-  }, [spec, theme])
+  const fullSpec = useMemo(() => buildVegaFullSpec(spec, theme), [spec, theme])
 
   const options = useMemo(
     () => ({

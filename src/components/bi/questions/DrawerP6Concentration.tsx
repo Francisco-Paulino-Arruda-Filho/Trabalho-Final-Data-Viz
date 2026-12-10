@@ -30,6 +30,77 @@ const PAD_R = 24
 const PAD_T = 16
 const PAD_B = 38
 
+/**
+ * Pure spec of the "Coeficiente de Gini por agente" bars (V-27): sorted by Gini (highest first),
+ * 5 fixed ticks in pt-BR, and opacity driven only by the focus/hover params.
+ */
+export function buildP6GiniSpec(giniByAgent: ReadonlyArray<{ agent: string; gini: number }>) {
+  const rows = [...giniByAgent]
+    .sort((a, b) => b.gini - a.gini)
+    .map((r) => ({
+      agent: r.agent,
+      gini: r.gini,
+      label: formatDecimal(r.gini, 2),
+    }))
+  return {
+    width: "container",
+    height: { step: 26 },
+    data: { values: rows },
+    params: [...AGENT_FOCUS_PARAMS],
+    encoding: {
+      y: { field: "agent", type: "nominal", sort: rows.map((r) => r.agent), title: null },
+      opacity: agentOpacity("agent"),
+    },
+    layer: [
+      {
+        mark: { type: "bar", cornerRadiusEnd: 3, cursor: "pointer" },
+        encoding: {
+          x: {
+            field: "gini",
+            type: "quantitative",
+            scale: { domain: [0, 1] },
+            title: "Índice de Gini (universo)",
+            axis: { values: [0, 0.25, 0.5, 0.75, 1], format: ".2f" },
+          },
+          color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
+          tooltip: [
+            { field: "agent", title: "Agente" },
+            { field: "gini", title: "Gini", format: ".4f" },
+          ],
+        },
+      },
+      {
+        mark: { type: "text", align: "left", dx: 6, fontSize: 12, color: "#E8ECF4" },
+        encoding: {
+          x: { field: "gini", type: "quantitative" },
+          text: { field: "label", type: "nominal" },
+        },
+      },
+    ],
+  }
+}
+
+/**
+ * Hover handlers for a Lorenz checkpoint dot (V-27): entering highlights the agent and shows the
+ * tooltip; leaving the dot clears both, so no dimming lingers while the pointer is elsewhere.
+ */
+export function createLorenzDotHover(
+  scope: string,
+  tooltip: TooltipState,
+  setTooltip: (t: TooltipState | null) => void,
+) {
+  return {
+    onMouseEnter: () => {
+      setHoveredAgent(scope)
+      setTooltip(tooltip)
+    },
+    onMouseLeave: () => {
+      setHoveredAgent(null)
+      setTooltip(null)
+    },
+  }
+}
+
 export default function DrawerP6Concentration({ data }: { data: AggregatedData }) {
   const { focusFilters, toggleAgent } = useFilters()
   const hoveredAgent = useSyncExternalStore(subscribeHoveredAgent, getHoveredAgent, () => null)
@@ -81,48 +152,7 @@ export default function DrawerP6Concentration({ data }: { data: AggregatedData }
       .filter((c) => c.pathData.length > 0)
   }, [lorenz.curves, data.giniByScope, lineGenerator])
 
-  const giniSpec = useMemo(() => {
-    const rows = lorenz.giniByAgent.map((r) => ({
-      agent: r.agent,
-      gini: r.gini,
-      label: formatDecimal(r.gini, 2),
-    }))
-    return {
-      width: "container",
-      height: { step: 26 },
-      data: { values: rows },
-      params: [...AGENT_FOCUS_PARAMS],
-      encoding: {
-        y: { field: "agent", type: "nominal", sort: rows.map((r) => r.agent), title: null },
-        opacity: agentOpacity("agent"),
-      },
-      layer: [
-        {
-          mark: { type: "bar", cornerRadiusEnd: 3, cursor: "pointer" },
-          encoding: {
-            x: {
-              field: "gini",
-              type: "quantitative",
-              scale: { domain: [0, 1] },
-              title: "Índice de Gini (universo)",
-            },
-            color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
-            tooltip: [
-              { field: "agent", title: "Agente" },
-              { field: "gini", title: "Gini", format: ".4f" },
-            ],
-          },
-        },
-        {
-          mark: { type: "text", align: "left", dx: 6, fontSize: 12, color: "#E8ECF4" },
-          encoding: {
-            x: { field: "gini", type: "quantitative" },
-            text: { field: "label", type: "nominal" },
-          },
-        },
-      ],
-    }
-  }, [lorenz.giniByAgent])
+  const giniSpec = useMemo(() => buildP6GiniSpec(lorenz.giniByAgent), [lorenz.giniByAgent])
 
   const topReposSpec = useMemo(() => {
     const rows = lorenz.topRepos.map((r) => ({
@@ -135,6 +165,8 @@ export default function DrawerP6Concentration({ data }: { data: AggregatedData }
     return {
       width: "container",
       height: { step: 28 },
+      // Room on the right for the value label of the longest bar (e.g. "23.212").
+      padding: { left: 5, top: 5, bottom: 5, right: 48 },
       data: { values: rows },
       params: [...AGENT_FOCUS_PARAMS],
       encoding: {
@@ -157,6 +189,8 @@ export default function DrawerP6Concentration({ data }: { data: AggregatedData }
               type: "nominal",
               title: "Agente dominante",
               scale: agentColorScale,
+              // Below the bars so the longest value label (23.212) is not covered by the legend.
+              legend: { orient: "bottom", direction: "horizontal", columns: 3 },
             },
             tooltip: [
               { field: "fullName", title: "Repositório" },
@@ -276,14 +310,15 @@ export default function DrawerP6Concentration({ data }: { data: AggregatedData }
                     opacity={op}
                     style={{ cursor: "pointer" }}
                     onClick={() => toggleAgent(c.scope)}
-                    onMouseEnter={() => {
-                      setHoveredAgent(c.scope)
-                      setTooltip({
-                        text: `${c.scope} (universo): 1% dos repos = ${formatPercent(c.dotPoint![1], 1)} dos PRs\nGini ${formatDecimal(c.gini, 2)}`,
-                        x: xScale(c.dotPoint![0]),
-                        y: yScale(c.dotPoint![1]),
-                      })
-                    }}
+                    {...createLorenzDotHover(
+                      c.scope,
+                      {
+                        text: `${c.scope} (universo): 1% dos repos = ${formatPercent(c.dotPoint[1], 1)} dos PRs\nGini ${formatDecimal(c.gini, 2)}`,
+                        x: xScale(c.dotPoint[0]),
+                        y: yScale(c.dotPoint[1]),
+                      },
+                      setTooltip,
+                    )}
                   />
                 ) : null}
               </g>

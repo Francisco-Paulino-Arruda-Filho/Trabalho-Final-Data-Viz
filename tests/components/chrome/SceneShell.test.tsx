@@ -90,6 +90,13 @@ describe("FilterChipsBar", () => {
   })
 })
 
+it("STORY-014: migration owns its bot breakdown instead of duplicating the generic callout", () => {
+  expect(buildKpiCalloutModel("migration", "bot", false, agg)).toBeNull()
+  expect(buildKpiCalloutModel("repos", "top10", false, agg)).toBeNull()
+  expect(buildKpiCalloutModel("repos", "pareto", false, agg)).toBeNull()
+  expect(buildKpiCalloutModel("review", "estados", false, agg)).toBeNull()
+})
+
 describe("ScaleToggle", () => {
   it("exposes honest warnings and disabled reasons with aria-pressed", () => {
     const muro = SCENES.find((s) => s.id === "muro")!
@@ -117,14 +124,15 @@ describe("ScaleToggle", () => {
 })
 
 describe("KpiCallout and AgentLegend", () => {
+  it("keeps the merge-time comparison within the plot width", () => {
+    const bias = buildKpiCalloutModel("signals", "vies", false, agg)
+    expect(bias?.positionStyle.left).toBe(12)
+    expect(bias?.positionStyle.width).toBe("min(700px, calc(100% - 24px))")
+  })
   it("builds callout rows for bias, pareto, and bot accounts", () => {
     const bias = buildKpiCalloutModel("signals", "vies", false, agg)
     expect(bias).not.toBeNull()
     expect(bias!.rows.some((r) => r.value.includes("3,37 h"))).toBe(true)
-
-    const bot = buildKpiCalloutModel("migration", "bot", false, agg)
-    expect(bot).not.toBeNull()
-    expect(bot!.rows.some((r) => r.label.includes("Copilot"))).toBe(true)
 
     const hiddenByOverride = buildKpiCalloutModel("migration", "bot", true, agg)
     expect(hiddenByOverride).toBeNull()
@@ -141,6 +149,26 @@ describe("KpiCallout and AgentLegend", () => {
     const pistaModel = buildAgentLegendModel(pista, pista.insights[0], "adjusted")
     expect(pistaModel.agentButtons).toHaveLength(0)
     expect(pistaModel.sceneNote).toContain("não somar")
+
+    // V-22: série keys are a selector, not encoding keys — only the drawn series is active
+    const seriesKeys = pistaModel.keys.filter((k) => k.selectKind === "series")
+    expect(seriesKeys.map((k) => k.selectValue)).toEqual(["Q2", "Q1", "C1", "C2"])
+    expect(seriesKeys.filter((k) => k.isActive).map((k) => k.selectValue)).toEqual([
+      pista.insights[0].filters.series ?? "Q2",
+    ])
+    const pistaHtml = renderToStaticMarkup(
+      <AgentLegend
+        scene={pista}
+        insight={pista.insights[0]}
+        scaleMode="adjusted"
+        onSelectAgent={vi.fn()}
+        onSelectKey={vi.fn()}
+      />,
+    )
+    expect(pistaHtml).toContain('role="group"')
+    expect(pistaHtml).toContain("série:")
+    expect(pistaHtml).toContain('aria-pressed="true"')
+    expect(pistaHtml.match(/aria-pressed="true"/g)).toHaveLength(1)
 
     const explosao = SCENES[0]
     const expHtml = renderToStaticMarkup(

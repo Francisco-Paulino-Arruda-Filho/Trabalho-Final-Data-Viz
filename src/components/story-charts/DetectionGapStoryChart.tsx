@@ -46,6 +46,13 @@ const SERIES_NAME: Record<AuditSeriesKey, string> = {
 
 const ALL_SERIES: AuditSeriesKey[] = ["Q2", "Q1", "C1", "C2"]
 
+/**
+ * V-23: below this many AIDev PRs in a month, the search ÷ AIDev ratio rests on a small base
+ * (e.g. 37 PRs → 32,9×), so it is shown with its n, an asterisk and reduced opacity.
+ */
+export const SMALL_BASE_THRESHOLD = 500
+const SMALL_BASE_OPACITY = 0.6
+
 export interface DetectionGapColumnModel {
   month: string
   axisLabel: string
@@ -62,6 +69,10 @@ export interface DetectionGapColumnModel {
   ratioText: string
   ratioColor: string
   ratioY: number
+  ratioOpacity: number
+  smallBase: boolean
+  baseLabel: string
+  baseLabelY: number
   isOutsideControlBand: boolean
   tooltipText: string
   ariaLabel: string
@@ -91,6 +102,7 @@ export interface DetectionGapModel {
   totalSearch: number
   totalRatioText: string
   summaryNote: string
+  smallBaseNote: string
 }
 
 /**
@@ -164,10 +176,14 @@ export function buildDetectionGapModel(
     const searchHeight = Math.max(0, plotBottom - searchY)
 
     const ratio = pair.aidev > 0 ? pair.search / pair.aidev : null
+    const smallBase = ratio !== null && pair.aidev < SMALL_BASE_THRESHOLD
     const ratioText = ratio === null ? "—" : `${formatDecimal(ratio, ratio >= 10 ? 1 : 2)}×`
     const isOutsideControlBand = ratio !== null && series !== "Q2" && (ratio < 0.8 || ratio > 1.2)
     const ratioColor = isOutsideControlBand ? HIGHLIGHT_COLOR : "#FFFFFF"
-    const ratioY = Math.max(22, Math.min(aidevY, searchY) - 10)
+    const topY = Math.min(aidevY, searchY) - 10
+    // Small base: "n=…" sits right above the pair and the ratio moves one line up.
+    const baseLabelY = smallBase ? Math.max(42, topY) : topY
+    const ratioY = smallBase ? baseLabelY - 20 : Math.max(22, topY)
     const on = highlightSet.size === 0 || highlightSet.has(m)
 
     const tooltipText =
@@ -175,7 +191,8 @@ export function buildDetectionGapModel(
       `AIDev original: ${formatInt(pair.aidev)} PRs\n` +
       `busca no GitHub: ${formatInt(pair.search)} PRs\n` +
       `razão busca ÷ AIDev: ${ratio === null ? "— (AIDev = 0)" : `${formatDecimal(ratio, 2)}×`}` +
-      `${isOutsideControlBand ? " · fora da faixa 0,8–1,2" : ""}`
+      `${isOutsideControlBand ? " · fora da faixa 0,8–1,2" : ""}` +
+      `${smallBase ? `\nbase pequena (AIDev < ${formatInt(SMALL_BASE_THRESHOLD)} PRs): razão instável` : ""}`
 
     return {
       month: m,
@@ -193,6 +210,10 @@ export function buildDetectionGapModel(
       ratioText,
       ratioColor,
       ratioY,
+      ratioOpacity: smallBase ? SMALL_BASE_OPACITY : 1,
+      smallBase,
+      baseLabel: smallBase ? `n=${formatInt(pair.aidev)}*` : "",
+      baseLabelY,
       isOutsideControlBand,
       tooltipText,
       ariaLabel: `${formatMonthLabel(m)}: AIDev ${formatInt(pair.aidev)}, busca ${formatInt(pair.search)}`,
@@ -202,6 +223,9 @@ export function buildDetectionGapModel(
   const totalRatio = totalAidev > 0 ? totalSearch / totalAidev : 0
   const totalRatioText = `${formatDecimal(totalRatio, 2)}×`
   const summaryNote = `mar–set/2025: busca ${formatInt(totalSearch)} ÷ AIDev ${formatInt(totalAidev)} = ${totalRatioText}`
+  const smallBaseNote = columns.some((c) => c.smallBase)
+    ? `* n = PRs no AIDev; com base < ${formatInt(SMALL_BASE_THRESHOLD)} no mês a razão é instável (tom mais claro)`
+    : ""
 
   return {
     width: safeW,
@@ -221,6 +245,7 @@ export function buildDetectionGapModel(
     totalSearch,
     totalRatioText,
     summaryNote,
+    smallBaseNote,
   }
 }
 
@@ -469,11 +494,28 @@ export function DetectionGapStoryChart({
                 fontFamily="var(--font-display)"
                 fontWeight={700}
                 fill={col.ratioColor}
+                fillOpacity={col.ratioOpacity}
                 style={{ paintOrder: "stroke", stroke: NAVY_BG, strokeWidth: 4 }}
                 pointerEvents="none"
               >
                 {col.ratioText}
               </text>
+
+              {/* V-23: reference n for ratios over a small AIDev base */}
+              {col.smallBase && (
+                <text
+                  x={col.x + col.width / 2}
+                  y={col.baseLabelY}
+                  textAnchor="middle"
+                  fontSize={16}
+                  fontFamily="var(--font-mono)"
+                  fill={NEUTRAL_COLORS.muted}
+                  style={{ paintOrder: "stroke", stroke: NAVY_BG, strokeWidth: 4 }}
+                  pointerEvents="none"
+                >
+                  {col.baseLabel}
+                </text>
+              )}
 
               {/* X-axis month label */}
               <text
@@ -495,6 +537,16 @@ export function DetectionGapStoryChart({
         <text x={model.plotLeft} y={model.plotBottom + 54} fontSize={16} fill={HIGHLIGHT_COLOR}>
           {model.summaryNote}
         </text>
+        {model.smallBaseNote && (
+          <text
+            x={model.plotLeft}
+            y={model.plotBottom + 78}
+            fontSize={16}
+            fill={NEUTRAL_COLORS.muted}
+          >
+            {model.smallBaseNote}
+          </text>
+        )}
       </svg>
     </div>
   )

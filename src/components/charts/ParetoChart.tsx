@@ -7,6 +7,102 @@ import { matchRepo, useFilters } from "@/context/FilterContext"
 
 const TOP_N = 25
 
+/** Rank ticks shown on the X axis: 25 ordinal labels do not fit the card width (V-10). */
+export const PARETO_TICK_VALUES = [1, 5, 10, 15, 20, 25]
+const PARETO_X_TITLE = "Posição no ranking de PRs"
+
+type ParetoRow = Repo & { rank: number; cumulative_share: number }
+
+export function buildParetoSpec(rows: ParetoRow[], repo: string | null) {
+  const selectedOpacity = repo
+    ? {
+        condition: {
+          test: `datum.repo === ${JSON.stringify(repo)}`,
+          value: 1,
+        },
+        value: 0.3,
+      }
+    : { value: 1 }
+
+  const tickValues = PARETO_TICK_VALUES.filter((value) => value <= rows.length)
+
+  return {
+    width: "container",
+    height: 330,
+    data: { values: rows },
+    layer: [
+      {
+        mark: { type: "bar", cursor: "pointer" },
+        encoding: {
+          x: {
+            field: "rank",
+            type: "ordinal",
+            sort: "ascending",
+            title: PARETO_X_TITLE,
+            axis: { values: tickValues, labelAngle: 0 },
+          },
+          y: {
+            field: "n_pr",
+            type: "quantitative",
+            title: "Quantidade de PRs",
+          },
+          color: {
+            field: "main_agent",
+            type: "nominal",
+            title: "Agente principal",
+            scale: agentColorScale,
+            legend: { orient: "bottom", columns: 3 },
+          },
+          opacity: selectedOpacity,
+          tooltip: [
+            { field: "repo", title: "Repositório" },
+            { field: "rank", title: "Posição" },
+            { field: "n_pr", title: "Pull Requests", format: "," },
+            { field: "main_agent", title: "Agente principal" },
+            {
+              field: "cumulative_share",
+              title: "Participação acumulada",
+              format: ".1%",
+            },
+          ],
+        },
+      },
+      {
+        mark: {
+          type: "line",
+          color: "#F2C14E",
+          strokeWidth: 2.5,
+          point: { filled: true, size: 55, fill: "#F2C14E" },
+        },
+        encoding: {
+          x: {
+            field: "rank",
+            type: "ordinal",
+            sort: "ascending",
+            title: PARETO_X_TITLE,
+          },
+          y: {
+            field: "cumulative_share",
+            type: "quantitative",
+            title: "Participação acumulada",
+            scale: { domain: [0, 1] },
+            axis: { orient: "right", format: "%" },
+          },
+          tooltip: [
+            { field: "repo", title: "Até o repositório" },
+            {
+              field: "cumulative_share",
+              title: "Participação acumulada",
+              format: ".1%",
+            },
+          ],
+        },
+      },
+    ],
+    resolve: { scale: { y: "independent" } },
+  }
+}
+
 export default function ParetoChart({ data }: { data: Repo[] }) {
   const { focusFilters, toggleAgent, toggleRepo } = useFilters()
   const { repo } = focusFilters
@@ -18,7 +114,7 @@ export default function ParetoChart({ data }: { data: Repo[] }) {
 
     const totalPrs = filtered.reduce((sum, row) => sum + row.n_pr, 0)
     const topRows = filtered.slice(0, TOP_N)
-    const rows: Array<Repo & { rank: number; cumulative_share: number }> = []
+    const rows: ParetoRow[] = []
     let cumulative = 0
     for (let index = 0; index < topRows.length; index++) {
       const row = topRows[index]
@@ -38,92 +134,7 @@ export default function ParetoChart({ data }: { data: Repo[] }) {
     }
   }, [data, focusFilters])
 
-  const spec = useMemo(() => {
-    const selectedOpacity = repo
-      ? {
-          condition: {
-            test: `datum.repo === ${JSON.stringify(repo)}`,
-            value: 1,
-          },
-          value: 0.3,
-        }
-      : { value: 1 }
-
-    return {
-      width: "container",
-      height: 330,
-      data: { values: rows },
-      layer: [
-        {
-          mark: { type: "bar", cursor: "pointer" },
-          encoding: {
-            x: {
-              field: "rank",
-              type: "ordinal",
-              sort: "ascending",
-              title: "Repositórios em ordem decrescente de PRs",
-              axis: { titleLimit: 260, labelAngle: 0 },
-            },
-            y: {
-              field: "n_pr",
-              type: "quantitative",
-              title: "Quantidade de PRs",
-            },
-            color: {
-              field: "main_agent",
-              type: "nominal",
-              title: "Agente principal",
-              scale: agentColorScale,
-            },
-            opacity: selectedOpacity,
-            tooltip: [
-              { field: "repo", title: "Repositório" },
-              { field: "rank", title: "Posição" },
-              { field: "n_pr", title: "Pull Requests", format: "," },
-              { field: "main_agent", title: "Agente principal" },
-              {
-                field: "cumulative_share",
-                title: "Participação acumulada",
-                format: ".1%",
-              },
-            ],
-          },
-        },
-        {
-          mark: {
-            type: "line",
-            color: "#F2C14E",
-            strokeWidth: 2.5,
-            point: { filled: true, size: 55, fill: "#F2C14E" },
-          },
-          encoding: {
-            x: {
-              field: "rank",
-              type: "ordinal",
-              sort: "ascending",
-              title: "Repositórios em ordem decrescente de PRs",
-            },
-            y: {
-              field: "cumulative_share",
-              type: "quantitative",
-              title: "Participação acumulada",
-              scale: { domain: [0, 1] },
-              axis: { orient: "right", format: "%" },
-            },
-            tooltip: [
-              { field: "repo", title: "Até o repositório" },
-              {
-                field: "cumulative_share",
-                title: "Participação acumulada",
-                format: ".1%",
-              },
-            ],
-          },
-        },
-      ],
-      resolve: { scale: { y: "independent" } },
-    }
-  }, [rows, repo])
+  const spec = useMemo(() => buildParetoSpec(rows, repo), [rows, repo])
 
   if (rows.length === 0)
     return <p className="empty">Nenhum repositório atende aos filtros atuais.</p>

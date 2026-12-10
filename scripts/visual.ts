@@ -345,6 +345,9 @@ async function runStorySuite(): Promise<void> {
     const p6Tab = drawer.getByRole("button", { name: /P6/i }).first()
     if ((await p6Tab.count()) > 0) {
       await p6Tab.click({ timeout: 10000 })
+      // Park the pointer outside the charts: the drawer crop scrolls content under the cursor,
+      // which would otherwise leave a real hover highlight (dimmed bars) in the capture (V-27).
+      await page.mouse.move(0, 0)
       await page.waitForTimeout(waitMs)
       await drawer.screenshot({
         path: "visual-results/scene-11-drawer-p6.png",

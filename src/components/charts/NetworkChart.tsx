@@ -14,8 +14,37 @@ import {
 
 const CELL = 24
 const LABEL_WIDTH = 190
-const TOP = 165
+const TOP = 177
 const ROW_HEIGHT = 40
+
+/** Baseline of the "Compartilhados (n)" / "Exclusivos (n)" group titles. */
+export const GROUP_TITLE_Y = 18
+/** Longest repository name drawn above a column; the full name stays in the <title> tooltip. */
+export const REPO_LABEL_MAX_CHARS = 18
+const REPO_LABEL_FONT = 10
+/** Conservative average glyph width (px) for 10 px Inter. */
+const REPO_LABEL_CHAR_W = 6
+const REPO_LABEL_ANGLE = 60
+const REPO_LABEL_Y = TOP - 36
+
+export function truncateRepoLabel(name: string, maxChars = REPO_LABEL_MAX_CHARS): string {
+  return name.length <= maxChars ? name : `${name.slice(0, maxChars - 1)}…`
+}
+
+/**
+ * Geometry of the rotated repository labels (V-12): the topmost pixel reached by the longest
+ * allowed label and how far it overflows to the right of its column anchor.
+ */
+export function networkHeaderLayout() {
+  const length = REPO_LABEL_MAX_CHARS * REPO_LABEL_CHAR_W
+  const radians = (REPO_LABEL_ANGLE * Math.PI) / 180
+  return {
+    labelTop: REPO_LABEL_Y - length * Math.sin(radians) - REPO_LABEL_FONT,
+    rightOverflow: Math.ceil(length * Math.cos(radians) + REPO_LABEL_FONT),
+  }
+}
+
+const HEADER_LAYOUT = networkHeaderLayout()
 
 export default function NetworkChart({ data, repos }: { data: NetworkData; repos: Repo[] }) {
   const { focusFilters, focusAgents, toggleAgent, toggleRepo } = useFilters()
@@ -45,7 +74,10 @@ export default function NetworkChart({ data, repos }: { data: NetworkData; repos
     .domain([0, maxPrs])
     .range([...SEQUENTIAL_RANGE])
   const sharedEnd = visibleMatrix.repositories.findIndex((repo) => !repo.shared)
-  const width = Math.max(900, LABEL_WIDTH + visibleMatrix.repositories.length * CELL + 12)
+  const width = Math.max(
+    900,
+    LABEL_WIDTH + visibleMatrix.repositories.length * CELL + CELL / 2 + HEADER_LAYOUT.rightOverflow,
+  )
   const height = TOP + AGENTS.length * ROW_HEIGHT + 12
   const sharedCount = sharedEnd < 0 ? visibleMatrix.repositories.length : sharedEnd
   const exclusiveCount = visibleMatrix.repositories.length - sharedCount
@@ -62,7 +94,7 @@ export default function NetworkChart({ data, repos }: { data: NetworkData; repos
           {sharedCount > 0 && (
             <text
               x={LABEL_WIDTH + (sharedCount * CELL) / 2}
-              y={18}
+              y={GROUP_TITLE_Y}
               textAnchor="middle"
               fontSize={13}
               fontWeight={600}
@@ -74,7 +106,7 @@ export default function NetworkChart({ data, repos }: { data: NetworkData; repos
           {exclusiveCount > 0 && (
             <text
               x={LABEL_WIDTH + sharedCount * CELL + (exclusiveCount * CELL) / 2}
-              y={18}
+              y={GROUP_TITLE_Y}
               textAnchor="middle"
               fontSize={13}
               fontWeight={600}
@@ -102,10 +134,10 @@ export default function NetworkChart({ data, repos }: { data: NetworkData; repos
               <g key={repo.repoId} opacity={isActive ? 1 : 0.16}>
                 <text
                   x={x + CELL / 2}
-                  y={TOP - 36}
+                  y={REPO_LABEL_Y}
                   textAnchor="start"
-                  transform={`rotate(-60 ${x + CELL / 2} ${TOP - 36})`}
-                  fontSize={10}
+                  transform={`rotate(-${REPO_LABEL_ANGLE} ${x + CELL / 2} ${REPO_LABEL_Y})`}
+                  fontSize={REPO_LABEL_FONT}
                   fill="#C9D1E2"
                   style={{ cursor: "pointer" }}
                   role="button"
@@ -116,7 +148,7 @@ export default function NetworkChart({ data, repos }: { data: NetworkData; repos
                     if (event.key === "Enter" || event.key === " ") toggleRepo(repo.repo)
                   }}
                 >
-                  {repo.repo}
+                  {truncateRepoLabel(repo.repo)}
                   <title>{`${repo.repo} · ${repo.shared ? "compartilhado" : "exclusivo"} · ${repo.degree} agente(s) · ${fmtInt(repo.totalPrs)} PRs`}</title>
                 </text>
                 <text x={x + CELL / 2} y={TOP - 8} textAnchor="middle" fontSize={10} fill="#AEB8CE">

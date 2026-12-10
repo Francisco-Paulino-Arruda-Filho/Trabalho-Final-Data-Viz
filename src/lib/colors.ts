@@ -43,9 +43,6 @@ export const NAVY_SEQUENTIAL_SCALE = [
   "#DCEEF8",
 ] as const
 
-// Review type palette on navy cards (none, bot_only, human, human_changes)
-export const REVIEW_NAVY_COLORS = ["#5D6C95", "#8F9BBD", "#CBD3E4", "#7C88A6"] as const
-
 // Outcome colors on navy cards (merged, closed, open)
 export const OUTCOME_NAVY_COLORS = {
   merged: "#C9D1E2",
@@ -62,10 +59,12 @@ export const DETECTION_COLORS = [AGENT_COLORS["Claude Code"], "#7C87A3"]
 
 export const OUTCOMES = ["merged", "closed", "open"] as const
 
+// Neutral ramp with ordered luminance (merged > closed > open) so outcome colors never
+// reuse an agent hue (teal = Devin, orange = Claude Code). Each stop is >= 3:1 on navy.
 export const OUTCOME_COLORS = [
-  "#1D6F78", // Merged
-  "#C4573A", // Closed
-  "#C3C8CF", // Open
+  "#E3E8F2", // Merged
+  "#9AA5C0", // Closed
+  "#6775A0", // Open
 ]
 
 export const OUTCOME_LABEL_EXPR =
@@ -79,13 +78,25 @@ export const OUTCOME_LABEL_EXPR =
 
 export const REVIEW_TYPES = ["none", "bot_only", "human", "human_changes", "unknown"] as const
 
+// V-20: one review palette for Scene 10 and BI card 7. The ordered ramp nenhuma → só bots →
+// humana rises in luminance (each stop >= 3:1 on navy, neighbors >= 1.8:1 plus a navy separator);
+// "pedindo mudanças" is the yellow highlight (hatched in Scene 10) and "não classificado" a pure
+// gray, so it never reads as part of the bluish ramp. No agent hue is reused.
 export const REVIEW_TYPE_COLORS: Record<string, string> = {
-  none: "#5D6C95",
-  bot_only: "#8F9BBD",
-  human: "#CBD3E4",
-  human_changes: "#F2C14E",
-  unknown: "#7C88A6",
+  none: "#717FA6",
+  bot_only: "#A3B0D1",
+  human: "#ECF0F8",
+  human_changes: HIGHLIGHT_COLOR,
+  unknown: "#8E8E8E",
 }
+
+// Review type palette on navy cards (none, bot_only, human, human_changes)
+export const REVIEW_NAVY_COLORS = [
+  REVIEW_TYPE_COLORS.none,
+  REVIEW_TYPE_COLORS.bot_only,
+  REVIEW_TYPE_COLORS.human,
+  REVIEW_TYPE_COLORS.human_changes,
+] as const
 
 export const reviewTypeColorScale = {
   domain: [...REVIEW_TYPES],

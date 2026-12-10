@@ -12,7 +12,7 @@ import {
 
 const VIEWBOX_WIDTH = 900
 const VIEWBOX_HEIGHT = 420
-const MARGIN = { left: 64, right: 164, top: 24, bottom: 46 }
+const MARGIN = { left: 64, right: 210, top: 24, bottom: 46 }
 
 export interface StarsWallPointModel {
   agent: string
@@ -74,7 +74,7 @@ function resolveEndLabelCollisions(
   const placedYs: number[] = []
   sorted.forEach((item, idx) => {
     const prevY = idx > 0 ? placedYs[idx - 1] : -Infinity
-    placedYs.push(idx > 0 && item.y - prevY < 20 ? prevY + 20 : item.y)
+    placedYs.push(idx > 0 && item.y - prevY < 22 ? prevY + 22 : item.y)
   })
   return sorted.map((item, idx) => ({
     key: `end-${item.agent}`,
@@ -181,7 +181,8 @@ export function buildStarsWallModel(
       const last = cells[nb - 1] ?? { mergeRate: 0 }
       return {
         agent,
-        x: xCenter(nb - 1) + 16,
+        // V-24: start past the highlight band of the last bucket so its border never crosses the text
+        x: xCenter(nb - 1) + bandW / 2 + 4,
         y: yScale(last.mergeRate),
         rate: last.mergeRate,
         opacity: isAgentActive(agent) ? 1 : 0.3,

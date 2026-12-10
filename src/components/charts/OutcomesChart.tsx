@@ -21,6 +21,20 @@ import { setHoveredAgent } from "@/context/hoverStore"
 
 type Mode = "percent" | "count"
 
+/** Segments below this share (in %) get no inline label; the value stays in the tooltip (V-03). */
+export const OUTCOME_LABEL_MIN_PCT = 10
+
+export function outcomeLabelVisible(percentage: number) {
+  return percentage >= OUTCOME_LABEL_MIN_PCT
+}
+
+/** Inline label color per outcome, chosen for >= 4.5:1 on OUTCOME_COLORS. */
+export const OUTCOME_LABEL_TEXT_COLORS: Record<(typeof OUTCOMES)[number], string> = {
+  merged: "#1B2340",
+  closed: "#1B2340",
+  open: "#FFFFFF",
+}
+
 export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
   const { focusAgents, toggleAgent } = useFilters()
 
@@ -48,162 +62,7 @@ export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
   // 3. ESPECIFICAÇÃO VEGA-LITE
   // ======================================================
 
-  const spec = useMemo(() => {
-    const pct = mode === "percent"
-
-    return {
-      width: "container",
-
-      height: {
-        step: 36,
-      },
-
-      data: {
-        values: rows,
-      },
-
-      params: [...AGENT_FOCUS_PARAMS],
-
-      encoding: {
-        y: {
-          field: "agent",
-          type: "nominal",
-          sort: order,
-          title: null,
-
-          axis: {
-            labelFontSize: 12,
-          },
-        },
-
-        x: {
-          field: "count",
-          type: "quantitative",
-
-          stack: pct ? "normalize" : "zero",
-
-          title: pct ? "Proporção dos PRs do agente" : "Quantidade de PRs",
-
-          axis: {
-            format: pct ? "%" : "~s",
-          },
-        },
-
-        color: {
-          field: "outcome",
-          type: "nominal",
-          title: "Desfecho",
-
-          scale: {
-            domain: [...OUTCOMES],
-            range: OUTCOME_COLORS,
-          },
-
-          legend: {
-            labelExpr: OUTCOME_LABEL_EXPR,
-          },
-        },
-
-        order: {
-          field: "ord",
-          type: "quantitative",
-        },
-
-        // Dirigida pelos params focusAgents / hoverAgent.
-        opacity: agentOpacity(),
-      },
-
-      layer: [
-        // Barras empilhadas
-        {
-          mark: {
-            type: "bar",
-            cursor: "pointer",
-            stroke: NAVY_BG,
-            strokeWidth: 1,
-          },
-
-          encoding: {
-            tooltip: [
-              {
-                field: "agent",
-                title: "Agente",
-              },
-              {
-                field: "outcome",
-                title: "Desfecho",
-              },
-              {
-                field: "count",
-                title: "PRs",
-                format: ",",
-              },
-              {
-                field: "percentage",
-                title: "% do agente",
-                format: ".1f",
-              },
-              {
-                field: "total_agent",
-                title: "Base do percentual: todos os PRs",
-                format: ",",
-              },
-              {
-                field: "resolvedTotal",
-                title: "Base da taxa: PRs resolvidos",
-                format: ",",
-              },
-              {
-                field: "resolvedMergeRate",
-                title: "Taxa de merge (integrados ÷ resolvidos)",
-                format: ".1%",
-              },
-            ],
-          },
-        },
-
-        // Rótulos das proporções
-        ...(pct
-          ? [
-              {
-                transform: [
-                  {
-                    filter: "datum.percentage > 7",
-                  },
-                  {
-                    calculate: "format(datum.percentage, '.0f') + '%'",
-                    as: "label",
-                  },
-                ],
-
-                mark: {
-                  type: "text",
-                  align: "right",
-                  dx: -5,
-                  fontSize: 11,
-                  fontWeight: 600,
-                },
-
-                encoding: {
-                  text: {
-                    field: "label",
-                    type: "nominal",
-                  },
-
-                  color: {
-                    condition: {
-                      test: "datum.outcome === 'open'",
-                      value: "#1f2933",
-                    },
-                    value: "#ffffff",
-                  },
-                },
-              },
-            ]
-          : []),
-      ],
-    }
-  }, [rows, order, mode])
+  const spec = useMemo(() => buildOutcomesSpec({ rows, order, mode }), [rows, order, mode])
 
   // ======================================================
   // 4. EVENTOS
@@ -295,4 +154,175 @@ export default function OutcomesChart({ data }: { data: OutcomeRow[] }) {
       </p>
     </div>
   )
+}
+
+/** Pure Vega-Lite spec for the outcomes card (testable without React). */
+export function buildOutcomesSpec({
+  rows,
+  order,
+  mode,
+}: {
+  rows: unknown[]
+  order: string[]
+  mode: Mode
+}) {
+  {
+    const pct = mode === "percent"
+
+    return {
+      width: "container",
+
+      height: {
+        step: 36,
+      },
+
+      data: {
+        values: rows,
+      },
+
+      params: [...AGENT_FOCUS_PARAMS],
+
+      encoding: {
+        y: {
+          field: "agent",
+          type: "nominal",
+          sort: order,
+          title: null,
+
+          axis: {
+            labelFontSize: 12,
+          },
+        },
+
+        x: {
+          field: "count",
+          type: "quantitative",
+
+          stack: pct ? "normalize" : "zero",
+
+          title: pct ? "Proporção dos PRs do agente" : "Quantidade de PRs",
+
+          axis: {
+            format: pct ? "%" : "~s",
+          },
+        },
+
+        color: {
+          field: "outcome",
+          type: "nominal",
+          title: "Desfecho",
+
+          scale: {
+            domain: [...OUTCOMES],
+            range: OUTCOME_COLORS,
+          },
+
+          legend: {
+            labelExpr: OUTCOME_LABEL_EXPR,
+            orient: "bottom",
+            direction: "vertical",
+          },
+        },
+
+        order: {
+          field: "ord",
+          type: "quantitative",
+        },
+
+        // Dirigida pelos params focusAgents / hoverAgent.
+        opacity: agentOpacity(),
+      },
+
+      layer: [
+        // Barras empilhadas
+        {
+          mark: {
+            type: "bar",
+            cursor: "pointer",
+            stroke: NAVY_BG,
+            strokeWidth: 1,
+          },
+
+          encoding: {
+            tooltip: [
+              {
+                field: "agent",
+                title: "Agente",
+              },
+              {
+                field: "outcome",
+                title: "Desfecho",
+              },
+              {
+                field: "count",
+                title: "PRs",
+                format: ",",
+              },
+              {
+                field: "percentage",
+                title: "% do agente",
+                format: ".1f",
+              },
+              {
+                field: "total_agent",
+                title: "Base do percentual: todos os PRs",
+                format: ",",
+              },
+              {
+                field: "resolvedTotal",
+                title: "Base da taxa: PRs resolvidos",
+                format: ",",
+              },
+              {
+                field: "resolvedMergeRate",
+                title: "Taxa de merge (integrados ÷ resolvidos)",
+                format: ".1%",
+              },
+            ],
+          },
+        },
+
+        // Rótulos das proporções
+        ...(pct
+          ? [
+              {
+                transform: [
+                  {
+                    filter: `datum.percentage >= ${OUTCOME_LABEL_MIN_PCT}`,
+                  },
+                  {
+                    calculate: "format(datum.percentage, '.0f') + '%'",
+                    as: "label",
+                  },
+                ],
+
+                mark: {
+                  type: "text",
+                  align: "right",
+                  dx: -5,
+                  fontSize: 11,
+                  fontWeight: 600,
+                },
+
+                encoding: {
+                  text: {
+                    field: "label",
+                    type: "nominal",
+                  },
+
+                  // Cor por condição (não por campo) para não compartilhar a escala de cor do desfecho.
+                  color: {
+                    condition: {
+                      test: "datum.outcome === 'open'",
+                      value: OUTCOME_LABEL_TEXT_COLORS.open,
+                    },
+                    value: OUTCOME_LABEL_TEXT_COLORS.merged,
+                  },
+                },
+              },
+            ]
+          : []),
+      ],
+    }
+  }
 }

@@ -17,6 +17,7 @@ import {
   agentColorScale,
 } from "@/lib/colors"
 import type { AuditSeriesKey } from "@/data/storyScript"
+import { SMALL_BASE_THRESHOLD } from "@/components/story-charts/DetectionGapStoryChart"
 import { AGENT_FOCUS_PARAMS, agentOpacity } from "@/lib/vegaHelpers"
 
 // ======================================================
@@ -122,6 +123,8 @@ export interface A4RatioRow {
   ratio: number
   inRange: boolean
   outsideBand: boolean
+  /** AIDev base below SMALL_BASE_THRESHOLD: the ratio is unstable (same rule as Scene 2, V-23). */
+  smallBase: boolean
 }
 
 export interface A4TotalRow {
@@ -160,6 +163,7 @@ export function buildA4RatioRows(
         ratio,
         inRange,
         outsideBand,
+        smallBase: pair.aidev < SMALL_BASE_THRESHOLD,
       })
     })
   }
@@ -214,8 +218,9 @@ export function buildA4RatioSpec(rows: A4RatioRow[]) {
             field: "monthLabel",
             type: "ordinal",
             sort: monthOrder,
-            title: null,
-            axis: { labelAngle: 0 },
+            // month only ("mar"); the year goes in the title so labels never overlap (V-16)
+            title: "2025",
+            axis: { labelAngle: 0, labelExpr: "split(datum.label, '/')[0]" },
           },
           y: {
             field: "ratio",
@@ -224,7 +229,14 @@ export function buildA4RatioSpec(rows: A4RatioRow[]) {
             title: "Razão busca ÷ AIDev (log)",
             axis: { values: [0.5, 1, 2, 5, 10, 30], format: ".1f" },
           },
-          color: { field: "agent", type: "nominal", title: "Agente", scale: agentColorScale },
+          color: {
+            field: "agent",
+            type: "nominal",
+            title: "Agente",
+            scale: agentColorScale,
+            // only the agents audited here, not the full six-agent palette
+            legend: { values: [...new Set(A4_SERIES_META.map((m) => m.agent))] },
+          },
           detail: { field: "seriesLabel", type: "nominal" },
           strokeDash: {
             field: "dashed",
@@ -264,13 +276,15 @@ export function buildA4RatioSpec(rows: A4RatioRow[]) {
               },
               { test: "hoverAgent != null && datum.agent != hoverAgent", value: 0.25 },
               { test: "!datum.inRange", value: 0.25 },
+              // small AIDev base → unstable ratio: lighter, as in Scene 2 (V-16/V-23)
+              { test: "datum.smallBase", value: 0.5 },
             ],
             value: 1,
           },
           tooltip: [
             { field: "seriesLabel", title: "Série" },
             { field: "monthLabel", title: "Mês" },
-            { field: "aidev", title: "AIDev", format: "," },
+            { field: "aidev", title: "n (PRs no AIDev)", format: "," },
             { field: "search", title: "Busca GitHub", format: "," },
             { field: "ratio", title: "Busca ÷ AIDev", format: ".2f" },
           ],
@@ -304,8 +318,9 @@ export function buildA4TotalsSpec(rows: A4TotalRow[]) {
           x: {
             field: "baseline",
             type: "quantitative",
-            scale: { domain: [0, 12.5] },
-            title: "Razão acumulada mar–set/2025 (×)",
+            // room for the "10,85×" label to the right of the largest dot (V-16)
+            scale: { domain: [0, 15] },
+            title: "Razão mar–set/25 (×)",
           },
           x2: { field: "ratio" },
           color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
@@ -384,11 +399,17 @@ export function buildP4Rows(data: AggregatedData): P4SpeedRow[] {
   })
 }
 
+/** Right padding (px) that keeps dumbbell value labels inside the card (V-17). */
+const LABEL_ROOM_WIDE = 76
+const LABEL_ROOM = 48
+const labelRoom = (right: number) => ({ left: 5, top: 5, bottom: 5, right })
+
 export function buildP4MedianSpec(rows: P4SpeedRow[]) {
   const order = rows.map((r) => r.agent)
   return {
     width: "container",
     height: { step: 28 },
+    padding: labelRoom(LABEL_ROOM_WIDE),
     data: { values: rows },
     params: [...AGENT_FOCUS_PARAMS],
     encoding: {
@@ -404,6 +425,8 @@ export function buildP4MedianSpec(rows: P4SpeedRow[]) {
             type: "quantitative",
             scale: { type: "log", domain: [0.005, 10] },
             title: "Mediana até o merge (horas, escala log)",
+            // one tick per decade: 0.1 and 0.2 collided (V-17)
+            axis: { values: [0.01, 0.1, 1, 10] },
           },
           x2: { field: "curatedMedianHours" },
           color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
@@ -455,6 +478,7 @@ export function buildP4Under1hSpec(rows: P4SpeedRow[]) {
   return {
     width: "container",
     height: { step: 28 },
+    padding: labelRoom(LABEL_ROOM_WIDE),
     data: { values: rows },
     params: [...AGENT_FOCUS_PARAMS],
     encoding: {
@@ -612,6 +636,10 @@ export function buildP8StatesSpec(rows: P8StateRow[]) {
         title: "Estado da revisão",
         scale: { domain, range },
         legend: {
+          // below the bars, one entry per line, never truncated (V-17)
+          orient: "bottom",
+          direction: "vertical",
+          labelLimit: 0,
           labelExpr:
             "{'APPROVED':'APPROVED (aprovou)','COMMENTED':'COMMENTED (só comentou)','CHANGES_REQUESTED':'CHANGES_REQUESTED (mudanças)','DISMISSED':'DISMISSED (descartada)'}[datum.label]",
         },
@@ -632,6 +660,7 @@ export function buildP8ReliabilitySpec(rows: P8ReliabilityRow[]) {
   return {
     width: "container",
     height: { step: 28 },
+    padding: labelRoom(LABEL_ROOM),
     data: { values: rows },
     params: [...AGENT_FOCUS_PARAMS],
     encoding: {
@@ -646,7 +675,7 @@ export function buildP8ReliabilitySpec(rows: P8ReliabilityRow[]) {
             field: "mergeWithoutReview",
             type: "quantitative",
             scale: { domain: [0, 105] },
-            title: "Taxa de merge (%): ○ sem revisão humana → ● com revisão humana",
+            title: "Merge (%): ○ sem → ● com revisão humana",
           },
           x2: { field: "mergeWithReview" },
           color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
@@ -811,6 +840,7 @@ export function buildP10FollowersSpec(rows: P10FollowerRow[]) {
   return {
     width: "container",
     height: { step: 28 },
+    padding: labelRoom(LABEL_ROOM),
     data: { values: rows },
     params: [...AGENT_FOCUS_PARAMS],
     encoding: {
@@ -825,7 +855,7 @@ export function buildP10FollowersSpec(rows: P10FollowerRow[]) {
             field: "mergeZero",
             type: "quantitative",
             scale: { domain: [45, 102] },
-            title: "Merge (%) por seguidores do autor: ○ 0 seg. → ● 100+ seg.",
+            title: "Merge (%): ○ 0 seg. → ● 100+ seg.",
           },
           x2: { field: "merge100Plus" },
           color: { field: "agent", type: "nominal", scale: agentColorScale, legend: null },
@@ -855,9 +885,11 @@ export function buildP10FollowersSpec(rows: P10FollowerRow[]) {
         },
       },
       {
+        // label starts after the rightmost dot (it sat on top of the Cursor dot — V-17)
+        transform: [{ calculate: "max(datum.mergeZero, datum.merge100Plus)", as: "labelX" }],
         mark: { type: "text", align: "left", dx: 10, fontSize: 12, color: "#E8ECF4" },
         encoding: {
-          x: { field: "mergeZero", type: "quantitative" },
+          x: { field: "labelX", type: "quantitative" },
           text: { field: "summaryLabel", type: "nominal" },
         },
       },
@@ -870,6 +902,7 @@ export function buildP10BotAuditSpec(rows: P10BotAuditRow[]) {
   return {
     width: "container",
     height: { step: 26 },
+    padding: labelRoom(LABEL_ROOM),
     data: { values: rows },
     params: [...AGENT_FOCUS_PARAMS],
     encoding: {
@@ -1116,6 +1149,7 @@ export function buildP1DistributionSpec(data: AggregatedData) {
   return {
     width: "container",
     height: { step: 26 },
+    padding: labelRoom(64),
     data: { values: rows },
     encoding: {
       y: { field: "label", type: "nominal", sort: rows.map((r) => r.label), title: null },
@@ -1127,7 +1161,9 @@ export function buildP1DistributionSpec(data: AggregatedData) {
           x: {
             field: "pct",
             type: "quantitative",
-            scale: { domain: [0, 105] },
+            // a share never exceeds 100%: no "110" tick (V-28)
+            scale: { domain: [0, 100], nice: false },
+            axis: { values: [0, 25, 50, 75, 100] },
             title: "% dos PRs do curado",
           },
           tooltip: [
@@ -1161,6 +1197,7 @@ export function buildP1TeamsSpec(data: AggregatedData, focusAgents: readonly str
   return {
     width: "container",
     height: { step: 26 },
+    padding: labelRoom(LABEL_ROOM),
     data: { values: rows },
     encoding: {
       y: {
@@ -1184,6 +1221,8 @@ export function buildP1TeamsSpec(data: AggregatedData, focusAgents: readonly str
               domain: ["Dupla", "Trio", "Quarteto"],
               range: ["#8F9BBD", "#CBD3E4", HIGHLIGHT_COLOR],
             },
+            // below the plot so it never covers the largest value label (V-28)
+            legend: { orient: "bottom", direction: "horizontal" },
           },
           opacity: { condition: { test: "datum.inFocus", value: 1 }, value: 0.25 },
           tooltip: [
@@ -1215,6 +1254,7 @@ export function buildP1BotsSpec(data: AggregatedData) {
   return {
     width: "container",
     height: { step: 26 },
+    padding: labelRoom(LABEL_ROOM),
     data: { values: rows },
     encoding: {
       y: {

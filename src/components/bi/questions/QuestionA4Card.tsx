@@ -68,7 +68,8 @@ export default function QuestionA4Card({ data }: Props) {
       testId="question-card-a4"
     >
       <p style={subHeadingStyle}>
-        Razão busca ÷ AIDev por mês (log) · faixa amarela = 0,8–1,2 (controles)
+        Razão busca ÷ AIDev por mês (log) · faixa amarela = 0,8–1,2 (controles) · ponto claro = base
+        &lt; 500 PRs no AIDev (razão instável)
       </p>
       <VegaChart
         spec={ratioSpec}

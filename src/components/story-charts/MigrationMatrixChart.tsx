@@ -237,6 +237,10 @@ export function buildMigrationMatrixModel(
   }
 }
 
+export function getBreakdownScrollTop(top: number, bottom: number, viewportHeight: number): number {
+  return Math.max(0, Math.min(top, bottom - viewportHeight))
+}
+
 export function MigrationMatrixChart({
   insight,
   scaleMode,
@@ -245,6 +249,8 @@ export function MigrationMatrixChart({
   onHoverTooltip,
 }: StoryChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const breakdownRef = useRef<HTMLElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const size = useChartSize(containerRef, { width: 820, height: 420 })
 
@@ -254,6 +260,16 @@ export function MigrationMatrixChart({
   )
 
   const prevCellsRef = useRef<Map<string, { fill: string; opacity: number }> | null>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    const scroll = scrollRef.current
+    const breakdown = breakdownRef.current
+    if (!model.showBotCallout || !scroll || !breakdown) return
+
+    const top = breakdown.offsetTop
+    const target = getBreakdownScrollTop(top, top + breakdown.offsetHeight, scroll.clientHeight)
+    scroll.scrollTo({ top: target, behavior: getTransitionMs(450) > 0 ? "smooth" : "auto" })
+  }, [model.showBotCallout])
 
   useIsomorphicLayoutEffect(() => {
     const svg = svgRef.current
@@ -360,8 +376,14 @@ export function MigrationMatrixChart({
 
   return (
     <div
-      ref={containerRef}
-      className="story-d3-chart"
+      ref={scrollRef}
+      className={`story-d3-chart migration-chart${model.showBotCallout ? " migration-chart-with-breakdown" : ""}`}
+      tabIndex={model.showBotCallout ? 0 : undefined}
+      aria-label={
+        model.showBotCallout
+          ? "Matriz e quadro de contas humanas; role para ver todo o conteúdo"
+          : undefined
+      }
       style={{
         position: "relative",
         width: "100%",
@@ -370,10 +392,15 @@ export function MigrationMatrixChart({
         display: "flex",
         flexDirection: "column",
         gap: 6,
+        overflow: "auto",
       }}
       onMouseLeave={handleClearTooltip}
     >
-      <div style={{ position: "relative", flex: "1 1 auto", minHeight: 150 }}>
+      <div
+        ref={containerRef}
+        className="migration-matrix-plot"
+        style={{ position: "relative", flex: "1 0 360px", minWidth: 580 }}
+      >
         <svg
           ref={svgRef}
           viewBox={`0 0 ${model.width} ${model.height}`}
@@ -535,67 +562,68 @@ export function MigrationMatrixChart({
             {model.footerNote}
           </text>
         </svg>
-
-        {/* Bot breakdown callout overlay when callout active */}
-        {model.showBotCallout && (
-          <aside
-            aria-label="% dos PRs no universo abertos por contas humanas"
-            style={{
-              position: "absolute",
-              right: 8,
-              bottom: 42,
-              width: 390,
-              maxWidth: "calc(100% - 16px)",
-              background: "#1A2238",
-              border: `2px solid ${HIGHLIGHT_COLOR}`,
-              borderRadius: 12,
-              padding: "12px 16px",
-              boxShadow: "0 12px 28px rgba(0, 0, 0, 0.45)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 6,
-            }}
-          >
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#FFFFFF" }}>
-              % dos PRs (universo) abertos por contas humanas
-            </div>
-            {model.botRows.map((row) => (
-              <div key={row.agent} style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: 16,
-                    color: "#E8ECF4",
-                  }}
-                >
-                  <span>
-                    {row.agent} · {formatInt(row.humanUsers)} devs
-                  </span>
-                  <span style={{ fontWeight: 700 }}>{row.pctText}</span>
-                </div>
-                <div
-                  style={{
-                    height: 8,
-                    borderRadius: 4,
-                    background: "rgba(255, 255, 255, 0.12)",
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${row.barWidthPct}%`,
-                      height: "100%",
-                      background: row.color,
-                      borderRadius: 4,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </aside>
-        )}
       </div>
+
+      {/* Bot breakdown is in the flow so it never covers the matrix. */}
+      {model.showBotCallout && (
+        <aside
+          ref={breakdownRef}
+          className="migration-bot-breakdown"
+          aria-label="% dos PRs no universo abertos por contas humanas"
+          style={{
+            flex: "none",
+            boxSizing: "border-box",
+            width: "100%",
+            background: "#1A2238",
+            border: `2px solid ${HIGHLIGHT_COLOR}`,
+            borderRadius: 12,
+            padding: "12px 16px",
+            boxShadow: "0 12px 28px rgba(0, 0, 0, 0.45)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 6,
+          }}
+        >
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#FFFFFF" }}>
+            % dos PRs (universo) abertos por contas humanas
+          </div>
+          {model.botRows.map((row) => (
+            <div key={row.agent} style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  fontSize: 16,
+                  color: "#E8ECF4",
+                }}
+              >
+                <span>
+                  {row.agent} · {formatInt(row.humanUsers)} devs
+                </span>
+                <span style={{ fontWeight: 700, whiteSpace: "nowrap" }}>{row.pctText}</span>
+              </div>
+              <div
+                style={{
+                  height: 8,
+                  borderRadius: 4,
+                  background: "rgba(255, 255, 255, 0.12)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    width: `${row.barWidthPct}%`,
+                    height: "100%",
+                    background: row.color,
+                    borderRadius: 4,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </aside>
+      )}
     </div>
   )
 }

@@ -59,6 +59,8 @@ export interface MergeTimeTick {
   hours: number
   pct: number
   label: string
+  /** Hidden on narrow plot areas (CSS container query) so labels never collide (V-30). */
+  minor?: boolean
 }
 
 export interface MergeTimeModel {
@@ -172,7 +174,7 @@ export function buildMergeTimeModel(
     }
   })
 
-  const rawTicks: Array<[number, string]> = isLinear
+  const rawTicks: Array<[number, string, boolean?]> = isLinear
     ? [
         [0, "0"],
         [6, "6 h"],
@@ -182,19 +184,20 @@ export function buildMergeTimeModel(
         [48, "48 h"],
       ]
     : [
-        [10 / 3600, "10 s"],
+        [10 / 3600, "10 s", true],
         [1 / 60, "1 min"],
-        [10 / 60, "10 min"],
+        [10 / 60, "10 min", true],
         [1, "1 h"],
-        [6, "6 h"],
+        // V-30: no "6 h" tick — it crowded "1 dia" on narrow axes
         [24, "1 dia"],
-        [168, "7 dias"],
+        [168, "7 dias", true],
       ]
 
-  const ticks: MergeTimeTick[] = rawTicks.map(([hours, label]) => ({
+  const ticks: MergeTimeTick[] = rawTicks.map(([hours, label, minor]) => ({
     hours,
     pct: pctScale(hours),
     label,
+    ...(minor ? { minor: true } : {}),
   }))
 
   return {
@@ -553,6 +556,7 @@ export function MergeTimeStoryChart({
           {model.ticks.map((tick) => (
             <span
               key={tick.label}
+              className={tick.minor ? "merge-axis-minor" : undefined}
               style={{
                 position: "absolute",
                 left: `${padPct + (tick.pct / 100) * usablePct}%`,
