@@ -171,7 +171,7 @@ describe("FactoryPanel state and SVG layers", () => {
     expect(genericCaptionState.caption).toContain("relógio (log)")
   })
 
-  it("renders SVG markup with paused animation class when not playing and brand colors", () => {
+  it("keeps factory animations running even when autoplay is paused and uses brand colors", () => {
     const explosao = SCENES.find((s) => s.id === "explosao")!
     const html = renderToStaticMarkup(
       <FactoryPanel
@@ -182,7 +182,10 @@ describe("FactoryPanel state and SVG layers", () => {
         data={agg}
       />,
     )
-    expect(html).toContain("factory-paused")
+    expect(html).not.toContain("factory-paused")
+    expect(html).toContain("factory-conveyor")
+    expect(html).toContain("factory-crate-ride")
+    expect(html).toContain("factory-bob")
     expect(html).toContain("a esteira acelera com o volume do mês")
     for (const agent of AGENTS) {
       expect(html).toContain(AGENT_COLORS[agent])

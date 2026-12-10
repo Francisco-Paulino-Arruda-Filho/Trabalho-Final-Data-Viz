@@ -444,7 +444,6 @@ export function FactoryPanel({
   scene,
   insight,
   insightIndex,
-  isPlaying,
   data,
   biSelectedAgents,
 }: FactoryPanelProps) {
@@ -455,7 +454,6 @@ export function FactoryPanel({
     data,
     biSelectedAgents,
   })
-  const pausedClass = isPlaying ? "" : " factory-paused"
 
   const stageStyle: CSSProperties = {
     position: "absolute",
@@ -525,7 +523,7 @@ export function FactoryPanel({
             y="78"
             width="104"
             height="150"
-            className={`factory-scan${pausedClass}`}
+            className="factory-scan"
             style={{ fill: state.detectorColor }}
           />
         </svg>
@@ -662,10 +660,7 @@ export function FactoryPanel({
           <rect x="470" y="86" width="130" height="16" rx="8" fill="#58678A" />
           <rect x="476" y="86" width="12" height="142" fill="#3D4C73" />
           <rect x="582" y="86" width="12" height="142" fill="#3D4C73" />
-          <g
-            className={`factory-stamp${pausedClass}`}
-            style={{ animationDuration: state.stampDuration }}
-          >
+          <g className="factory-stamp" style={{ animationDuration: state.stampDuration }}>
             <rect x="525" y="102" width="20" height="30" fill="#AEB8CE" />
             <rect x="503" y="132" width="64" height="18" rx="7" fill="#E8ECF4" />
           </g>
@@ -695,7 +690,7 @@ export function FactoryPanel({
             transform: state.inspectorTransform,
           }}
         >
-          <HumanWorkerAvatar variant="inspector" bob={isPlaying} />
+          <HumanWorkerAvatar variant="inspector" bob />
         </div>
         <svg
           viewBox="0 0 800 300"
@@ -841,7 +836,7 @@ export function FactoryPanel({
               transform: human.transform,
             }}
           >
-            <HumanWorkerAvatar variant="worker" bob={isPlaying} />
+            <HumanWorkerAvatar variant="worker" bob />
           </div>
         ))}
 
@@ -865,7 +860,7 @@ export function FactoryPanel({
               color={bot.color}
               width={80}
               height={120}
-              bob={isPlaying}
+              bob
               animationDelay={bot.delay}
               glow={bot.glow}
             />
@@ -886,7 +881,7 @@ export function FactoryPanel({
           <rect y="228" width="800" height="26" fill="#58678A" />
           <rect y="228" width="800" height="5" fill="#AEB8CE" />
           <rect
-            className={`factory-conveyor${pausedClass}`}
+            className="factory-conveyor"
             x="-24"
             y="236"
             width="848"
@@ -911,7 +906,7 @@ export function FactoryPanel({
             }}
           >
             <div
-              className={`factory-crate-ride${pausedClass}`}
+              className="factory-crate-ride"
               style={{
                 width: 46,
                 height: 32,
