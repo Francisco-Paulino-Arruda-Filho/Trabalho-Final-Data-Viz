@@ -144,16 +144,10 @@ export function computeFactoryPanelState({
   insight,
   insightIndex,
   data,
-  biSelectedAgents,
 }: Omit<FactoryPanelProps, "isPlaying">): FactoryPanelState {
   const chartKind: ChartKind | "cover" = scene ? scene.chartKind : "cover"
   const filters = insight?.filters ?? { agents: [], slice: "curated" as const }
-  const focusedAgents =
-    chartKind === "bi"
-      ? biSelectedAgents && biSelectedAgents.length > 0
-        ? biSelectedAgents
-        : [...AGENTS]
-      : (filters.agents ?? [])
+  const focusedAgents = chartKind === "bi" ? [] : (filters.agents ?? [])
 
   const baseY = 228
   const place = (x: number, y: number) => `translate(${x - 40}px,${y - 120}px)`
@@ -170,7 +164,7 @@ export function computeFactoryPanelState({
     )
   }
 
-  const spreadLayout = chartKind === "columns" || chartKind === "cover"
+  const spreadLayout = chartKind === "columns" || chartKind === "cover" || chartKind === "bi"
   const bots: FactoryBotState[] = AGENTS.map((agent, i) => {
     const isLit = focusedAgents.includes(agent)
     const isVisible = presentAgents.includes(agent)
@@ -384,7 +378,7 @@ export function computeFactoryPanelState({
     caption =
       excludedRepos.length > 0 ? "guindaste tira o mochi da pilha" : "as 6 maiores pilhas de PRs"
   } else if (chartKind === "bi") {
-    caption = `painel de controle: ${focusedAgents.length} de 6 agentes ligados`
+    caption = "6 robôs na esteira: da abertura ao merge"
   } else if (chartKind === "gap") {
     caption = "lupa externa: busca no GitHub × AIDev"
   } else if (chartKind === "migration") {
@@ -395,7 +389,7 @@ export function computeFactoryPanelState({
     caption = "6 robôs na esteira: da abertura ao merge"
   }
 
-  if (insight?.panelCaption) {
+  if (chartKind !== "bi" && insight?.panelCaption) {
     caption = insight.panelCaption
   }
 
@@ -406,7 +400,7 @@ export function computeFactoryPanelState({
     mergePress: chartKind === "time" ? 1 : 0,
     inspector: chartKind === "review" ? 1 : 0,
     repoStacks: chartKind === "repos" ? 1 : 0,
-    controlPanel: chartKind === "bi" ? 1 : 0,
+    controlPanel: 0,
     externalLens: chartKind === "gap" ? 1 : 0,
     starsWall: chartKind === "wall" ? 1 : 0,
     migrationArrow: chartKind === "migration" ? 1 : 0,
@@ -461,7 +455,7 @@ export function FactoryPanel({
     top: 0,
     width: 800,
     height: 300,
-    transform: "scale(0.5)",
+    transform: "scale(var(--factory-scale, 0.5))",
     transformOrigin: "0 0",
   }
 
@@ -474,8 +468,8 @@ export function FactoryPanel({
   return (
     <div
       style={{
-        width: 400,
-        height: 150,
+        width: "var(--factory-width, 400px)",
+        height: "var(--factory-height, 150px)",
         flex: "none",
         position: "relative",
         overflow: "hidden",

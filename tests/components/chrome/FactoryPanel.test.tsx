@@ -71,7 +71,7 @@ describe("FactoryPanel state and SVG layers", () => {
       tempo: "mergePress",
       muro: "starsWall",
       revisao: "inspector",
-      livre: "controlPanel",
+      livre: null,
     }
 
     for (const scene of SCENES) {
@@ -86,6 +86,29 @@ describe("FactoryPanel state and SVG layers", () => {
         expect(opacity).toBe(key === expectedKey ? 1 : 0)
       }
     }
+  })
+
+  it("STORY-013: shows the full conveyor in the free exploration scene even with a BI selection", () => {
+    const scene = SCENES.find((s) => s.id === "livre")!
+    const state = computeFactoryPanelState({
+      scene,
+      insight: scene.insights[0],
+      insightIndex: 0,
+      data: agg,
+      biSelectedAgents: ["Codex"],
+    })
+    const cover = computeFactoryPanelState({
+      scene: null,
+      insight: null,
+      insightIndex: 0,
+      data: agg,
+    })
+    expect(state.bots.map((bot) => bot.transform)).toEqual(cover.bots.map((bot) => bot.transform))
+    expect(state.bots.every((bot) => bot.opacity === 1)).toBe(true)
+    expect(state.crates.filter((crate) => crate.opacity === 1).length).toBeGreaterThan(0)
+    expect(state.layers.inspector).toBe(0)
+    expect(state.layers.controlPanel).toBe(0)
+    expect(state.caption).toBe("6 robôs na esteira: da abertura ao merge")
   })
 
   it("shows human workers only on cover, explosao insight 1 (Devin early), and migracao", () => {

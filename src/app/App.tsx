@@ -146,6 +146,13 @@ function StoryExperience({
 
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
+        const biTarget = root.querySelector<HTMLElement>(`[data-step-index="${BI_STEP_INDEX}"]`)
+        const biRect = biTarget?.getBoundingClientRect()
+        if (biRect && biRect.top <= window.innerHeight * 0.55 && biRect.bottom > 180) {
+          syncScrollStep(BI_STEP_INDEX)
+          return
+        }
+
           const rawStep = (entry.target as HTMLElement).dataset.stepIndex
           const parsedStep = rawStep !== undefined ? Number.parseInt(rawStep, 10) : Number.NaN
           if (Number.isNaN(parsedStep)) continue
@@ -161,7 +168,7 @@ function StoryExperience({
       },
       {
         rootMargin: "-180px 0px -45% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        threshold: [0, 0.1, 0.35, 0.6],
       },
     )
 

@@ -66,4 +66,14 @@ describe("HeroCover", () => {
     expect(html).toContain("Ir direto ao painel")
     expect(html).toContain("24/12/2024")
   })
+
+  it("STORY-012: reserves the cover artwork position for the shared factory panel", () => {
+    const html = renderToStaticMarkup(
+      <StoryProvider>
+        <HeroCover data={agg} />
+      </StoryProvider>,
+    )
+    expect(html).toContain('data-factory-cover-slot="true"')
+    expect(html).not.toContain('class="story-cover-art"')
+  })
 })

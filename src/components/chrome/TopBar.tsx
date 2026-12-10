@@ -2,6 +2,7 @@ import { SCENES, STEPS } from "@/data/storyScript"
 import type { AggregatedData } from "@/data/aggregations"
 import { applyDisabledChips, applySelectionOverride, useStory } from "@/context/StoryContext"
 import { FactoryPanel } from "./FactoryPanel"
+import { useLayoutEffect, useRef } from "react"
 
 export interface StationPillModel {
   sceneIndex: number
@@ -64,6 +65,35 @@ export function formatStatusCounter(step: number): string {
 export function TopBar({ data, biSelectedAgents }: TopBarProps) {
   const { step, isPlaying, override, disabledChips, goToStep, prevStep, nextStep, togglePlaying } =
     useStory()
+
+  const factoryRef = useRef<HTMLDivElement>(null)
+  const factorySlotRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const panel = factoryRef.current
+    const headerSlot = factorySlotRef.current
+    const coverSlot = document.querySelector<HTMLElement>("[data-factory-cover-slot]")
+    if (!panel || !headerSlot || !coverSlot) return
+
+    const updatePosition = () => {
+      const target = (step === 0 ? coverSlot : headerSlot).getBoundingClientRect()
+      const baseWidth = headerSlot.getBoundingClientRect().width
+      if (!baseWidth) return
+      panel.style.transform = `translate(${target.left}px, ${target.top}px) scale(${target.width / baseWidth})`
+      panel.style.visibility = "visible"
+    }
+    updatePosition()
+    const observer = new ResizeObserver(updatePosition)
+    observer.observe(headerSlot)
+    observer.observe(coverSlot)
+    window.addEventListener("resize", updatePosition)
+    window.addEventListener("scroll", updatePosition, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", updatePosition)
+      window.removeEventListener("scroll", updatePosition)
+    }
+  }, [step])
 
   const clampedStep = Math.max(0, Math.min(STEPS.length - 1, step))
   const entry = STEPS[clampedStep]
@@ -291,14 +321,17 @@ export function TopBar({ data, biSelectedAgents }: TopBarProps) {
         </div>
       </div>
 
-      <FactoryPanel
-        scene={activeScene}
-        insight={effectiveInsight}
-        insightIndex={entry.insightIndex}
-        isPlaying={isPlaying}
-        data={data}
-        biSelectedAgents={biSelectedAgents}
-      />
+      <div className="story-header-factory-slot" ref={factorySlotRef} aria-hidden="true" />
+      <div className="story-floating-factory" ref={factoryRef}>
+        <FactoryPanel
+          scene={activeScene}
+          insight={effectiveInsight}
+          insightIndex={entry.insightIndex}
+          isPlaying={isPlaying}
+          data={data}
+          biSelectedAgents={biSelectedAgents}
+        />
+      </div>
     </header>
   )
 }

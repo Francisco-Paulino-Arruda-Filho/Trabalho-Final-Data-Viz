@@ -1,4 +1,4 @@
-import { AGENTS, AGENT_COLORS } from "@/lib/colors"
+import { AGENTS } from "@/lib/colors"
 import type { AggregatedData } from "@/data/aggregations"
 import { STEPS } from "@/data/storyScript"
 import { useStory } from "@/context/StoryContext"
@@ -284,58 +284,7 @@ export function HeroCover({ data, onStart, onStartAutoplay, onGoToDashboard }: H
         </div>
       </div>
 
-      {/* Hero factory illustration */}
-      <svg
-        viewBox="0 0 520 420"
-        width={460}
-        height={372}
-        aria-hidden="true"
-        style={{ flex: "none" }}
-      >
-        <rect x="0" y="0" width="520" height="420" rx="28" fill="#232C45" />
-        <rect x="20" y="300" width="480" height="30" rx="15" fill="#58678A" />
-        <rect x="40" y="306" width="440" height="8" rx="4" fill="#AEB8CE" />
-        <rect x="70" y="330" width="14" height="50" fill="#3D4C73" />
-        <rect x="436" y="330" width="14" height="50" fill="#3D4C73" />
-        <g opacity="0.45">
-          <rect x="52" y="190" width="50" height="110" rx="16" fill="#C9A57B" />
-          <circle cx="77" cy="166" r="20" fill="#E8C4A8" />
-          <path d="M55,162a22,22 0 0 1 44,0z" fill="#AEB8CE" />
-        </g>
-        <g>
-          <rect x="140" y="196" width="44" height="104" rx="14" fill={AGENT_COLORS.Devin} />
-          <rect x="136" y="146" width="52" height="44" rx="14" fill={AGENT_COLORS.Devin} />
-          <rect x="144" y="154" width="36" height="26" rx="9" fill="#232C45" />
-        </g>
-        <g>
-          <rect x="214" y="176" width="48" height="124" rx="15" fill={AGENT_COLORS.Codex} />
-          <rect x="209" y="120" width="58" height="50" rx="15" fill={AGENT_COLORS.Codex} />
-          <rect x="218" y="129" width="40" height="30" rx="10" fill="#232C45" />
-        </g>
-        <g>
-          <rect x="292" y="186" width="46" height="114" rx="15" fill={AGENT_COLORS.Copilot} />
-          <rect x="287" y="134" width="56" height="46" rx="15" fill={AGENT_COLORS.Copilot} />
-          <rect x="296" y="142" width="38" height="28" rx="9" fill="#232C45" />
-        </g>
-        <g>
-          <rect
-            x="370"
-            y="160"
-            width="54"
-            height="140"
-            rx="16"
-            fill={AGENT_COLORS["Claude Code"]}
-          />
-          <rect x="364" y="98" width="66" height="56" rx="16" fill={AGENT_COLORS["Claude Code"]} />
-          <rect x="374" y="108" width="46" height="34" rx="11" fill="#232C45" />
-        </g>
-        <rect x="190" y="268" width="56" height="32" rx="5" fill="#C9A57B" />
-        <rect x="212" y="268" width="12" height="32" fill="#A9845A" />
-        <rect x="420" y="268" width="56" height="32" rx="5" fill="#C9A57B" />
-        <rect x="442" y="268" width="12" height="32" fill="#A9845A" />
-        <rect x="430" y="236" width="40" height="32" rx="5" fill="#C9A57B" />
-        <rect x="445" y="236" width="10" height="32" fill="#A9845A" />
-      </svg>
+      <div className="story-cover-factory-slot" data-factory-cover-slot="true" aria-hidden="true" />
 
       <div
         style={{

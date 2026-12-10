@@ -22,7 +22,9 @@ Narrativa guiada em formato _Martini Glass_ (Segel & Heer) sobre agentes de cód
 
 ## Requirements
 
-- STORY-001 (must): A faixa fixa no topo (`166px` de altura) permanece sempre visível e reúne marca, status (`cena X/11 · insight Y/N`), barra de progresso, estações 1–11 (números; cena ativa exibe nome), controles Anterior / Auto-Pausa / Próximo, pontos dos insights da cena e o `FactoryPanel` à direita.
+- STORY-001 (must): A faixa fixa no topo (`166px` de altura) permanece sempre visível e reúne marca, status (`cena X/11 · insight Y/N`), barra de progresso, estações 1–11 (números; cena ativa exibe nome), controles Anterior / Auto-Pausa / Próximo, pontos dos insights da cena e o `FactoryPanel` à direita durante a narrativa.
+- STORY-012 (must): Na capa, o mesmo painel animado ocupa o lugar da ilustração do hero; ao entrar na narrativa por qualquer forma de navegação ele encolhe e se desloca até a barra, retornando ao hero ao voltar à capa. O layout se adapta a telas menores e a transição respeita movimento reduzido.
+- STORY-013 (must): Ao chegar a “Sua vez”, inclusive por rolagem, a fábrica sai da cena de revisão e mostra os seis robôs distribuídos na esteira com caixas em movimento, independentemente dos filtros do painel.
 - STORY-002 (must): O `FactoryPanel` renderiza um SVG ilustrado de 11 camadas (esteira, robôs nas cores de marca, operários, caixas, detector, quadro de lâmpadas, caçambas, relógio + prensa, posto do inspetor, pilhas de repositórios, painel de controle, lupa externa, muro das estrelas e seta de migração) que reage dinamicamente à cena, ao insight ativo, aos filtros efetivos e exibe a legenda contextual (`pleg`).
 - STORY-003 (must): Cada cena guiada possui exatamente uma visualização em `position: sticky` à direita e blocos de texto à esquerda. O insight 0 abre sem filtro; os seguintes aplicam filtros com transição animada (400–600 ms, desabilitada em `prefers-reduced-motion`).
 - STORY-004 (must): Cada passo é um estado determinístico `{ step, filters, highlight, scaleMode }`, idêntico por clique, teclado, scroll vertical ou autoplay.

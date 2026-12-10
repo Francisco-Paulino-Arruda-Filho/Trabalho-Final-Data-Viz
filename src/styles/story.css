@@ -120,8 +120,32 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 48px;
-  padding: 24px 6% 56px;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(16px, 2vw, 24px) clamp(24px, 4.5%, 6%) clamp(44px, 5vh, 64px);
+}
+
+.story-cover-factory-slot {
+  flex: none;
+  width: clamp(320px, 43vw, 640px);
+  max-width: 100%;
+  aspect-ratio: 8 / 3;
+}
+
+.story-header-factory-slot {
+  flex: none;
+  width: var(--factory-width, 400px);
+  height: var(--factory-height, 150px);
+}
+
+.story-floating-factory {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top left;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Sticky scrollytelling grid */
@@ -357,6 +381,13 @@
   }
 }
 
+@media (max-width: 920px) {
+  .story-cover {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .story-root {
     scroll-behavior: auto;
@@ -381,3 +412,6 @@
     animation: none;
   }
 }
+  .story-floating-factory {
+    transition: none;
+  }
