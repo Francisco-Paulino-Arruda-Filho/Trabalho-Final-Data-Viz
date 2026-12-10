@@ -64,6 +64,15 @@ Canonical specs live in `specs/` (one file per feature area; `specs/dashboard.md
 - [ ] Inspeção visual: `bun run visual` (ou `make visual`) executada e as capturas em `visual-results/` conferidas por quem alterou — obrigatório para qualquer mudança em gráficos, layout ou estilos (detalhes em `specs/visual-inspection.md`)
 - [ ] Changes committed with Conventional Commits; human review before merge
 
+## Visual inspection
+
+Playwright (`scripts/visual.ts`) captures live screens into `visual-results/` (git-ignored) and starts Vite automatically unless `--url` / `make visual-dev` is used:
+
+- **Storytelling + BI suite (`1440×900`)**: `bun run visual -- --story-suite` (cover, scenes 1–10, chips/scales, Scene 11 BI, story questions, drawer tabs) or `bun run visual -- --matrix`.
+- **Targeted viewport / interaction**: `bun run visual -- --width 1280 --height 720 --viewport-only --click "button[aria-label^='Cena 1:']" --output visual-results/out.png` (also test `1024×768` and `1440×900` for layout changes).
+- **Element crop / running dev server**: pass `--selector SELETOR` for a single element, `make visual-dev` against `bun run dev`, or `make visual-help` for all options (`bun run visual:install` installs Chromium if missing).
+- **Review step**: always open the generated PNGs in `visual-results/` (via `read_file`) to confirm zero clipped text, zero overlapping legends/annotations, and readable contrast on `#FBF7EE` / `#232C45` (full contract in `specs/visual-inspection.md`).
+
 ## Skills
 
 | Category   | When to use                                                        | Skill               | Path                                        |
