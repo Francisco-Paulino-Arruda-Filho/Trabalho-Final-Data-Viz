@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-09-01..2025-09-30",
+  "coletado_em": "2026-12-09T22:57:06+00:00",
+  "resposta": {
+    "total_count": 3375,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71",
+        "repository_url": "https://api.github.com/repos/alpahoo/alphogenai",
+        "labels_url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71/labels{/name}",
+        "comments_url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71/comments",
+        "events_url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71/events",
+        "html_url": "https://github.com/alpahoo/alphogenai/pull/71",
+        "id": 3471431243,
+        "node_id": "PR_kwDOPow2uc6rcWpM",
+        "number": 71,
+        "title": "fix: force complete Vercel rebuild to resolve critical production issues",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-09-30T23:51:45Z",
+        "updated_at": "2025-09-30T23:52:26Z",
+        "closed_at": "2025-09-30T23:52:25Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/alpahoo/alphogenai/pulls/71",
+          "html_url": "https://github.com/alpahoo/alphogenai/pull/71",
+          "diff_url": "https://github.com/alpahoo/alphogenai/pull/71.diff",
+          "patch_url": "https://github.com/alpahoo/alphogenai/pull/71.patch",
+          "merged_at": "2025-09-30T23:52:25Z"
+        },
+        "body": "# fix: force complete Vercel rebuild to resolve critical production issues\n\n## Summary\nUpdates the deployment trigger timestamp to force a complete Vercel rebuild. This is an attempt to resolve persistent API routing issues where `/api/runpod/webhook` returns 405 errors and the dashboard shows \"Something went wrong!\" despite the routes existing in the codebase and multiple previous deployment fixes.\n\n**Context**: Previous PRs (#68, #69, #70) with rewrites, explicit routes, and environment variable updates have not resolved the core issues. The webhook endpoint and dashboard continue to fail in production while working in local builds.\n\n## Review & Testing Checklist for Human\nThis is a **HIGH RISK** deployment attempt with limited code changes. Please verify the following critical items:\n\n- [ ] **Verify webhook endpoint functionality**: Test `curl -X POST https://app.alphogen.com/api/runpod/webhook` with proper `X-Webhook-Secret` header returns 200 (not 405)\n- [ ] **Confirm dashboard loads without errors**: Login as `digitalpaho@outlook.com` and verify the dashboard shows data instead of \"Something went wrong!\"\n- [ ] **Check Vercel Functions tab**: Ensure `/api/runpod/webhook` appears in the deployed functions list\n- [ ] **Validate environment variables**: Confirm all Supabase and webhook secrets are properly configured in Vercel settings\n- [ ] **Test complete E2E pipeline**: Create a test job and verify the webhook can update it successfully\n\n### Notes\n⚠️ **This PR only updates a deployment trigger file and may not resolve the underlying issues.** If this approach fails, we'll need to investigate deeper Vercel configuration problems or potential Next.js App Router compatibility issues.\n\n**Link to Devin run**: https://app.devin.ai/sessions/cf567593bcf24e74be3da2d182d6c0e6  \n**Requested by**: @alpahoo  \n\n**Previous failed attempts**: PRs #68, #69, #70 with similar deployment fixes",
+        "reactions": {
+          "url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/alpahoo/alphogenai/issues/71/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

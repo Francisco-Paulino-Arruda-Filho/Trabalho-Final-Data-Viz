@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-07-01..2025-07-31",
+  "coletado_em": "2026-12-09T22:55:17+00:00",
+  "resposta": {
+    "total_count": 29136,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1",
+        "repository_url": "https://api.github.com/repos/YosAwed/MPX68K",
+        "labels_url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1/labels{/name}",
+        "comments_url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1/comments",
+        "events_url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1/events",
+        "html_url": "https://github.com/YosAwed/MPX68K/pull/1",
+        "id": 3247039626,
+        "node_id": "PR_kwDOPK346s6fxMyn",
+        "number": 1,
+        "title": "Update project name from X68Mac to MPX68K in README.md",
+        "user": {
+          "login": "YosAwed",
+          "id": 4214168,
+          "node_id": "MDQ6VXNlcjQyMTQxNjg=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/4214168?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/YosAwed",
+          "html_url": "https://github.com/YosAwed",
+          "followers_url": "https://api.github.com/users/YosAwed/followers",
+          "following_url": "https://api.github.com/users/YosAwed/following{/other_user}",
+          "gists_url": "https://api.github.com/users/YosAwed/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/YosAwed/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/YosAwed/subscriptions",
+          "organizations_url": "https://api.github.com/users/YosAwed/orgs",
+          "repos_url": "https://api.github.com/users/YosAwed/repos",
+          "events_url": "https://api.github.com/users/YosAwed/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/YosAwed/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-07-21T03:13:52Z",
+        "updated_at": "2026-11-21T12:33:36Z",
+        "closed_at": "2025-07-21T03:14:15Z",
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/YosAwed/MPX68K/pulls/1",
+          "html_url": "https://github.com/YosAwed/MPX68K/pull/1",
+          "diff_url": "https://github.com/YosAwed/MPX68K/pull/1.diff",
+          "patch_url": "https://github.com/YosAwed/MPX68K/pull/1.patch",
+          "merged_at": "2025-07-21T03:14:15Z"
+        },
+        "body": "🤖 Generated with [Claude Code](https://claude.ai/code)",
+        "reactions": {
+          "url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/YosAwed/MPX68K/issues/1/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

@@ -19,6 +19,8 @@ import ReviewTypesChart from "@/components/charts/ReviewTypesChart"
 import HourlyActivityChart from "@/components/charts/HourlyActivityChart"
 import ParetoChart from "@/components/charts/ParetoChart"
 import MergeBoxplotChart from "@/components/charts/MergeBoxplotChart"
+import DetectionGapChart from "@/components/charts/DetectionGapChart"
+import type { DetectionRow } from "@/lib/detectionGap"
 
 import type {
   DayData,
@@ -37,6 +39,7 @@ import { fmtInt } from "@/lib/vegaHelpers"
 
 import "@/styles/App.css"
 import ComparisonBar from "@/components/ComparisonBar"
+import DetectionRatioChart from "@/components/charts/DetectionRatioChart"
 
 // Os arquivos JSON ficam em public/data/
 const BASE = `${import.meta.env.BASE_URL}data/`
@@ -76,6 +79,8 @@ export default function App() {
   const reviewTypes = useJson<ReviewTypeRow[]>("review_types.json")
   const hourlyActivity = useJson<HourlyActivityRow[]>("hourly_activity.json")
 
+  const detection = useJson<DetectionRow[]>("detection_gap.json")
+
   // Todos os carregamentos são acompanhados
   const all = [
     meta,
@@ -88,6 +93,7 @@ export default function App() {
     network,
     reviewTypes,
     hourlyActivity,
+    detection,
   ]
 
   const error = all.find((item) => item.error)?.error
@@ -159,6 +165,21 @@ export default function App() {
             reactsTo={["agente", "período"]}
           >
             <HourlyActivityChart data={hourlyActivity.data!} />
+          </ChartCard>
+        </div>
+
+        <h2>Quem a gente consegue ver?</h2>
+
+        <div className="grid">
+          <ChartCard
+            wide
+            title="Claude Code: AIDev x busca no GitHub"
+            question="Quanto do Claude Code fica fora do dataset por causa do método de detecção?"
+            encoding="Posição horizontal = mês; comprimento = PRs; barras lado a lado e cor = fonte (AIDev ou busca)."
+            why="Barras lado a lado, na mesma escala linear, comparam diretamente as duas contagens em cada mês. Codex e Devin servem de controle para o método de busca."
+            reactsTo={[]}
+          >
+            <DetectionGapChart data={detection.data!} />
           </ChartCard>
         </div>
 

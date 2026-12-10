@@ -26,6 +26,9 @@ export const agentColorScale = {
   range: AGENTS.map((agent) => AGENT_COLORS[agent]),
 }
 
+// AIDev (cor do Claude Code) e busca ampliada, na comparação de cobertura.
+export const DETECTION_COLORS = [AGENT_COLORS["Claude Code"], "#64748B"]
+
 // ======================================================
 // 2. DESFECHOS DOS PULL REQUESTS
 // ======================================================

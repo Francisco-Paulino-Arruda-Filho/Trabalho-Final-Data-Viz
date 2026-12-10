@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-07-01..2025-07-31",
+  "coletado_em": "2026-12-09T22:55:26+00:00",
+  "resposta": {
+    "total_count": 3785,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32",
+        "repository_url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions",
+        "labels_url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32/labels{/name}",
+        "comments_url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32/comments",
+        "events_url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32/events",
+        "html_url": "https://github.com/basitwali1x/arctic-ice-solutions/pull/32",
+        "id": 3282024534,
+        "node_id": "PR_kwDOPOGORc6hnpZf",
+        "number": 32,
+        "title": "Configure Capacitor for native iOS and Android deployment",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2025-07-31T23:56:57Z",
+        "updated_at": "2025-08-01T00:02:16Z",
+        "closed_at": "2025-08-01T00:02:16Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/pulls/32",
+          "html_url": "https://github.com/basitwali1x/arctic-ice-solutions/pull/32",
+          "diff_url": "https://github.com/basitwali1x/arctic-ice-solutions/pull/32.diff",
+          "patch_url": "https://github.com/basitwali1x/arctic-ice-solutions/pull/32.patch",
+          "merged_at": "2025-08-01T00:02:16Z"
+        },
+        "body": "# Configure Capacitor for native iOS and Android deployment\n\n## Summary\n\nThis PR adds complete Capacitor integration to the Arctic Ice Solutions React/Vite PWA, enabling native iOS and Android app deployment while preserving existing web functionality. The implementation includes:\n\n- **Capacitor Framework Setup**: Added Capacitor CLI, core packages, and essential plugins for GPS, camera, push notifications, and device access\n- **Native Platform Configuration**: Initialized iOS and Android platforms with proper permissions and app metadata\n- **Mobile API Abstraction**: Created unified utility layer that seamlessly handles native vs web API calls\n- **App Store Assets**: Generated proper icons and updated PWA manifest for mobile deployment\n- **Comprehensive Documentation**: Detailed setup guides for both development and production deployment\n\nThe Android build process was successfully tested and resolves to proper Gradle compilation (only fails at signing step due to missing keystore, which is expected for development builds).\n\n## Review & Testing Checklist for Human\n\n- [ ] **Test Android SDK setup process** - Follow the Android Studio installation steps in `MOBILE_DEPLOYMENT.md` and verify `npx cap build android` completes Gradle build successfully\n- [ ] **Verify PWA functionality preservation** - Test the web app at `http://localhost:5173` to ensure existing functionality wasn't broken by Capacitor integration\n- [ ] **Test mobile features on real devices** - Deploy to physical Android/iOS devices and test GPS tracking, camera access, and push notifications work correctly\n- [ ] **Validate build scripts and workflows** - Run `pnpm cap:build:android`, `pnpm cap:sync`, and other new scripts to ensure they work as expected\n- [ ] **Check for regressions** - Test existing driver/customer mobile components to ensure no functionality was lost\n\n**Recommended test plan**: Start with web testing, then follow the Android SDK setup guide, build for Android, and test core mobile features (GPS, camera) on a physical device.\n\n---\n\n### Diagram\n\n```mermaid\n%%{ init : { \"theme\" : \"default\" }}%%\ngraph TB\n    packagejson[\"frontend/package.json<br/>(Capacitor deps + scripts)\"]:::major-edit\n    capacitorconfig[\"frontend/capacitor.config.ts<br/>(App config + plugins)\"]:::major-edit\n    capacitorutils[\"frontend/src/utils/capacitor.ts<br/>(Native/web API abstraction)\"]:::major-edit\n    \n    manifest[\"frontend/public/manifest.json<br/>(PWA metadata)\"]:::minor-edit\n    icons[\"frontend/public/icon-*.png<br/>(App icons)\"]:::minor-edit\n    \n    mobiledocs[\"MOBILE_DEPLOYMENT.md<br/>(Setup guide)\"]:::major-edit\n    readmemobile[\"frontend/README_MOBILE.md<br/>(Dev guide)\"]:::major-edit\n    \n    androiddir[\"frontend/android/<br/>(Generated platform)\"]:::context\n    iosdir[\"frontend/ios/<br/>(Generated platform)\"]:::context\n    \n    mobilecomponents[\"frontend/src/mobile/<br/>(Existing mobile UI)\"]:::context\n    \n    packagejson --> capacitorconfig\n    capacitorconfig --> androiddir\n    capacitorconfig --> iosdir\n    capacitorutils --> mobilecomponents\n    packagejson --> capacitorutils\n    manifest --> icons\n    \n    subgraph Legend\n        L1[\"Major Edit\"]:::major-edit\n        L2[\"Minor Edit\"]:::minor-edit  \n        L3[\"Context/No Edit\"]:::context\n    end\n    \n    classDef major-edit fill:#90EE90\n    classDef minor-edit fill:#87CEEB\n    classDef context fill:#FFFFFF\n```\n\n### Notes\n\n- **Android SDK Resolution**: After multiple installation attempts, the Android Studio approach successfully resolves previous AAPT2 daemon failures. The build now completes Gradle compilation in ~118 seconds.\n- **iOS Testing Limitation**: iOS builds require macOS and Xcode, so iOS functionality is untested but follows standard Capacitor patterns.\n- **Environment Dependency**: Success depends on proper Java 17 and Android SDK installation following the documented Android Studio approach.\n- **PWA Compatibility**: All changes are designed to be additive - existing web functionality should remain intact.\n\n**Session Details**: \n- Link to Devin run: https://app.devin.ai/sessions/4cd04c0cd745437d932475284a3652f4\n- Requested by: @basitwali1x",
+        "reactions": {
+          "url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/basitwali1x/arctic-ice-solutions/issues/32/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

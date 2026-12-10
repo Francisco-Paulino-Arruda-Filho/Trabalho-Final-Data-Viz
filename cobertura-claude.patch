@@ -1,0 +1,315 @@
+diff --git a/scripts/prepare_detection.py b/scripts/prepare_detection.py
+new file mode 100644
+index 0000000..c4d315e
+--- /dev/null
++++ b/scripts/prepare_detection.py
+@@ -0,0 +1,21 @@
++"""Converte data/comparacao.csv em public/data/detection_gap.json."""
++import csv
++import json
++from pathlib import Path
++
++root = Path(__file__).resolve().parent.parent
++
++with open(root / "data" / "comparacao.csv", encoding="utf-8", newline="") as source:
++    rows = [
++        {
++            "query": row["consulta_id"],
++            "month": row["mes"],
++            "aidev": int(row["aidev"]),
++            "search": int(row["busca"]),
++        }
++        for row in csv.DictReader(source)
++    ]
++
++target = root / "public" / "data" / "detection_gap.json"
++target.write_text(json.dumps(rows, indent=2), encoding="utf-8")
++print(f"{len(rows)} linhas em {target}")
+diff --git a/specs/charts.md b/specs/charts.md
+index 28217a8..0bc3876 100644
+--- a/specs/charts.md
++++ b/specs/charts.md
+@@ -48,3 +48,11 @@ contrato do trabalho (ver `dashboard.md`, DASH-004); este spec não os duplica.
+ ## Verification
+ 
+ - `bun run build`, `bun run lint` e verificação manual no `bun run dev`, conforme a Definition of Done em `AGENTS.md`.
++
++## Cobertura do Claude Code ("Quem a gente consegue ver?")
++
++- Entrada: `data/comparacao.csv`, convertido por `scripts/prepare_detection.py` em `public/data/detection_gap.json`.
++- O número em destaque é o total da busca na descrição (Q2) dividido pelo total do AIDev, na mesma janela.
++- As barras comparam AIDev e Q2 por mês, no universo completo do AIDev. Não reage a filtros.
++- Se Codex (C1) ou Devin (C2) ficar fora de 0,8–1,2 em mais da metade dos meses, o cartão mostra um aviso.
++- Estes números não substituem as contagens do Claude Code nos demais gráficos.
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index 5b9de07..aa96c76 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -19,6 +19,8 @@ import ReviewTypesChart from "@/components/charts/ReviewTypesChart"
+ import HourlyActivityChart from "@/components/charts/HourlyActivityChart"
+ import ParetoChart from "@/components/charts/ParetoChart"
+ import MergeBoxplotChart from "@/components/charts/MergeBoxplotChart"
++import DetectionGapChart from "@/components/charts/DetectionGapChart"
++import type { DetectionRow } from "@/lib/detectionGap"
+ 
+ import type {
+   DayData,
+@@ -76,6 +78,8 @@ export default function App() {
+   const reviewTypes = useJson<ReviewTypeRow[]>("review_types.json")
+   const hourlyActivity = useJson<HourlyActivityRow[]>("hourly_activity.json")
+ 
++  const detection = useJson<DetectionRow[]>("detection_gap.json")
++
+   // Todos os carregamentos são acompanhados
+   const all = [
+     meta,
+@@ -88,6 +92,7 @@ export default function App() {
+     network,
+     reviewTypes,
+     hourlyActivity,
++    detection,
+   ]
+ 
+   const error = all.find((item) => item.error)?.error
+@@ -162,6 +167,21 @@ export default function App() {
+           </ChartCard>
+         </div>
+ 
++        <h2>Quem a gente consegue ver?</h2>
++
++        <div className="grid">
++          <ChartCard
++            wide
++            title="Claude Code: AIDev x busca no GitHub"
++            question="Quanto do Claude Code fica fora do dataset por causa do método de detecção?"
++            encoding="Posição horizontal = mês; comprimento = PRs; barras lado a lado e cor = fonte (AIDev ou busca)."
++            why="Barras lado a lado, na mesma escala linear, comparam diretamente as duas contagens em cada mês. Codex e Devin servem de controle para o método de busca."
++            reactsTo={[]}
++          >
++            <DetectionGapChart data={detection.data!} />
++          </ChartCard>
++        </div>
++
+         {/* ================================================== */}
+         {/* 2. RESULTADOS E EFETIVIDADE                         */}
+         {/* ================================================== */}
+diff --git a/src/components/charts/DetectionGapChart.tsx b/src/components/charts/DetectionGapChart.tsx
+new file mode 100644
+index 0000000..27e255a
+--- /dev/null
++++ b/src/components/charts/DetectionGapChart.tsx
+@@ -0,0 +1,71 @@
++import { useMemo } from "react"
++
++import VegaChart from "@/components/VegaChart"
++
++import { DETECTION_COLORS } from "@/lib/colors"
++import { summarizeDetection, type DetectionRow } from "@/lib/detectionGap"
++
++const fmtRatio = (value: number | null) =>
++  value === null
++    ? "—"
++    : `${value.toLocaleString("pt-BR", { maximumFractionDigits: value < 10 ? 2 : 1 })}×`
++
++export default function DetectionGapChart({ data }: { data: DetectionRow[] }) {
++  const summary = useMemo(() => summarizeDetection(data), [data])
++
++  const spec = useMemo(
++    () => ({
++      width: "container",
++      height: 260,
++      data: { values: summary.bars },
++      mark: { type: "bar" },
++      encoding: {
++        x: {
++          field: "month",
++          type: "ordinal",
++          title: "Mês de criação do PR",
++          axis: { labelAngle: 0 },
++        },
++        xOffset: { field: "source", type: "nominal", sort: ["AIDev", "Busca"] },
++        y: { field: "prs", type: "quantitative", title: "PRs do Claude Code" },
++        color: {
++          field: "source",
++          type: "nominal",
++          title: "Fonte",
++          scale: { domain: ["AIDev", "Busca"], range: DETECTION_COLORS },
++        },
++        tooltip: [
++          { field: "month", title: "Mês" },
++          { field: "source", title: "Fonte" },
++          { field: "prs", title: "PRs", format: "," },
++        ],
++      },
++    }),
++    [summary],
++  )
++
++  return (
++    <div>
++      <p className="big-number">
++        <strong>{fmtRatio(summary.ratio)}</strong>
++        <span>o volume do AIDev é o que a busca pela assinatura na descrição encontra</span>
++      </p>
++
++      {summary.failed.length > 0 && (
++        <p className="warning" role="alert">
++          A calibração falhou em {summary.failed.join(" e ")}: parte da diferença pode vir do método
++          de busca, e não só da assinatura.
++        </p>
++      )}
++
++      <VegaChart spec={spec} />
++
++      <p className="note">
++        Universo completo do AIDev (sem o filtro de 100 estrelas). Controles, busca ÷ AIDev:{" "}
++        {summary.controls.map((c) => `${c.agent} ${fmtRatio(c.ratio)}`).join(", ")}. Réplica da
++        consulta do AIDev para o Claude Code: {fmtRatio(summary.replicaRatio)}. A busca é de
++        dezembro de 2026, não vê mensagens de commit e pode incluir PRs que apenas citam a frase.
++      </p>
++    </div>
++  )
++}
+diff --git a/src/lib/colors.ts b/src/lib/colors.ts
+index 54d703b..607317a 100644
+--- a/src/lib/colors.ts
++++ b/src/lib/colors.ts
+@@ -26,6 +26,9 @@ export const agentColorScale = {
+   range: AGENTS.map((agent) => AGENT_COLORS[agent]),
+ }
+ 
++// AIDev (cor do Claude Code) e busca ampliada, na comparação de cobertura.
++export const DETECTION_COLORS = [AGENT_COLORS["Claude Code"], "#64748B"]
++
+ // ======================================================
+ // 2. DESFECHOS DOS PULL REQUESTS
+ // ======================================================
+diff --git a/src/lib/detectionGap.ts b/src/lib/detectionGap.ts
+new file mode 100644
+index 0000000..fce18df
+--- /dev/null
++++ b/src/lib/detectionGap.ts
+@@ -0,0 +1,44 @@
++/** Linha de public/data/detection_gap.json (gerado de data/comparacao.csv). */
++export interface DetectionRow {
++  query: string
++  month: string
++  aidev: number
++  search: number
++}
++
++const CONTROLS = { C1: "Codex", C2: "Devin" } as const
++
++function totalRatio(rows: DetectionRow[]) {
++  const aidev = rows.reduce((sum, row) => sum + row.aidev, 0)
++  const search = rows.reduce((sum, row) => sum + row.search, 0)
++
++  return aidev > 0 ? search / aidev : null
++}
++
++function outOfRange(row: DetectionRow) {
++  const ratio = totalRatio([row])
++
++  return ratio === null || ratio < 0.8 || ratio > 1.2
++}
++
++export function summarizeDetection(rows: DetectionRow[]) {
++  const of = (query: string) => rows.filter((row) => row.query === query)
++  const main = of("Q2")
++
++  const controls = Object.entries(CONTROLS).map(([query, agent]) => ({
++    agent,
++    ratio: totalRatio(of(query)),
++    failed: of(query).filter(outOfRange).length > of(query).length / 2,
++  }))
++
++  return {
++    ratio: totalRatio(main),
++    replicaRatio: totalRatio(of("Q1")),
++    controls,
++    failed: controls.filter((control) => control.failed).map((control) => control.agent),
++    bars: main.flatMap((row) => [
++      { month: row.month, source: "AIDev", prs: row.aidev },
++      { month: row.month, source: "Busca", prs: row.search },
++    ]),
++  }
++}
+diff --git a/src/styles/App.css b/src/styles/App.css
+index 4867013..41ade0b 100644
+--- a/src/styles/App.css
++++ b/src/styles/App.css
+@@ -157,6 +157,23 @@ h2 {
+   color: var(--muted);
+   font-size: 12px;
+ }
++.big-number {
++  margin: 0 0 12px;
++  display: flex;
++  align-items: baseline;
++  flex-wrap: wrap;
++  gap: 8px;
++}
++.big-number strong {
++  font-size: 40px;
++  line-height: 1;
++}
++.warning {
++  margin: 0 0 12px;
++  padding: 8px 10px;
++  border-left: 3px solid #d97706;
++  font-size: 13px;
++}
+ .note {
+   margin: 8px 0 0;
+   color: var(--muted);
+diff --git a/tests/lib/detectionGap.test.ts b/tests/lib/detectionGap.test.ts
+new file mode 100644
+index 0000000..719091b
+--- /dev/null
++++ b/tests/lib/detectionGap.test.ts
+@@ -0,0 +1,45 @@
++import { describe, expect, it } from "vitest"
++import { summarizeDetection, type DetectionRow } from "@/lib/detectionGap"
++
++const row = (query: string, month: string, aidev: number, search: number): DetectionRow => ({
++  query,
++  month,
++  aidev,
++  search,
++})
++
++const rows = [
++  row("Q1", "2025-03", 10, 20),
++  row("Q2", "2025-03", 10, 40),
++  row("Q2", "2025-04", 30, 60),
++  row("C1", "2025-03", 100, 95),
++  row("C1", "2025-04", 100, 105),
++  row("C2", "2025-03", 100, 200),
++  row("C2", "2025-04", 100, 110),
++]
++
++describe("subcontagem do Claude Code", () => {
++  it("calcula a razão pelo total da janela, não pela média dos meses", () => {
++    const summary = summarizeDetection(rows)
++
++    expect(summary.ratio).toBe(2.5)
++    expect(summary.replicaRatio).toBe(2)
++  })
++
++  it("gera uma barra do AIDev e uma da busca por mês, usando a Q2", () => {
++    expect(summarizeDetection(rows).bars).toEqual([
++      { month: "2025-03", source: "AIDev", prs: 10 },
++      { month: "2025-03", source: "Busca", prs: 40 },
++      { month: "2025-04", source: "AIDev", prs: 30 },
++      { month: "2025-04", source: "Busca", prs: 60 },
++    ])
++  })
++
++  it("reprova a calibração só quando mais da metade dos meses foge de 0,8 a 1,2", () => {
++    expect(summarizeDetection(rows).failed).toEqual([])
++
++    const bad = [...rows, row("C2", "2025-05", 100, 300)]
++
++    expect(summarizeDetection(bad).failed).toEqual(["Devin"])
++  })
++})

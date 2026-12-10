@@ -1,0 +1,95 @@
+{
+  "consulta": "is:pr head:codex/ created:2025-05-01..2025-05-31",
+  "coletado_em": "2026-12-09T22:54:45+00:00",
+  "resposta": {
+    "total_count": 58894,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29",
+        "repository_url": "https://api.github.com/repos/sxfoster/yuma-bread",
+        "labels_url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29/labels{/name}",
+        "comments_url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29/comments",
+        "events_url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29/events",
+        "html_url": "https://github.com/sxfoster/yuma-bread/pull/29",
+        "id": 3106233671,
+        "node_id": "PR_kwDOOz3iD86YbiDf",
+        "number": 29,
+        "title": "Implement cart flavor limit",
+        "user": {
+          "login": "sxfoster",
+          "id": 1588616,
+          "node_id": "MDQ6VXNlcjE1ODg2MTY=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1588616?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/sxfoster",
+          "html_url": "https://github.com/sxfoster",
+          "followers_url": "https://api.github.com/users/sxfoster/followers",
+          "following_url": "https://api.github.com/users/sxfoster/following{/other_user}",
+          "gists_url": "https://api.github.com/users/sxfoster/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/sxfoster/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/sxfoster/subscriptions",
+          "organizations_url": "https://api.github.com/users/sxfoster/orgs",
+          "repos_url": "https://api.github.com/users/sxfoster/repos",
+          "events_url": "https://api.github.com/users/sxfoster/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/sxfoster/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 8707623615,
+            "node_id": "LA_kwDOOz3iD88AAAACBwPKvw",
+            "url": "https://api.github.com/repos/sxfoster/yuma-bread/labels/codex",
+            "name": "codex",
+            "color": "ededed",
+            "default": false,
+            "description": null,
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2025-05-31T23:59:22Z",
+        "updated_at": "2025-06-01T00:00:05Z",
+        "closed_at": "2025-06-01T00:00:05Z",
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/sxfoster/yuma-bread/pulls/29",
+          "html_url": "https://github.com/sxfoster/yuma-bread/pull/29",
+          "diff_url": "https://github.com/sxfoster/yuma-bread/pull/29.diff",
+          "patch_url": "https://github.com/sxfoster/yuma-bread/pull/29.patch",
+          "merged_at": null
+        },
+        "body": "## Summary\n- ensure FlavorsSection knows current cart and enforces a 5 loaf max per flavor\n- show warnings and disable controls when the limit is reached\n- update HomePage to pass cart into FlavorsSection\n\n## Testing\n- `npm run typecheck` *(fails: `npm` not found)*\n- `npm run lint` *(fails: `npm` not found)*\n\n------\nhttps://chatgpt.com/codex/tasks/task_e_683b968279b883278b8b4b986bc5e09e",
+        "reactions": {
+          "url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/sxfoster/yuma-bread/issues/29/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

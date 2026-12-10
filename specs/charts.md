@@ -48,3 +48,11 @@ contrato do trabalho (ver `dashboard.md`, DASH-004); este spec não os duplica.
 ## Verification
 
 - `bun run build`, `bun run lint` e verificação manual no `bun run dev`, conforme a Definition of Done em `AGENTS.md`.
+
+## Cobertura do Claude Code ("Quem a gente consegue ver?")
+
+- Entrada: `data/comparacao.csv`, convertido por `scripts/prepare_detection.py` em `public/data/detection_gap.json`.
+- O número em destaque é o total da busca na descrição (Q2) dividido pelo total do AIDev, na mesma janela.
+- As barras comparam AIDev e Q2 por mês, no universo completo do AIDev. Não reage a filtros.
+- Se Codex (C1) ou Devin (C2) ficar fora de 0,8–1,2 em mais da metade dos meses, o cartão mostra um aviso.
+- Estes números não substituem as contagens do Claude Code nos demais gráficos.

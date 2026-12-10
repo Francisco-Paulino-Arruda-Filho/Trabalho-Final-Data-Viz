@@ -1,0 +1,139 @@
+{
+  "consulta": "is:pr is:merged in:body \"Generated with Claude Code\" created:2025-03-01..2025-03-31",
+  "coletado_em": "2026-12-09T22:53:00+00:00",
+  "resposta": {
+    "total_count": 845,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/pnpm/pnpm/issues/9323",
+        "repository_url": "https://api.github.com/repos/pnpm/pnpm",
+        "labels_url": "https://api.github.com/repos/pnpm/pnpm/issues/9323/labels{/name}",
+        "comments_url": "https://api.github.com/repos/pnpm/pnpm/issues/9323/comments",
+        "events_url": "https://api.github.com/repos/pnpm/pnpm/issues/9323/events",
+        "html_url": "https://github.com/pnpm/pnpm/pull/9323",
+        "id": 2941019678,
+        "node_id": "PR_kwDOAwORNs6PwSZC",
+        "number": 9323,
+        "title": "test: verify removing dependency without scripts preserves ignoredBuilds",
+        "user": {
+          "login": "btea",
+          "id": 24516654,
+          "node_id": "MDQ6VXNlcjI0NTE2NjU0",
+          "avatar_url": "https://avatars.githubusercontent.com/u/24516654?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/btea",
+          "html_url": "https://github.com/btea",
+          "followers_url": "https://api.github.com/users/btea/followers",
+          "following_url": "https://api.github.com/users/btea/following{/other_user}",
+          "gists_url": "https://api.github.com/users/btea/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/btea/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/btea/subscriptions",
+          "organizations_url": "https://api.github.com/users/btea/orgs",
+          "repos_url": "https://api.github.com/users/btea/repos",
+          "events_url": "https://api.github.com/users/btea/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/btea/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 11019293059,
+            "node_id": "LA_kwDOAwORNs8AAAACkM0Rgw",
+            "url": "https://api.github.com/repos/pnpm/pnpm/labels/product:%20pacquet",
+            "name": "product: pacquet",
+            "color": "5319e7",
+            "default": false,
+            "description": "",
+            "archived_at": null,
+            "archived_by": null
+          },
+          {
+            "id": 11254194741,
+            "node_id": "LA_kwDOAwORNs8AAAACns1iNQ",
+            "url": "https://api.github.com/repos/pnpm/pnpm/labels/state:%20automerge",
+            "name": "state: automerge",
+            "color": "0E8A16",
+            "default": false,
+            "description": "",
+            "archived_at": null,
+            "archived_by": null
+          },
+          {
+            "id": 11254880352,
+            "node_id": "LA_kwDOAwORNs8AAAACntfYYA",
+            "url": "https://api.github.com/repos/pnpm/pnpm/labels/product:%20pnpm@11",
+            "name": "product: pnpm@11",
+            "color": "5319e7",
+            "default": false,
+            "description": "",
+            "archived_at": null,
+            "archived_by": null
+          },
+          {
+            "id": 11255463623,
+            "node_id": "LA_kwDOAwORNs8AAAACnuC-xw",
+            "url": "https://api.github.com/repos/pnpm/pnpm/labels/reviewed:%20coderabbit",
+            "name": "reviewed: coderabbit",
+            "color": "0e8a16",
+            "default": false,
+            "description": "CodeRabbit submitted an approving review",
+            "archived_at": null,
+            "archived_by": null
+          },
+          {
+            "id": 12431487312,
+            "node_id": "LA_kwDOAwORNs8AAAAC5PlxUA",
+            "url": "https://api.github.com/repos/pnpm/pnpm/labels/reviewed:%20zoltan's%20agent",
+            "name": "reviewed: zoltan's agent",
+            "color": "0e8a16",
+            "default": false,
+            "description": "",
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 15,
+        "created_at": "2025-03-23T08:24:13Z",
+        "updated_at": "2026-12-07T02:32:01Z",
+        "closed_at": "2026-11-19T12:38:10Z",
+        "assignee": null,
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/pnpm/pnpm/pulls/9323",
+          "html_url": "https://github.com/pnpm/pnpm/pull/9323",
+          "diff_url": "https://github.com/pnpm/pnpm/pull/9323.diff",
+          "patch_url": "https://github.com/pnpm/pnpm/pull/9323.patch",
+          "merged_at": "2026-11-19T12:38:10Z"
+        },
+        "body": "## Summary\n\nRemoving a dependency that has no lifecycle scripts must leave the `ignoredBuilds` entries of the remaining dependencies in place, so `pnpm approve-builds` can still build them.\n\npnpm/pnpm#13894 fixed the underlying defect and covered removing a dependency that itself had ignored builds. This PR adds regression tests for the case where the removed dependency has no scripts at all, in both the TypeScript CLI (`pnpm11/pnpm/test/install/lifecycleScripts.ts`) and pacquet (`pnpm/crates/cli/tests/suite/approve_builds.rs`). It contains no production change, so it has no changeset.\n\n## Squash Commit Body\n\n```text\nAdd regression tests in the TypeScript CLI and pacquet verifying that\nremoving a dependency without lifecycle scripts preserves the\nignoredBuilds entries of the remaining dependencies, and that\napprove-builds still builds them afterwards.\n```\n\n## Checklist\n\n- [x] I checked the referenced issue and verified that none of the PRs already linked to it solves it.\n- [x] New features are implemented only in the Rust pnpm v12 CLI. Bug fixes are implemented in every affected version.\n- [x] Added or updated tests.\n\n---\nDescription updated by an agent (Claude Code, claude-opus-5-5).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Tests**\n  * Added regression coverage for removing a dependency without lifecycle scripts while another package has a build awaiting approval.\n  * Verified the remaining package stays listed as awaiting approval and its lifecycle scripts do not run prematurely.\n  * Confirmed that approving all pending builds runs the remaining package’s lifecycle scripts and records its approval.\n  * Verified that removing an unrelated dependency does not trigger its rebuild or prevent approval of the remaining pending package.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+        "reactions": {
+          "url": "https://api.github.com/repos/pnpm/pnpm/issues/9323/reactions",
+          "total_count": 1,
+          "+1": 1,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/pnpm/pnpm/issues/9323/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

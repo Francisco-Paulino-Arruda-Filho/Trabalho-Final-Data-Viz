@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-04-01..2025-04-30",
+  "coletado_em": "2026-12-09T22:54:30+00:00",
+  "resposta": {
+    "total_count": 4891,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226",
+        "repository_url": "https://api.github.com/repos/reflex-dev/reflex",
+        "labels_url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226/labels{/name}",
+        "comments_url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226/comments",
+        "events_url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226/events",
+        "html_url": "https://github.com/reflex-dev/reflex/pull/5226",
+        "id": 3032813632,
+        "node_id": "PR_kwDOITROHc6UljSQ",
+        "number": 5226,
+        "title": "Add decimal.Decimal support to serializers and NumberVar",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 3,
+        "created_at": "2025-04-30T23:45:07Z",
+        "updated_at": "2025-05-01T19:58:18Z",
+        "closed_at": "2025-05-01T19:58:17Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/reflex-dev/reflex/pulls/5226",
+          "html_url": "https://github.com/reflex-dev/reflex/pull/5226",
+          "diff_url": "https://github.com/reflex-dev/reflex/pull/5226.diff",
+          "patch_url": "https://github.com/reflex-dev/reflex/pull/5226.patch",
+          "merged_at": "2025-05-01T19:58:16Z"
+        },
+        "body": "# Add decimal.Decimal support to serializers and NumberVar\n\nThis PR adds support for the `decimal.Decimal` type in Reflex:\n\n1. Added a serializer for `decimal.Decimal` that converts to float\n2. Updated `NumberVar` and `LiteralNumberVar` to recognize decimal.Decimal as a valid number type\n3. Updated related components to support decimal.Decimal values\n\n## Changes\n\n- Added `serialize_decimal` function in `reflex/utils/serializers.py`\n- Updated `NUMBER_T` TypeVar in `reflex/vars/number.py` to include decimal.Decimal\n- Updated `NumberVar` python_types to include decimal.Decimal\n- Updated `LiteralNumberVar` _var_value type and create method\n- Added special handling for Decimal values in json method\n- Updated number_types and NUMBER_TYPES constants\n- Updated float_input_event in event.py to support decimal.Decimal\n- Updated _determine_value_of_array_index in sequence.py to support decimal.Decimal\n\n## Testing\n\nAll unit tests pass with the changes.\n\nLink to Devin run: https://app.devin.ai/sessions/c1e2fdf0017048509609014cb52c9ef8\nRequested by: Alek Petuskey (alek@reflex.dev)\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/reflex-dev/reflex/issues/5226/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

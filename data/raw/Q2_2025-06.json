@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr in:body \"Generated with Claude Code\" created:2025-06-01..2025-06-30",
+  "coletado_em": "2026-12-09T22:54:55+00:00",
+  "resposta": {
+    "total_count": 21610,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1",
+        "repository_url": "https://api.github.com/repos/ChristianBirke/just-prompt",
+        "labels_url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1/labels{/name}",
+        "comments_url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1/comments",
+        "events_url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1/events",
+        "html_url": "https://github.com/ChristianBirke/just-prompt/pull/1",
+        "id": 3124235029,
+        "node_id": "PR_kwDOO3GFtM6ZXNbc",
+        "number": 1,
+        "title": "Test: Claude GitHub App Integration",
+        "user": {
+          "login": "ChristianBirke",
+          "id": 149023573,
+          "node_id": "U_kgDOCOHrVQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/149023573?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/ChristianBirke",
+          "html_url": "https://github.com/ChristianBirke",
+          "followers_url": "https://api.github.com/users/ChristianBirke/followers",
+          "following_url": "https://api.github.com/users/ChristianBirke/following{/other_user}",
+          "gists_url": "https://api.github.com/users/ChristianBirke/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/ChristianBirke/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/ChristianBirke/subscriptions",
+          "organizations_url": "https://api.github.com/users/ChristianBirke/orgs",
+          "repos_url": "https://api.github.com/users/ChristianBirke/repos",
+          "events_url": "https://api.github.com/users/ChristianBirke/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/ChristianBirke/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 3,
+        "created_at": "2025-06-06T09:40:33Z",
+        "updated_at": "2026-11-11T16:29:20Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/ChristianBirke/just-prompt/pulls/1",
+          "html_url": "https://github.com/ChristianBirke/just-prompt/pull/1",
+          "diff_url": "https://github.com/ChristianBirke/just-prompt/pull/1.diff",
+          "patch_url": "https://github.com/ChristianBirke/just-prompt/pull/1.patch",
+          "merged_at": null
+        },
+        "body": "This PR tests if the Claude GitHub App is properly installed and functioning.\n\n## Test Objectives:\n- Verify Claude can respond to mentions in PR comments\n- Test Claude's ability to analyze code changes\n- Confirm integration is working correctly\n\n## Instructions:\nAfter creating this PR, comment with @claude to test the integration.\n\n🤖 Generated with [Claude Code](https://claude.ai/code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+        "reactions": {
+          "url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/ChristianBirke/just-prompt/issues/1/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

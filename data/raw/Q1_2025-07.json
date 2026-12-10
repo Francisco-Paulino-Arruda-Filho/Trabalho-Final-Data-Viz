@@ -1,0 +1,95 @@
+{
+  "consulta": "is:pr \"Co-Authored-By: Claude\" created:2025-07-01..2025-07-31",
+  "coletado_em": "2026-12-09T22:55:10+00:00",
+  "resposta": {
+    "total_count": 2547,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832",
+        "repository_url": "https://api.github.com/repos/huggingface/tokenizers",
+        "labels_url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832/labels{/name}",
+        "comments_url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832/comments",
+        "events_url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832/events",
+        "html_url": "https://github.com/huggingface/tokenizers/pull/1832",
+        "id": 3255922210,
+        "node_id": "PR_kwDODQ44l86gPnah",
+        "number": 1832,
+        "title": "Unused Unicode Character Filter",
+        "user": {
+          "login": "sanderland",
+          "id": 48946947,
+          "node_id": "MDQ6VXNlcjQ4OTQ2OTQ3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/48946947?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/sanderland",
+          "html_url": "https://github.com/sanderland",
+          "followers_url": "https://api.github.com/users/sanderland/followers",
+          "following_url": "https://api.github.com/users/sanderland/following{/other_user}",
+          "gists_url": "https://api.github.com/users/sanderland/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/sanderland/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/sanderland/subscriptions",
+          "organizations_url": "https://api.github.com/users/sanderland/orgs",
+          "repos_url": "https://api.github.com/users/sanderland/repos",
+          "events_url": "https://api.github.com/users/sanderland/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/sanderland/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+          {
+            "id": 6292474341,
+            "node_id": "LA_kwDODQ44l88AAAABdw-J5Q",
+            "url": "https://api.github.com/repos/huggingface/tokenizers/labels/Stale",
+            "name": "Stale",
+            "color": "ededed",
+            "default": false,
+            "description": null,
+            "archived_at": null,
+            "archived_by": null
+          }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 4,
+        "created_at": "2025-07-23T11:05:56Z",
+        "updated_at": "2026-11-15T01:38:35Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/huggingface/tokenizers/pulls/1832",
+          "html_url": "https://github.com/huggingface/tokenizers/pull/1832",
+          "diff_url": "https://github.com/huggingface/tokenizers/pull/1832.diff",
+          "patch_url": "https://github.com/huggingface/tokenizers/pull/1832.patch",
+          "merged_at": null
+        },
+        "body": "This PR adds a `UnicodeFilter` normalizer that removes unassigned (`Cn`) and private-use (`Co`) code points based on their Unicode general category. These characters are often artifacts from editing text with proprietary programs and are not useful for NLP tasks. Filtering them out can improve tokenizer quality.\n\n## Implementation (v1)\n\nRebased onto v1. Changes:\n\n* `tk-encode/src/normalizers/unicode.rs`: `UnicodeFilter { filter_unassigned, filter_private_use }` (both `true` by default) implementing the pipeline `Normalizer` trait. Borrows the input when nothing is removed.\n* `PipelineNormalizer::UnicodeFilter` variant, gated on the `normalizers` feature.\n* New optional dependency `unicode-general-category`, enabled by `normalizers`; the existing `unicode_categories` crate does not expose `Cn`/`Co`. Its 1.1 release uses Unicode 16 tables, one version behind `unicode-normalization` (17), so characters first assigned in Unicode 17 are still treated as unassigned until the crate updates.\n* `tk-serialize`: reads and writes `{\"type\": \"UnicodeFilter\", \"filter_unassigned\": bool, \"filter_private_use\": bool}`, documented in `SPEC.md`, with a round-trip test.\n\nNot included: Python and Node bindings. The v1 bindings no longer expose normalizer classes (see `REQUIRED_FOR_V1.md` §1), so a `UnicodeFilter` class can be added once the pipeline builder lands. Until then the normalizer is usable from Rust and from `tokenizer.json`.\n\n## Testing\n\n`cargo test --workspace`, `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets --all-features -- -D warnings` pass locally.\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/huggingface/tokenizers/issues/1832/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "consulta": "is:pr author:devin-ai-integration[bot] created:2025-06-01..2025-06-30",
+  "coletado_em": "2026-12-09T22:55:07+00:00",
+  "resposta": {
+    "total_count": 3681,
+    "incomplete_results": false,
+    "items": [
+      {
+        "url": "https://api.github.com/repos/akine/clapperlog/issues/18",
+        "repository_url": "https://api.github.com/repos/akine/clapperlog",
+        "labels_url": "https://api.github.com/repos/akine/clapperlog/issues/18/labels{/name}",
+        "comments_url": "https://api.github.com/repos/akine/clapperlog/issues/18/comments",
+        "events_url": "https://api.github.com/repos/akine/clapperlog/issues/18/events",
+        "html_url": "https://github.com/akine/clapperlog/pull/18",
+        "id": 3190202174,
+        "node_id": "PR_kwDOO3tHks6cyXTA",
+        "number": 18,
+        "title": "Fix mobile responsiveness of shooting control buttons",
+        "user": {
+          "login": "devin-ai-integration[bot]",
+          "id": 158243242,
+          "node_id": "BOT_kgDOCW6Zqg",
+          "avatar_url": "https://avatars.githubusercontent.com/in/811515?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D",
+          "html_url": "https://github.com/apps/devin-ai-integration",
+          "followers_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/followers",
+          "following_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/following{/other_user}",
+          "gists_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/subscriptions",
+          "organizations_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/orgs",
+          "repos_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/repos",
+          "events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/devin-ai-integration%5Bbot%5D/received_events",
+          "type": "Bot",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 2,
+        "created_at": "2025-06-30T23:55:18Z",
+        "updated_at": "2025-07-01T00:10:33Z",
+        "closed_at": "2025-07-01T00:10:33Z",
+        "assignee": null,
+        "author_association": "CONTRIBUTOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+          "url": "https://api.github.com/repos/akine/clapperlog/pulls/18",
+          "html_url": "https://github.com/akine/clapperlog/pull/18",
+          "diff_url": "https://github.com/akine/clapperlog/pull/18.diff",
+          "patch_url": "https://github.com/akine/clapperlog/pull/18.patch",
+          "merged_at": "2025-07-01T00:10:32Z"
+        },
+        "body": "\n# Fix mobile responsiveness of shooting control buttons\n\n## Summary\n\nFixed the mobile layout issue where the 4 shooting control buttons (段取り開始, 撮影開始, 一時停止, 撮影終了) were being crushed/truncated on mobile devices. The buttons now stack vertically on mobile screens and display horizontally on desktop screens using Tailwind's responsive design classes.\n\n**Changes made:**\n- Modified the button container in `App.jsx` line 552 from `flex gap-3` to `flex flex-col gap-3 mb-4 sm:flex-row`\n- This creates a mobile-first responsive layout: vertical stacking on mobile, horizontal layout on screens ≥640px\n\n**Before:** Buttons were horizontally crushed on mobile with text/icons truncated  \n**After:** Buttons stack vertically on mobile with full visibility, horizontal layout preserved on desktop\n\n## Review & Testing Checklist for Human\n\n- [ ] **Test button functionality in both mobile and desktop viewports** - Verify all 4 buttons (段取り開始, 撮影開始, 一時停止, 撮影終了) still work correctly after layout change\n- [ ] **Verify responsive breakpoint at 640px** - Test that the layout switches appropriately between mobile/desktop at the `sm:` breakpoint\n- [ ] **Test on actual mobile devices** - Browser mobile viewport testing was done, but real device testing would be ideal\n- [ ] **Check visual alignment and spacing** - Ensure buttons are properly spaced and aligned in both layouts\n\n---\n\n### Diagram\n\n```mermaid\n%%{ init : { \"theme\" : \"default\" }}%%\ngraph TD\n    App[\"src/App.jsx\"]:::major-edit\n    Button1[\"段取り開始 Button\"]:::context\n    Button2[\"撮影開始 Button\"]:::context  \n    Button3[\"一時停止 Button\"]:::context\n    Button4[\"撮影終了 Button\"]:::context\n    Container[\"Button Container Div\"]:::major-edit\n    \n    App --> Container\n    Container --> Button1\n    Container --> Button2\n    Container --> Button3\n    Container --> Button4\n    \n    subgraph Legend\n        L1[\"Major Edit\"]:::major-edit\n        L2[\"Minor Edit\"]:::minor-edit\n        L3[\"Context/No Edit\"]:::context\n    end\n    \n    classDef major-edit fill:#90EE90\n    classDef minor-edit fill:#87CEEB  \n    classDef context fill:#FFFFFF\n```\n\n### Notes\n\n- The change follows existing Tailwind responsive patterns in the codebase (other components use `md:` breakpoints)\n- Tested locally in browser mobile viewport - buttons now display properly without truncation\n- Low-risk change affecting only CSS layout, no functional logic modified\n- Session: https://app.devin.ai/sessions/f0c5088482bb4d59ba727c668d411bd9\n- Requested by: @akine\n\n**Screenshots:**\n- Mobile view before/after: ![Mobile Layout](https://devin-public-attachments.s3.dualstack.us-west-2.amazonaws.com/attachments_private/org_vmH93fYIy5iXegbp/2b4db448-3c9a-46c0-aa07-30f86038398d?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAT64VHFT72EK4EBJM%2F20250630%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250630T235606Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEND%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJHMEUCIQDoNwtgU4xqxEveCRymI1B8ulxbG87VT2YP1B5fj2eW4wIgBFRcAWPi4oGc6mkLhj8cmZp1b%2F%2B0yqAHKxWWdD%2BPMa0qwAUIyf%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwyNzI1MDY0OTgzMDMiDGFVVngP%2FB136wCQ5CqUBeuZQdcN3ylk6aneoLuFYlNMbAaDnI2E7TzhyfsEd2spaEs%2BMbnwa%2BpEfs3Wot05QMzlIJAqDxsWta%2BxqZY9QawA%2F%2FHY10COAJlQksacbzcw7k53ALhB8OJ78uEuJUKWwLUxpXevsc3bjn4HLY%2F89cWUHACLv%2FBlS%2BmC3%2BvyygeF%2FtI0Ekm10AiPMTXYcjrIdpsDPQwzUb6IK8IC1pJR5ANhz6nUoio9ncBZTCSRzEhVsOcizQ9kWkWtDe3z5VNIXZu0r6PHEvcI8ALmuNLzLliRIUVIOrRxGfXnVIWS72Nj%2FlkRRbvpPkdeHbNTvsZecfNgYEDJjHNi5AlniPNNVF%2BLGLtATeeUpv12%2F5F9ksxwdfJk%2B1vqaipNuPWXeu5ZcRNvchiHJyqSEfIvtHgBTL86jgcRw%2BHXo04fVs6mhNb0zFKaeq6H6Bb2iY13pdN9Ixu6zjOr2yQm3BqMgU2U6TTq9Uy8fZXjbTCe1bAZMIIPmhyI2R5dfQdDnkBRpIjI9OhNOzUJ29QunrTpu4bGL9rRZpAunWNRJu%2FI4tVC8Dmmi50l%2BIApjuJniBCBz7PdBdie%2FV4zVz5sVYAjMbx8jWmzNlmfj8w%2Bq9Zr5vjQ8iHiMM%2BdsqESoKSCkoU7qTuYslRE%2FlejWFXeTRLTlIHUNkUFAjRHW7ieecKVS5psmYP7sflcTGGzYD7AiFrCgyTAVDQ80Hhhe83zuZDooXF7AHgKnkk1%2BNmaGn6L2K8R3PZYbksu73IHnQIC4DIhAAIWaLUVQDOCJcRWa%2Bm6OXXvYQQn2rd0U3LferHg3V%2FdBvoXIL7%2B63ce73Z7RZhpyvLq18ZMXICHAINvP%2BvuTodBbpkpZpYZMGb19yjX7xlSIfxjjUc40TDuxYzDBjqYAW%2F8mhSQ5qaQZy0dW5T9msEt7QzStPaXVXhgi5UiVZcFJ4JfqFkbEp1mmPRbmxz6oDGMtwLoA91zlPZFdcgxuTKTYv83FPGltWoZpSAXlQhCZDXn72YJCzAfO0IG5Q5cQx2%2FOP6iiE0vCnr6IZpYmqyBM0sSiTQC6D4mDwHf4bt4HARwfCdjTUwSgv2Q4HslOzglMf0BhWtu&X-Amz-Signature=3f9e288e78ce3b36c51cc2f40891ba90c26731a7167d72140e6e1533a6b9b4b0) → ![Fixed Mobile Layout](https://devin-public-attachments.s3.dualstack.us-west-2.amazonaws.com/attachments_private/org_vmH93fYIy5iXegbp/2f0326aa-0dc5-428b-ab0b-28e4bfb1d3e3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAT64VHFT72EK4EBJM%2F20250630%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250630T235606Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEND%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJHMEUCIQDoNwtgU4xqxEveCRymI1B8ulxbG87VT2YP1B5fj2eW4wIgBFRcAWPi4oGc6mkLhj8cmZp1b%2F%2B0yqAHKxWWdD%2BPMa0qwAUIyf%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwyNzI1MDY0OTgzMDMiDGFVVngP%2FB136wCQ5CqUBeuZQdcN3ylk6aneoLuFYlNMbAaDnI2E7TzhyfsEd2spaEs%2BMbnwa%2BpEfs3Wot05QMzlIJAqDxsWta%2BxqZY9QawA%2F%2FHY10COAJlQksacbzcw7k53ALhB8OJ78uEuJUKWwLUxpXevsc3bjn4HLY%2F89cWUHACLv%2FBlS%2BmC3%2BvyygeF%2FtI0Ekm10AiPMTXYcjrIdpsDPQwzUb6IK8IC1pJR5ANhz6nUoio9ncBZTCSRzEhVsOcizQ9kWkWtDe3z5VNIXZu0r6PHEvcI8ALmuNLzLliRIUVIOrRxGfXnVIWS72Nj%2FlkRRbvpPkdeHbNTvsZecfNgYEDJjHNi5AlniPNNVF%2BLGLtATeeUpv12%2F5F9ksxwdfJk%2B1vqaipNuPWXeu5ZcRNvchiHJyqSEfIvtHgBTL86jgcRw%2BHXo04fVs6mhNb0zFKaeq6H6Bb2iY13pdN9Ixu6zjOr2yQm3BqMgU2U6TTq9Uy8fZXjbTCe1bAZMIIPmhyI2R5dfQdDnkBRpIjI9OhNOzUJ29QunrTpu4bGL9rRZpAunWNRJu%2FI4tVC8Dmmi50l%2BIApjuJniBCBz7PdBdie%2FV4zVz5sVYAjMbx8jWmzNlmfj8w%2Bq9Zr5vjQ8iHiMM%2BdsqESoKSCkoU7qTuYslRE%2FlejWFXeTRLTlIHUNkUFAjRHW7ieecKVS5psmYP7sflcTGGzYD7AiFrCgyTAVDQ80Hhhe83zuZDooXF7AHgKnkk1%2BNmaGn6L2K8R3PZYbksu73IHnQIC4DIhAAIWaLUVQDOCJcRWa%2Bm6OXXvYQQn2rd0U3LferHg3V%2FdBvoXIL7%2B63ce73Z7RZhpyvLq18ZMXICHAINvP%2BvuTodBbpkpZpYZMGb19yjX7xlSIfxjjUc40TDuxYzDBjqYAW%2F8mhSQ5qaQZy0dW5T9msEt7QzStPaXVXhgi5UiVZcFJ4JfqFkbEp1mmPRbmxz6oDGMtwLoA91zlPZFdcgxuTKTYv83FPGltWoZpSAXlQhCZDXn72YJCzAfO0IG5Q5cQx2%2FOP6iiE0vCnr6IZpYmqyBM0sSiTQC6D4mDwHf4bt4HARwfCdjTUwSgv2Q4HslOzglMf0BhWtu&X-Amz-Signature=8346c6b81963467a675cf7c91ffaf346c0889fa6cf043899fe0a37bc7712c267)\n- Desktop view maintained: ![Desktop Layout](https://devin-public-attachments.s3.dualstack.us-west-2.amazonaws.com/attachments_private/org_vmH93fYIy5iXegbp/e8499ccb-3976-46ee-b939-55773cbf8374?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAT64VHFT72EK4EBJM%2F20250630%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250630T235606Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEND%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJHMEUCIQDoNwtgU4xqxEveCRymI1B8ulxbG87VT2YP1B5fj2eW4wIgBFRcAWPi4oGc6mkLhj8cmZp1b%2F%2B0yqAHKxWWdD%2BPMa0qwAUIyf%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgwyNzI1MDY0OTgzMDMiDGFVVngP%2FB136wCQ5CqUBeuZQdcN3ylk6aneoLuFYlNMbAaDnI2E7TzhyfsEd2spaEs%2BMbnwa%2BpEfs3Wot05QMzlIJAqDxsWta%2BxqZY9QawA%2F%2FHY10COAJlQksacbzcw7k53ALhB8OJ78uEuJUKWwLUxpXevsc3bjn4HLY%2F89cWUHACLv%2FBlS%2BmC3%2BvyygeF%2FtI0Ekm10AiPMTXYcjrIdpsDPQwzUb6IK8IC1pJR5ANhz6nUoio9ncBZTCSRzEhVsOcizQ9kWkWtDe3z5VNIXZu0r6PHEvcI8ALmuNLzLliRIUVIOrRxGfXnVIWS72Nj%2FlkRRbvpPkdeHbNTvsZecfNgYEDJjHNi5AlniPNNVF%2BLGLtATeeUpv12%2F5F9ksxwdfJk%2B1vqaipNuPWXeu5ZcRNvchiHJyqSEfIvtHgBTL86jgcRw%2BHXo04fVs6mhNb0zFKaeq6H6Bb2iY13pdN9Ixu6zjOr2yQm3BqMgU2U6TTq9Uy8fZXjbTCe1bAZMIIPmhyI2R5dfQdDnkBRpIjI9OhNOzUJ29QunrTpu4bGL9rRZpAunWNRJu%2FI4tVC8Dmmi50l%2BIApjuJniBCBz7PdBdie%2FV4zVz5sVYAjMbx8jWmzNlmfj8w%2Bq9Zr5vjQ8iHiMM%2BdsqESoKSCkoU7qTuYslRE%2FlejWFXeTRLTlIHUNkUFAjRHW7ieecKVS5psmYP7sflcTGGzYD7AiFrCgyTAVDQ80Hhhe83zuZDooXF7AHgKnkk1%2BNmaGn6L2K8R3PZYbksu73IHnQIC4DIhAAIWaLUVQDOCJcRWa%2Bm6OXXvYQQn2rd0U3LferHg3V%2FdBvoXIL7%2B63ce73Z7RZhpyvLq18ZMXICHAINvP%2BvuTodBbpkpZpYZMGb19yjX7xlSIfxjjUc40TDuxYzDBjqYAW%2F8mhSQ5qaQZy0dW5T9msEt7QzStPaXVXhgi5UiVZcFJ4JfqFkbEp1mmPRbmxz6oDGMtwLoA91zlPZFdcgxuTKTYv83FPGltWoZpSAXlQhCZDXn72YJCzAfO0IG5Q5cQx2%2FOP6iiE0vCnr6IZpYmqyBM0sSiTQC6D4mDwHf4bt4HARwfCdjTUwSgv2Q4HslOzglMf0BhWtu&X-Amz-Signature=eff20634f641047d28d2333e7ae75fd49b26faaa8a7adc275e19b21a8196b6a0)\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/akine/clapperlog/issues/18/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/akine/clapperlog/issues/18/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "score": 1.0
+      }
+    ],
+    "search_type": "lexical"
+  }
+}
