@@ -715,3 +715,8 @@
     max-height: 45vh;
   }
 }
+
+.bi-complementary-wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}

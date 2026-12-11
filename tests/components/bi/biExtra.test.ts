@@ -116,6 +116,16 @@ describe("BI extra shared helpers", () => {
   })
 })
 
+describe("Layout das análises complementares", () => {
+  it("mantém o cartão maior em linha própria depois dos cartões menores", () => {
+    const html = renderWithProvider(React.createElement(StoryQuestionsGrid, { data: agg, raw }))
+    expect(html.indexOf('id="question-card-p9"')).toBeLessThan(
+      html.indexOf('id="question-card-p10-p11"'),
+    )
+    expect(html).toContain('class="bi-complementary-wide"')
+  })
+})
+
 describe("Ordem do índice", () => {
   it("segue a ordem dos cartões renderizados na página", () => {
     const html = renderWithProvider(

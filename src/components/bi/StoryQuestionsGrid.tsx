@@ -47,8 +47,10 @@ export default function StoryQuestionsGrid({ data, raw }: Props) {
         <QuestionA4Card data={data} raw={raw} />
         <QuestionP4Card data={data} raw={raw} />
         <QuestionP8Card data={data} raw={raw} />
-        <QuestionP10P11Card data={data} raw={raw} />
         <QuestionP9Card data={data} raw={raw} />
+        <div className="bi-complementary-wide">
+          <QuestionP10P11Card data={data} raw={raw} />
+        </div>
       </div>
     </section>
   )

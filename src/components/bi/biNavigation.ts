@@ -40,8 +40,8 @@ export const BI_NAV_GROUPS: ReadonlyArray<{ label: string; items: readonly BiNav
       { id: "question-card-a4", label: "Auditoria do Claude Code" },
       { id: "question-card-p4", label: "Velocidade por recorte" },
       { id: "question-card-p8", label: "Estados de revisão" },
-      { id: "question-card-p10-p11", label: "Migração e perfil" },
       { id: "question-card-p9", label: "Ritmo de atividade" },
+      { id: "question-card-p10-p11", label: "Migração e perfil" },
     ],
   },
   {
