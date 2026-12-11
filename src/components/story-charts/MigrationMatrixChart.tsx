@@ -264,7 +264,11 @@ export function MigrationMatrixChart({
   useIsomorphicLayoutEffect(() => {
     const scroll = scrollRef.current
     const breakdown = breakdownRef.current
-    if (!model.showBotCallout || !scroll || !breakdown) return
+    if (!scroll) return
+    if (!model.showBotCallout || !breakdown) {
+      scroll.scrollTo({ top: 0 })
+      return
+    }
 
     const top = breakdown.offsetTop
     const target = getBreakdownScrollTop(top, top + breakdown.offsetHeight, scroll.clientHeight)
@@ -399,11 +403,12 @@ export function MigrationMatrixChart({
       <div
         ref={containerRef}
         className="migration-matrix-plot"
-        style={{ position: "relative", flex: "1 0 360px", minWidth: 580 }}
+        style={{ position: "relative", flex: "1 1 0", minHeight: 300, minWidth: 580 }}
       >
         <svg
           ref={svgRef}
           viewBox={`0 0 ${model.width} ${model.height}`}
+          preserveAspectRatio="none"
           width="100%"
           height="100%"
           role="img"

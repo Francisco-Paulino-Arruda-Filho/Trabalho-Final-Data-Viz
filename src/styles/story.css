@@ -126,7 +126,7 @@
 
 .story-cover-factory-slot {
   flex: none;
-  width: clamp(320px, 43vw, 640px);
+  width: clamp(320px, 38vw, 1000px);
   max-width: 100%;
   aspect-ratio: 8 / 3;
 }
@@ -257,7 +257,7 @@
 
   .migration-chart-with-breakdown .migration-matrix-plot {
     height: 100%;
-    min-height: 360px;
+    min-height: 0;
   }
 
   .migration-bot-breakdown {
@@ -558,5 +558,87 @@
 @container (max-width: 900px) {
   .merge-axis-minor {
     display: none !important;
+  }
+}
+
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .story-cover h1 {
+    font-size: clamp(72px, 4.8vw, 108px) !important;
+  }
+
+  .story-cover p {
+    font-size: clamp(20px, 1.15vw, 28px) !important;
+    max-width: 900px !important;
+  }
+}
+
+@container (min-width: 760px) {
+  .review-chart-with-states .review-states-callout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 6px 12px !important;
+    gap: 3px !important;
+  }
+
+  .review-chart-with-states .review-bars {
+    flex: 1 1 0 !important;
+    min-height: 280px !important;
+    min-width: 0 !important;
+    gap: 2px !important;
+  }
+}
+
+@container (max-width: 899px) {
+  .migration-chart-with-breakdown .migration-matrix-plot {
+    flex: 0 0 360px !important;
+    min-height: 360px !important;
+  }
+}
+
+@container (min-width: 760px) {
+  .review-chart-with-states .review-bars > .story-interactive {
+    padding: 0 4px !important;
+  }
+
+  .review-chart-with-states .review-bars svg[viewBox="-50 -150 100 150"] {
+    width: 24px;
+    height: 30px;
+  }
+
+  .review-chart-with-states .review-states-callout {
+    column-gap: 12px !important;
+  }
+}
+
+@media (min-height: 1050px) {
+  @container (min-width: 900px) {
+    .review-chart-with-states::before {
+      display: none;
+    }
+  }
+}
+
+/* Em 16:10, preservar quadro, seis barras, eixo e legenda no mesmo cartão. */
+@media (min-width: 1400px) and (min-height: 880px) and (max-aspect-ratio: 17/10) {
+  @container (min-width: 900px) {
+    .review-chart-with-states::before {
+      display: none;
+    }
+
+    .review-chart-with-states .review-bars {
+      min-height: 216px !important;
+    }
+
+    .review-chart-with-states .review-bars > .story-interactive {
+      min-height: 36px;
+    }
+
+    .review-chart-with-states .review-bars > .story-interactive > div:first-child > div > div {
+      font-size: 16px !important;
+    }
+
+    .review-chart-with-states .review-bars > .story-interactive > div:nth-child(2),
+    .review-chart-with-states .review-bars > .story-interactive > div:nth-child(2) svg {
+      height: 26px !important;
+    }
   }
 }

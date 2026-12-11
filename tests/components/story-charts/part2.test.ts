@@ -389,6 +389,7 @@ describe("Scene 10 (revisao): ReviewStoryChart", () => {
     )
     expect(html).toContain("96,2%")
     expect(html).toContain('class="review-states-callout"')
+    expect(html).toContain('class="review-bars"')
     expect(html).toContain("36,4%")
     expect(html).toContain("6,1%")
     expect(html).toContain("100%")

@@ -352,6 +352,7 @@ export function ReviewStoryChart({ insight, data, onSelect, onHoverTooltip }: St
       }}
     >
       <div
+        className="review-bars"
         style={{
           flex: model.statesCallout ? "1 0 360px" : 1,
           minHeight: model.statesCallout ? 360 : 0,

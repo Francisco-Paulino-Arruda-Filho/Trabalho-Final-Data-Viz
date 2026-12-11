@@ -288,6 +288,21 @@ describe("Scene 4: MigrationMatrixChart (migracao)", () => {
     expect(getBreakdownScrollTop(30, 500, 250)).toBe(30)
   })
 
+  it("keeps the migration plot flexible when the available height is small", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(MigrationMatrixChart, {
+        scene,
+        sceneIndex: 3,
+        insight: scene.insights[0],
+        scaleMode: "sqrt",
+        data,
+        onSelect: noop,
+      }),
+    )
+    expect(html).not.toContain("flex:1 0 360px")
+    expect(html).toContain('preserveAspectRatio="none"')
+  })
+
   it("computes 4x4 transitions, highlights, sqrt vs linear color buckets, and bot breakdown", () => {
     const insRetention = scene.insights[1]
     const insBot = scene.insights[3]
