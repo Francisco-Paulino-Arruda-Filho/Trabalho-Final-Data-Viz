@@ -11,6 +11,8 @@ import { buildAggregations, type RawDatasets } from "@/data/aggregations"
 import { AGENTS } from "@/lib/colors"
 
 import MoreQuestionsDrawer from "@/components/bi/MoreQuestionsDrawer"
+import BiSection from "@/components/bi/BiSection"
+import { BI_NAV_GROUPS } from "@/components/bi/biNavigation"
 import StoryQuestionsGrid from "@/components/bi/StoryQuestionsGrid"
 import QuestionA4Card from "@/components/bi/questions/QuestionA4Card"
 import QuestionP4Card from "@/components/bi/questions/QuestionP4Card"
@@ -114,10 +116,28 @@ describe("BI extra shared helpers", () => {
   })
 })
 
+describe("Ordem do índice", () => {
+  it("segue a ordem dos cartões renderizados na página", () => {
+    const html = renderWithProvider(
+      React.createElement(BiSection, {
+        data: agg,
+        storyQuestionsSlot: React.createElement(StoryQuestionsGrid, { data: agg, raw }),
+      }),
+    )
+    const ids = BI_NAV_GROUPS.flatMap((group) => group.items)
+      .filter((item) => !item.tab)
+      .map((item) => item.id)
+    const positions = ids.map((id) => html.indexOf(`id="${id}"`))
+    expect(positions.every((pos) => pos >= 0)).toBe(true)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+  })
+})
+
 describe("StoryQuestionsGrid and 5 Story Question cards (A4, P4, P8, P10-P11, P9)", () => {
   it("renders all 5 Story Questions cards inside StoryQuestionsGrid", () => {
     const html = renderWithProvider(React.createElement(StoryQuestionsGrid, { data: agg, raw }))
-    expect(html).toContain("PERGUNTAS DO ROTEIRO")
+    expect(html).toContain("ANÁLISES COMPLEMENTARES")
+    expect(html).not.toContain("PERGUNTAS DO ROTEIRO")
     expect(html).toContain("Claude Code: AIDev × busca no GitHub")
     expect(html).toContain("Velocidade: universo × curado")
     expect(html).toContain("Estados de revisão e merge")
@@ -150,7 +170,7 @@ describe("StoryQuestionsGrid and 5 Story Question cards (A4, P4, P8, P10-P11, P9
     const html = renderWithProvider(React.createElement(QuestionA4Card, { data: agg }))
     expect(html).toContain("0,8–1,2")
     expect(html.toLowerCase()).toContain("não somar")
-    expect(html).toContain("P18")
+    expect(html).toContain("análise de cobertura do Claude Code")
   })
 
   it("P4: compares universe vs curated medians and % under 1h for all 6 agents", () => {

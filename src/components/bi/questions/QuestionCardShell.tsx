@@ -104,7 +104,6 @@ const noteStyle: CSSProperties = {
 }
 
 export function QuestionCardShell({
-  numberLabel,
   title,
   question,
   sliceLabel,
@@ -118,15 +117,15 @@ export function QuestionCardShell({
 }: QuestionCardShellProps) {
   return (
     <article
+      id={testId}
+      tabIndex={-1}
       className="bi-question-card"
       style={cardStyle}
       data-testid={testId}
       {...dataAttributes}
     >
       <header style={headerRowStyle}>
-        <h3 style={titleStyle}>
-          {numberLabel} · {title}
-        </h3>
+        <h3 style={titleStyle}>{title}</h3>
         <div style={metaRightStyle}>
           <span style={sliceBadgeStyle}>recorte: {sliceLabel}</span>
           <span>reage a: {reactsToLabels.join(", ")}</span>

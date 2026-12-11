@@ -340,7 +340,7 @@ export default function DrawerP6Concentration({ data }: { data: AggregatedData }
         onHover={handleHover}
       />
 
-      <p style={subHeadingStyle}>P7 · Maiores repositórios do universo (cor = agente dominante)</p>
+      <p style={subHeadingStyle}>Maiores repositórios do universo (cor = agente dominante)</p>
       <VegaChart
         spec={topReposSpec}
         signalValues={signalValues}

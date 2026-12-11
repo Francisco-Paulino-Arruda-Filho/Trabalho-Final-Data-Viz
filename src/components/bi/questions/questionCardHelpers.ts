@@ -1121,7 +1121,7 @@ export const DRAWER_TABS: readonly DrawerTabMeta[] = [
     numberLabel: "P16",
     title: "Em que linguagens cada agente atua (universo)",
     question:
-      "Participação e taxa de merge de cada linguagem nos PRs do agente. Complementa o heatmap 9.",
+      "Participação e taxa de merge de cada linguagem nos PRs do agente. Complementa a análise de aceitação por linguagem.",
     sliceLabel: "universo",
     reactsTo: ["agent"],
     reactsToLabels: ["agente"],

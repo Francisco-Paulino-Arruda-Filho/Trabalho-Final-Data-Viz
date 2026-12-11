@@ -95,6 +95,7 @@ export default function BiCard({
   return (
     <section
       id={id}
+      tabIndex={-1}
       style={{
         background: "var(--color-navy-bg, #232C45)",
         borderRadius: "var(--block-radius, 16px)",

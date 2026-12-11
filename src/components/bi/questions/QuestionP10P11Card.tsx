@@ -272,9 +272,7 @@ export default function QuestionP10P11Card({ data }: Props) {
         ) : null}
       </div>
 
-      <p style={subHeadingStyle}>
-        Idade da conta GitHub (P11): &lt;2016 · 2016–19 · 2020–23 · 2024–26
-      </p>
+      <p style={subHeadingStyle}>Idade da conta GitHub: &lt;2016 · 2016–19 · 2020–23 · 2024–26</p>
       <VegaChart
         spec={cohortSpec}
         signalValues={signalValues}

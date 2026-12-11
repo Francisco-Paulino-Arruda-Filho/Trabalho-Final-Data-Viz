@@ -64,7 +64,7 @@ export default function QuestionA4Card({ data }: Props) {
       sliceLabel="auditoria mar–set/2025"
       reactsToLabels={["agente (série)", "período (mar–set/25)"]}
       ignoredMessage={ignoredMessage}
-      note="Janela e fonte diferentes da P18 (cartão 4): não somar com a P18. Controles ficam abaixo de 0,8 em ago–set/25 (0,78–0,79)."
+      note="Janela e fonte diferentes da análise de cobertura do Claude Code: não somar os resultados. Controles ficam abaixo de 0,8 em ago–set/25 (0,78–0,79)."
       testId="question-card-a4"
     >
       <p style={subHeadingStyle}>

@@ -1,3 +1,4 @@
+import BiNavigation from "./BiNavigation"
 import type { ReactNode } from "react"
 import type { AggregatedData } from "@/data/aggregations"
 import { fmtInt } from "@/lib/vegaHelpers"
@@ -163,248 +164,245 @@ export default function BiSection({
           }}
         >
           {fmtInt(raw.meta.total_prs)} PRs no recorte curado (≥100★) em{" "}
-          {fmtInt(raw.meta.total_repositories)} repositórios. Clique em qualquer gráfico ou legenda
-          para filtrar todas as visões coordenadas em conjunto.
+          {fmtInt(raw.meta.total_repositories)} repositórios. Selecione agentes e outros filtros
+          para explorar; cada cartão informa a quais filtros reage.
         </p>
       </header>
 
       <BiFilterBar />
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(440px, 100%), 1fr))",
-          gap: "16px",
-          alignItems: "start",
-        }}
-      >
-        {/* 2 · Monthly volume + + · Speed vs review */}
-        <BiCard
-          id="bi-card-monthly"
-          title="2 · Volume mensal por agente"
-          question="Como a adoção de cada agente evolui ao longo do tempo? Arraste no gráfico para filtrar o período."
-          slice="curado"
-          base="Base: todos os PRs do recorte curado (24/12/2024 a 31/03/2026); 2024-12 é mês parcial (8 dias)."
-          reactsTo={["agent", "range"]}
-          defines="período"
-        >
-          <MonthlyChart
-            data={raw.monthlyAgents}
-            dateMin={raw.meta.date_min}
-            dateMax={raw.meta.date_max}
-          />
-        </BiCard>
+      <div className="bi-content-layout">
+        <BiNavigation />
+        <div className="bi-content-main">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(440px, 100%), 1fr))",
+              gap: "16px",
+              alignItems: "start",
+            }}
+          >
+            <BiCard
+              id="bi-card-calendar"
+              wide
+              title="Atividade diária"
+              question="Em que dias cada agente esteve mais ativo? Arraste na horizontal para selecionar um período."
+              slice="curado"
+              base="Base: todos os PRs do recorte curado agrupados por dia."
+              reactsTo={["agent", "range"]}
+              defines="período"
+            >
+              <CalendarChart data={raw.calendar} />
+            </BiCard>
 
-        <BiCard
-          id="bi-card-speed-review"
-          title="+ · Rapidez × revisão humana"
-          question="Agentes mais rápidos até o merge recebem menos revisão humana?"
-          slice="curado"
-          base="Base: mediana até o merge (PRs integrados) vs % com revisão humana (todos os PRs do agente)."
-          reactsTo={["agent"]}
-          defines="agente"
-        >
-          <SpeedVsReviewChart summary={raw.mergeTimes.summary} reviewTypes={raw.reviewTypes} />
-        </BiCard>
+            <BiCard
+              id="bi-card-monthly"
+              title="Volume mensal por agente"
+              question="Como a adoção de cada agente evolui ao longo do tempo? Arraste no gráfico para filtrar o período."
+              slice="curado"
+              base="Base: todos os PRs do recorte curado (24/12/2024 a 31/03/2026); 2024-12 é mês parcial (8 dias)."
+              reactsTo={["agent", "range"]}
+              defines="período"
+            >
+              <MonthlyChart
+                data={raw.monthlyAgents}
+                dateMin={raw.meta.date_min}
+                dateMax={raw.meta.date_max}
+              />
+            </BiCard>
 
-        {/* 1 · Daily calendar (wide) */}
-        <BiCard
-          id="bi-card-calendar"
-          wide
-          title="1 · Atividade diária"
-          question="Em que dias cada agente esteve mais ativo? Arraste na horizontal para selecionar um período."
-          slice="curado"
-          base="Base: todos os PRs do recorte curado agrupados por dia."
-          reactsTo={["agent", "range"]}
-          defines="período"
-        >
-          <CalendarChart data={raw.calendar} />
-        </BiCard>
+            <BiCard
+              id="bi-card-hourly"
+              title="Atividade por dia e horário"
+              question="Em quais dias da semana e horários os PRs são mais frequentes?"
+              slice="curado"
+              base="Base: contagem de PRs por dia da semana e hora conforme campos do pipeline."
+              reactsTo={["agent", "range"]}
+            >
+              {hourlyActivity ? (
+                <HourlyActivityChart data={hourlyActivity} />
+              ) : (
+                <PhaseBPlaceholder
+                  label="horários"
+                  isLoading={isLoadingPhaseB}
+                  error={phaseBError}
+                  onRetry={onRetryPhaseB}
+                />
+              )}
+            </BiCard>
 
-        {/* 3 · Hourly activity + 4 · Claude Code coverage */}
-        <BiCard
-          id="bi-card-hourly"
-          title="3 · Atividade por dia e horário"
-          question="Em quais dias da semana e horários os PRs são mais frequentes?"
-          slice="curado"
-          base="Base: contagem de PRs por dia da semana e hora conforme campos do pipeline."
-          reactsTo={["agent", "range"]}
-        >
-          {hourlyActivity ? (
-            <HourlyActivityChart data={hourlyActivity} />
-          ) : (
-            <PhaseBPlaceholder
-              label="horários"
-              isLoading={isLoadingPhaseB}
-              error={phaseBError}
-              onRetry={onRetryPhaseB}
-            />
-          )}
-        </BiCard>
+            <BiCard
+              id="bi-card-claude-coverage"
+              title="Cobertura do Claude Code"
+              question="Quanto do Claude Code o filtro antigo deixava de fora? PRs por mês e sinal no universo."
+              slice="universo"
+              base="Base: 7,69 mi PRs do universo completo; compara assinatura Co-Authored-By e novo filtro."
+              reactsTo={["agent", "range"]}
+            >
+              <ClaudeCoverageBiChart data={raw.claudeFilterCoverage} />
+            </BiCard>
 
-        <BiCard
-          id="bi-card-claude-coverage"
-          title="4 · Cobertura do Claude Code"
-          question="Quanto do Claude Code o filtro antigo deixava de fora? PRs por mês e sinal no universo."
-          slice="universo"
-          base="Base: 7,69 mi PRs do universo completo; compara assinatura Co-Authored-By e novo filtro."
-          reactsTo={["agent", "range"]}
-        >
-          <ClaudeCoverageBiChart data={raw.claudeFilterCoverage} />
-        </BiCard>
+            <BiCard
+              id="bi-card-outcomes"
+              title="Desfecho dos PRs"
+              question="Quais agentes têm mais PRs integrados e quais têm mais fechados sem merge?"
+              slice="curado"
+              base="Base: todos os PRs, com abertos. Taxa de merge no tooltip = integrados ÷ (integrados + fechados)."
+              reactsTo={["agent"]}
+              defines="agente"
+            >
+              <OutcomesChart data={raw.outcomes} />
+            </BiCard>
 
-        {/* 5 · Outcomes + 7 · Review types */}
-        <BiCard
-          id="bi-card-outcomes"
-          title="5 · Desfecho dos PRs"
-          question="Quais agentes têm mais PRs integrados e quais têm mais fechados sem merge?"
-          slice="curado"
-          base="Base: todos os PRs, com abertos. Taxa de merge no tooltip = integrados ÷ (integrados + fechados)."
-          reactsTo={["agent"]}
-          defines="agente"
-        >
-          <OutcomesChart data={raw.outcomes} />
-        </BiCard>
+            <BiCard
+              id="bi-card-ecdf"
+              title="Tempo até o merge (ECDF)"
+              question="Que fração dos PRs integrados entra até cada tempo? Distribuição acumulada em escala log."
+              slice="curado"
+              base="Base: apenas PRs integrados (com merge)."
+              reactsTo={["agent"]}
+              defines="agente"
+            >
+              <MergeTimesChart data={raw.mergeTimes} />
+            </BiCard>
 
-        <BiCard
-          id="bi-card-review-types"
-          title="7 · Tipos de revisão por agente"
-          question="Como a participação humana e de bots varia entre os agentes?"
-          slice="curado"
-          base="Base: todos os PRs do agente no recorte curado."
-          reactsTo={["agent"]}
-          defines="agente"
-        >
-          <ReviewTypesChart data={raw.reviewTypes} />
-        </BiCard>
+            <BiCard
+              id="bi-card-boxplot"
+              title="Distribuição do tempo até o merge"
+              question="Além da mediana, quão dispersos são os tempos até o merge?"
+              slice="curado"
+              base="Base: apenas PRs integrados (quantis agregados: Q1, mediana, Q3 e P90; mínimo e máximo no tooltip)."
+              reactsTo={["agent"]}
+              defines="agente"
+            >
+              <MergeBoxplotChart data={raw.mergeTimes} />
+            </BiCard>
 
-        {/* 6 · ECDF + 8 · Boxplot */}
-        <BiCard
-          id="bi-card-ecdf"
-          title="6 · Tempo até o merge (ECDF)"
-          question="Que fração dos PRs integrados entra até cada tempo? Distribuição acumulada em escala log."
-          slice="curado"
-          base="Base: apenas PRs integrados (com merge)."
-          reactsTo={["agent"]}
-          defines="agente"
-        >
-          <MergeTimesChart data={raw.mergeTimes} />
-        </BiCard>
+            <BiCard
+              id="bi-card-review-types"
+              title="Tipos de revisão por agente"
+              question="Como a participação humana e de bots varia entre os agentes?"
+              slice="curado"
+              base="Base: todos os PRs do agente no recorte curado."
+              reactsTo={["agent"]}
+              defines="agente"
+            >
+              <ReviewTypesChart data={raw.reviewTypes} />
+            </BiCard>
 
-        <BiCard
-          id="bi-card-boxplot"
-          title="8 · Distribuição do tempo até o merge"
-          question="Além da mediana, quão dispersos são os tempos até o merge?"
-          slice="curado"
-          base="Base: apenas PRs integrados (quantis agregados: Q1, mediana, Q3 e P90; mínimo e máximo no tooltip)."
-          reactsTo={["agent"]}
-          defines="agente"
-        >
-          <MergeBoxplotChart data={raw.mergeTimes} />
-        </BiCard>
+            <BiCard
+              id="bi-card-speed-review"
+              title="Rapidez × revisão humana"
+              question="Agentes mais rápidos até o merge recebem menos revisão humana?"
+              slice="curado"
+              base="Base: mediana até o merge (PRs integrados) vs % com revisão humana (todos os PRs do agente)."
+              reactsTo={["agent"]}
+              defines="agente"
+            >
+              <SpeedVsReviewChart summary={raw.mergeTimes.summary} reviewTypes={raw.reviewTypes} />
+            </BiCard>
 
-        {/* 9 · Languages + 10 · Repositories */}
-        <BiCard
-          id="bi-card-languages"
-          title="9 · Aceitação por linguagem"
-          question="A taxa de merge muda com a linguagem? Células com n < 30 resolvidos são omitidas."
-          slice="curado"
-          base="Base: taxa entre resolvidos (integrados ÷ integrados + fechados sem merge)."
-          reactsTo={["agent", "language"]}
-          defines="linguagem"
-        >
-          <LanguagesChart data={raw.languages} />
-        </BiCard>
+            <BiCard
+              id="bi-card-languages"
+              title="Aceitação por linguagem"
+              question="A taxa de merge muda com a linguagem? Células com n < 30 resolvidos são omitidas."
+              slice="curado"
+              base="Base: taxa entre resolvidos (integrados ÷ integrados + fechados sem merge)."
+              reactsTo={["agent", "language"]}
+              defines="linguagem"
+            >
+              <LanguagesChart data={raw.languages} />
+            </BiCard>
 
-        <BiCard
-          id="bi-card-repositories"
-          title="10 · Repositórios com mais PRs"
-          question="A atividade está concentrada em poucos repositórios? Cor = agente principal."
-          slice="curado"
-          base="Base: repositórios do recorte curado (≥100★); agregado de todo o período."
-          reactsTo={["agent", "language", "stars", "dominant", "repo"]}
-          defines="repositório"
-        >
-          {repositories ? (
-            <RepositoriesChart data={repositories} />
-          ) : (
-            <PhaseBPlaceholder
-              label="repositórios"
-              isLoading={isLoadingPhaseB}
-              error={phaseBError}
-              onRetry={onRetryPhaseB}
-            />
-          )}
-        </BiCard>
+            <BiCard
+              id="bi-card-repositories"
+              title="Repositórios com mais PRs"
+              question="A atividade está concentrada em poucos repositórios? Cor = agente principal."
+              slice="curado"
+              base="Base: repositórios do recorte curado (≥100★); agregado de todo o período."
+              reactsTo={["agent", "language", "stars", "dominant", "repo"]}
+              defines="repositório"
+            >
+              {repositories ? (
+                <RepositoriesChart data={repositories} />
+              ) : (
+                <PhaseBPlaceholder
+                  label="repositórios"
+                  isLoading={isLoadingPhaseB}
+                  error={phaseBError}
+                  onRetry={onRetryPhaseB}
+                />
+              )}
+            </BiCard>
 
-        {/* 11 · Scatter + 12 · Pareto */}
-        <BiCard
-          id="bi-card-scatter"
-          title="11 · Popularidade × aceitação"
-          question="A taxa de merge muda com as estrelas do repositório? Arraste para filtrar estrelas."
-          slice="curado"
-          base="Base: taxa entre resolvidos por repositório (mínimo configurável de PRs resolvidos)."
-          reactsTo={["agent", "language", "dominant", "repo"]}
-          defines="estrelas"
-        >
-          {repositories ? (
-            <ScatterChart data={repositories} />
-          ) : (
-            <PhaseBPlaceholder
-              label="repositórios"
-              isLoading={isLoadingPhaseB}
-              error={phaseBError}
-              onRetry={onRetryPhaseB}
-            />
-          )}
-        </BiCard>
+            <BiCard
+              id="bi-card-scatter"
+              title="Popularidade × aceitação"
+              question="A taxa de merge muda com as estrelas do repositório? Arraste para filtrar estrelas."
+              slice="curado"
+              base="Base: taxa entre resolvidos por repositório (mínimo configurável de PRs resolvidos)."
+              reactsTo={["agent", "language", "dominant", "repo"]}
+              defines="estrelas"
+            >
+              {repositories ? (
+                <ScatterChart data={repositories} />
+              ) : (
+                <PhaseBPlaceholder
+                  label="repositórios"
+                  isLoading={isLoadingPhaseB}
+                  error={phaseBError}
+                  onRetry={onRetryPhaseB}
+                />
+              )}
+            </BiCard>
 
-        <BiCard
-          id="bi-card-pareto"
-          title="12 · Concentração (Pareto)"
-          question="Qual parcela dos PRs está nos repositórios mais ativos?"
-          slice="curado"
-          base="Base: top 25 repositórios filtrados e participação acumulada sobre o total filtrado."
-          reactsTo={["agent", "language", "stars", "dominant", "repo"]}
-        >
-          {repositories ? (
-            <ParetoChart data={repositories} />
-          ) : (
-            <PhaseBPlaceholder
-              label="repositórios"
-              isLoading={isLoadingPhaseB}
-              error={phaseBError}
-              onRetry={onRetryPhaseB}
-            />
-          )}
-        </BiCard>
+            <BiCard
+              id="bi-card-pareto"
+              title="Concentração (Pareto)"
+              question="Qual parcela dos PRs está nos repositórios mais ativos?"
+              slice="curado"
+              base="Base: top 25 repositórios filtrados e participação acumulada sobre o total filtrado."
+              reactsTo={["agent", "language", "stars", "dominant", "repo"]}
+            >
+              {repositories ? (
+                <ParetoChart data={repositories} />
+              ) : (
+                <PhaseBPlaceholder
+                  label="repositórios"
+                  isLoading={isLoadingPhaseB}
+                  error={phaseBError}
+                  onRetry={onRetryPhaseB}
+                />
+              )}
+            </BiCard>
 
-        {/* 13 · Network Matrix (wide) */}
-        <BiCard
-          id="bi-card-network"
-          wide
-          title="13 · Matriz agente–repositório"
-          question="Quais repositórios os agentes compartilham e quais são exclusivos?"
-          slice="curado"
-          base="Base: top 100 repositórios mais ativos da rede agente–repositório (escala raiz quadrada)."
-          reactsTo={["agent", "language", "stars", "dominant", "repo"]}
-          defines="agente, repositório"
-        >
-          {repositories ? (
-            <NetworkChart data={raw.agentRepositoryNetwork} repos={repositories} />
-          ) : (
-            <PhaseBPlaceholder
-              label="repositórios"
-              isLoading={isLoadingPhaseB}
-              error={phaseBError}
-              onRetry={onRetryPhaseB}
-            />
-          )}
-        </BiCard>
+            <BiCard
+              id="bi-card-network"
+              wide
+              title="Matriz agente–repositório"
+              question="Quais repositórios os agentes compartilham e quais são exclusivos?"
+              slice="curado"
+              base="Base: top 100 repositórios mais ativos da rede agente–repositório (escala raiz quadrada)."
+              reactsTo={["agent", "language", "stars", "dominant", "repo"]}
+              defines="agente, repositório"
+            >
+              {repositories ? (
+                <NetworkChart data={raw.agentRepositoryNetwork} repos={repositories} />
+              ) : (
+                <PhaseBPlaceholder
+                  label="repositórios"
+                  isLoading={isLoadingPhaseB}
+                  error={phaseBError}
+                  onRetry={onRetryPhaseB}
+                />
+              )}
+            </BiCard>
+          </div>
+
+          {storyQuestionsSlot}
+          {drawerSlot}
+        </div>
       </div>
-
-      {storyQuestionsSlot}
-      {drawerSlot}
     </section>
   )
 }

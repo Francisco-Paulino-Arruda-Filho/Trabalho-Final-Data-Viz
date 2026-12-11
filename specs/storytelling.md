@@ -58,3 +58,10 @@ Narrativa guiada em formato _Martini Glass_ (Segel & Heer) sobre agentes de cód
 ## Verification
 
 - `bun run format:check`, `bun run lint`, `bun run test` (incluindo `tests/data/numberVerification.test.ts` e `tests/context/StoryContext.test.ts`), `bun run build` e inspeção visual em `1440×900`.
+
+## Navegação do painel “Sua vez”
+
+- STORY-026 (must): O painel oferece índice por assunto, com nomes descritivos dos gráficos e das análises adicionais; clicar navega até o destino, preserva filtros e, para análises da gaveta, abre a aba correspondente antes de focar o cartão. O item visível é indicado no índice.
+- STORY-029 (must): A ordem dos destinos do índice segue a ordem visual dos cartões; as análises da gaveta compartilham a mesma posição, pois apenas uma fica aberta por vez.
+- STORY-027 (must): O índice é lateral e fixo dentro do painel em telas largas e recolhível em telas estreitas; respeita teclado, movimento reduzido e não oculta o título de destino sob os cabeçalhos fixos.
+- STORY-028 (must): Códigos internos A/P e numeração fora de ordem não são apresentados como nomes das visualizações; os títulos e textos da interface usam descrições compreensíveis.

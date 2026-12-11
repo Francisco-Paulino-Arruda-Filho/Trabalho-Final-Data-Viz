@@ -75,13 +75,9 @@ export default function MoreQuestionsDrawer({ data, initialTab }: Props) {
   const ActiveComponent = activeMeta ? TAB_COMPONENTS[activeMeta.id] : null
 
   return (
-    <section
-      style={sectionStyle}
-      aria-label="Mais perguntas (P1–P17)"
-      data-testid="more-questions-drawer"
-    >
+    <section style={sectionStyle} aria-label="Mais análises" data-testid="more-questions-drawer">
       <div style={kickerStyle}>
-        MAIS PERGUNTAS (P1–P17) · UM CARTÃO POR VEZ · OS FILTROS DE AGENTE VALEM AQUI TAMBÉM
+        MAIS ANÁLISES · SELECIONE UM TEMA · OS FILTROS DE AGENTE VALEM AQUI TAMBÉM
       </div>
 
       <div role="group" aria-label="Abas de perguntas detalhadas" style={tabBarStyle}>
@@ -106,7 +102,7 @@ export default function MoreQuestionsDrawer({ data, initialTab }: Props) {
                 boxShadow: isActive ? "none" : `inset 0 0 0 2px ${NAVY_BG}`,
               }}
             >
-              {tab.buttonLabel}
+              {tab.buttonLabel.replace(/^P\d+(?:–\d+)?\s*/, "")}
             </button>
           )
         })}

@@ -37,11 +37,11 @@ export default function StoryQuestionsGrid({ data, raw }: Props) {
   return (
     <section
       style={sectionStyle}
-      aria-label="Perguntas do roteiro"
+      aria-label="Análises complementares"
       data-testid="story-questions-grid"
     >
       <div style={kickerStyle}>
-        PERGUNTAS DO ROTEIRO · AUDITORIA, VELOCIDADE, REVISÃO, MIGRAÇÃO, RITMO
+        ANÁLISES COMPLEMENTARES · AUDITORIA, VELOCIDADE, REVISÃO, MIGRAÇÃO, RITMO
       </div>
       <div style={gridStyle}>
         <QuestionA4Card data={data} raw={raw} />
