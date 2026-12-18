@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { SIGNAL_TYPES, buildClaudeCoverageSpec } from "@/components/bi/ClaudeCoverageBiChart"
 import { PT_BR_MONTH_LABEL_EXPR } from "@/lib/locale"
 

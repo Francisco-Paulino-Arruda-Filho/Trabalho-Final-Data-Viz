@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { parse, View } from "vega"
 import { compile } from "vega-lite"
 import { buildVegaFullSpec, getVegaThemeConfig } from "@/components/VegaChart"

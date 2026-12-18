@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { AGENTS, AGENT_COLORS } from "@/lib/colors"
 import {
   REPOSITORIES_LEGEND_ITEMS,

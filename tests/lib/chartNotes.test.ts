@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { HOURLY_TIMEZONE_NOTE, MONTHLY_PARTIAL_NOTE } from "@/lib/chartNotes"
 
 describe("CHRT-009: notas de proveniência dos gráficos temporais", () => {

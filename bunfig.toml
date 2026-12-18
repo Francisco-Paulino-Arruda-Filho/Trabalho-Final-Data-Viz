@@ -1,0 +1,7 @@
+[fmt]
+printWidth = 100
+semi = false
+ignorePatterns = ["public/data", "data", "dist", "bun.lock", ".agents/skills/react-expert"]
+
+[test]
+root = "tests"

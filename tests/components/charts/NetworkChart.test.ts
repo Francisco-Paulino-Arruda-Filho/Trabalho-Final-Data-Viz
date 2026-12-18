@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import {
   GROUP_TITLE_Y,
   REPO_LABEL_MAX_CHARS,

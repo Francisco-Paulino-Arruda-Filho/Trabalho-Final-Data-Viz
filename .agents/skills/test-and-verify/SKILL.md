@@ -1,41 +1,38 @@
 ---
 name: test-and-verify
-description: Escreve testes Vitest para este projeto (Bun + Vite, alias @, testes em tests/ espelhando src/) e roda a Definition of Done do AGENTS.md (format, lint, test, build) reportando o resultado real de cada comando. Use sempre que o pedido for escrever, corrigir ou rodar testes, "testa isso", "roda os testes", "verifica se está tudo ok", conferir lint/format/build, ou antes de declarar qualquer mudança pronta ou pedir um commit. Não use para criar gráficos (use chart-authoring) nem para testes de navegador ou capturas de tela.
+description: Escreve testes com bun test para este projeto (Bun + Vite, alias @, testes em tests/ espelhando src/) e roda a Definition of Done do AGENTS.md (format, lint, test, build) reportando o resultado real de cada comando. Use sempre que o pedido for escrever, corrigir ou rodar testes, "testa isso", "roda os testes", "verifica se está tudo ok", conferir lint/format/build, ou antes de declarar qualquer mudança pronta ou pedir um commit. Não use para criar gráficos (use chart-authoring) nem para testes de navegador ou capturas de tela.
 ---
 
 # Test and verify
 
-Este projeto roda só com Bun — não há Node instalado — e isso muda alguns detalhes do Vitest.
-A configuração de teste fica no bloco `test` de `vite.config.ts`; não crie um
-`vitest.config.ts` separado, porque ele deixaria de herdar o alias `@`.
+Este projeto roda só com Bun (v1.5+) — não há Node instalado. Os testes usam `bun test`
+(`bun:test`), com `root = "tests"` em `bunfig.toml` e alias `@/` configurado em
+`tsconfig.json` e `tsconfig.app.json`.
 
 ## Comandos (todos verificados)
 
-| Objetivo            | Comando                                    | Passa quando           |
-| ------------------- | ------------------------------------------ | ---------------------- |
-| Formatar            | `bun run format`                           | — (reescreve arquivos) |
-| Checar formatação   | `bun run format:check`                     | sai com 0              |
-| Lint                | `bun run lint`                             | sai com 0              |
-| Testes (uma vez)    | `bun run test`                             | sai com 0              |
-| Testes (watch)      | `bun run test:watch`                       | — (interativo)         |
-| Um arquivo de teste | `bunx vitest run tests/lib/colors.test.ts` | sai com 0              |
-| Tipos + build       | `bun run build`                            | sai com 0              |
+| Objetivo            | Comando                                     | Passa quando           |
+| ------------------- | ------------------------------------------- | ---------------------- |
+| Formatar            | `bun run format` (`bun fmt`)                | — (reescreve arquivos) |
+| Checar formatação   | `bun run format:check` (`bun fmt -c`)       | sai com 0              |
+| Type-check          | `bun run check` (`bun check`)               | sai com 0              |
+| Lint                | `bun run lint`                              | sai com 0              |
+| Testes (uma vez)    | `bun run test` (`bun test`)                 | sai com 0              |
+| Testes (watch)      | `bun run test:watch` (`bun test --watch`)   | — (interativo)         |
+| Um arquivo de teste | `bun test tests/lib/colors.test.ts`         | sai com 0              |
+| Tipos + build       | `bun run build` (`bun check && vite build`) | sai com 0              |
 
-Use `bun run` / `bunx`, nunca `npm`/`npx`/`node`: não existem nesta máquina, e o `bun.lock` é
+Use `bun` / `bun run` / `bunx`, nunca `npm`/`npx`/`node`: não existem nesta máquina, e o `bun.lock` é
 o único lockfile.
 
 ## Escrevendo testes
 
-- Local: `tests/` espelhando `src/` — `src/lib/colors.ts` → `tests/lib/colors.test.ts`. O
-  Vitest só coleta `tests/**/*.test.{ts,tsx}`.
+- Local: `tests/` espelhando `src/` — `src/lib/colors.ts` → `tests/lib/colors.test.ts`.
 - Imports sempre pelo alias: `import { mergeRate } from "@/lib/vegaHelpers"`. Imports
   relativos são proibidos no projeto (TOOL-003).
-- Importe a API de teste explicitamente: `import { describe, expect, it } from "vitest"` (não
-  há globals).
+- Importe a API de teste explicitamente: `import { describe, expect, it } from "bun:test"` (não
+  confie em globals).
 - Estilo: sem ponto e vírgula, aspas duplas; rode `bun run format` ao terminar.
-- Ambiente `node`, `pool: "threads"`. O pool `forks` padrão quebra sob o Bun
-  (`child.channel?.unref is not a function`); se você vir esse erro, alguém removeu o
-  `pool: "threads"` do `vite.config.ts`.
 - Não há `jsdom` nem Testing Library: componentes React não são testáveis hoje (TOOL-009).
   Quando a lógica estiver dentro de um componente, extraia-a para uma função pura exportada
   (em `src/lib/` ou no próprio módulo) e teste a função — esse é o caminho indicado por

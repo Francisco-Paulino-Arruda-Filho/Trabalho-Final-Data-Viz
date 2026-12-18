@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { BI_NAV_GROUPS, findBiNavigationItem } from "@/components/bi/biNavigation"
+import { describe, expect, it } from "bun:test"
+import { BI_NAV_GROUPS, findBiNavigationItem } from "@/components/bi/biNavigation.ts"
 
 describe("Navegação do painel", () => {
   it("STORY-026: dá acesso a todos os gráficos e às análises detalhadas sem destinos duplicados", () => {

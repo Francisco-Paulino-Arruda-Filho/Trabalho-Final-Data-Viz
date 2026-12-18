@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react"
 import { useFilters } from "@/context/FilterContext"
-import { BI_NAV_GROUPS, type BiNavigationItem } from "./biNavigation"
+import { BI_NAV_GROUPS, type BiNavigationItem } from "./biNavigation.ts"
 
 export default function BiNavigation() {
   const { setDrawerTab } = useFilters()

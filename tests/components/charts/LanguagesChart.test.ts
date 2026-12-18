@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { buildLanguagesSpec } from "@/components/charts/LanguagesChart"
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

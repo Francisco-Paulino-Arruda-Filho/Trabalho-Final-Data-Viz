@@ -13,17 +13,18 @@ runs format-check + lint + test + build (non-mutating).
 | Task               | Command                                                          |
 | ------------------ | ---------------------------------------------------------------- |
 | Dev server         | `bun run dev` → `http://localhost:5173/Trabalho-Final-Data-Viz/` |
-| Format / check     | `bun run format` / `bun run format:check`                        |
+| Format / check     | `bun run format` / `bun run format:check` (`bun fmt`)            |
+| Type-check         | `bun run check` (`bun check`)                                    |
 | Lint               | `bun run lint`                                                   |
-| Tests              | `bun run test` (watch: `bun run test:watch`)                     |
-| Type-check + build | `bun run build`                                                  |
+| Tests              | `bun run test` (`bun test`; watch: `bun run test:watch`)         |
+| Type-check + build | `bun run build` (`bun check && vite build`)                      |
 | Visual captures    | `make visual` / `make visual-dev` (see `make visual-help`)       |
 
 ## Structure
 
 - `data/` — input CSVs (AIDev-pop, produced outside the repo); never read by the app.
 - `scripts/` — notebooks that turn `data/` into `public/data/*.json`, plus `visual.ts` (Playwright).
-- `public/data/` — **generated** JSONs the app fetches; do not hand-edit or format (oxfmt ignores them).
+- `public/data/` — **generated** JSONs the app fetches; do not hand-edit or format (`bun fmt` ignores them via `bunfig.toml`).
 - `dist/`, `visual-results/` — generated and git-ignored.
 - `src/components/charts/` — one file per chart; `tests/` mirrors `src/`; `@` aliases `src`.
 - `specs/` — canonical specs (see Workflow); `.agents/` is the real dir, `.claude` and `CLAUDE.md` are symlinks.
@@ -50,7 +51,7 @@ Canonical specs live in `specs/` (one file per feature area; `specs/dashboard.md
   before further changes.
 - Tiny mechanical changes (typos, formatting, version bumps with no behavior
   change) skip the spec pipeline.
-- TDD with Vitest is mandatory for code changes: write a failing test first
+- TDD with `bun test` is mandatory for code changes: write a failing test first
   (`tests/` mirrors `src/`), make it pass, then refactor. Every new behavior or
   bug fix ships with tests; see the `test-and-verify` skill.
 
@@ -83,7 +84,7 @@ Playwright (`scripts/visual.ts`) captures live screens into `visual-results/` (g
 | Design     | Compare and recommend visual representations                       | `dataviz-suggest`   | `.agents/skills/dataviz-suggest/SKILL.md`   |
 | Execution  | Implement theory-grounded charts and tables with project workflows | `dataviz-implement` | `.agents/skills/dataviz-implement/SKILL.md` |
 | Generation | Create or change a chart, spec Vega-Lite/D3, ChartCard text        | `chart-authoring`   | `.agents/skills/chart-authoring/SKILL.md`   |
-| Validation | Write Vitest tests; run the Definition of Done before "done"       | `test-and-verify`   | `.agents/skills/test-and-verify/SKILL.md`   |
+| Validation | Write `bun test` tests; run the Definition of Done before "done"   | `test-and-verify`   | `.agents/skills/test-and-verify/SKILL.md`   |
 | Reference  | General React 19 / hooks patterns (vendored, MIT)                  | `react-expert`      | `.agents/skills/react-expert/SKILL.md`      |
 
 ## MCP Servers

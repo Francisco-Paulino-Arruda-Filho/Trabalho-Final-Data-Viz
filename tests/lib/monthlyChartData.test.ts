@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { prepareMonthlyRows } from "@/lib/monthlyChartData"
 import type { MonthlyRow } from "@/lib/types"
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { compile } from "vega-lite"
 import { BOXPLOT_CAPTION, buildMergeBoxplotSpec } from "@/components/charts/MergeBoxplotChart"
 import type { MergeSummary } from "@/lib/types"

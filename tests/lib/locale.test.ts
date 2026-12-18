@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import {
   PT_BR_MONTH_LABEL_EXPR,
   PT_BR_NUMBER_LOCALE,

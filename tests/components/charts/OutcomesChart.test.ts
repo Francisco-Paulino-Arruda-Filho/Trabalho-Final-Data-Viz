@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { OUTCOME_COLORS, OUTCOMES } from "@/lib/colors"
 import {
   OUTCOME_LABEL_MIN_PCT,

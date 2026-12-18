@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { NAVY_BG } from "@/lib/colors"
 import { buildScatterSpec } from "@/components/charts/ScatterChart"
 

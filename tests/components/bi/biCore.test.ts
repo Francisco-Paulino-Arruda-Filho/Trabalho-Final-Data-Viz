@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, vi } from "bun:test"
 import { EMPTY_FILTERS, STAR_BUCKET_RANGES, type Filters } from "@/context/FilterContext"
 import { AGENTS } from "@/lib/colors"
 import { prepareMonthlyRows } from "@/lib/monthlyChartData"

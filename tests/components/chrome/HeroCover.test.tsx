@@ -2,7 +2,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { buildAggregations, type RawDatasets } from "@/data/aggregations"
 import { StoryProvider } from "@/context/StoryContext"
 import { HeroCover, buildHeroKpis } from "@/components/chrome/HeroCover"

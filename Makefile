@@ -85,12 +85,12 @@ format-check:
 lint:
 	$(LINT_CMD)
 
-## test: run the Vitest suite once
+## test: run the Bun test suite once
 .PHONY: test
 test:
 	$(TEST_CMD)
 
-## test-watch: run Vitest in watch mode
+## test-watch: run Bun test in watch mode
 .PHONY: test-watch
 test-watch:
 	$(BUN) run test:watch

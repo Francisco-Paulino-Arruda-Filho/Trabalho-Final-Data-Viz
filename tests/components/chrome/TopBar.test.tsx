@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { SCENES, STEPS } from "@/data/storyScript"
 import { StoryProvider } from "@/context/StoryContext"
 import { TopBar, buildStationPills, formatStatusCounter } from "@/components/chrome/TopBar"

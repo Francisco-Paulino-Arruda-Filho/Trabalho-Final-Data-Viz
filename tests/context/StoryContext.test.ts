@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { SCENES, STEPS } from "@/data/storyScript"
 import {
   INITIAL_STORY_STATE,
